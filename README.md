@@ -85,6 +85,8 @@ Validation checks structure, not truth or shareability. A valid OCF can still co
 
 ## Conventions for Tools
 
+See [Propose and apply an OCF update](spec/updating-an-ocf.md) for targeted changes to an existing master, including how to identify the starting revision, review a proposal, and validate the complete result. OCF v0.3 does not define a separate update-file format.
+
 The reference prompts ([`prompts/README.md`](prompts/README.md)) carry the full operating guidance. Three conventions matter enough to repeat here:
 
 - **Encourage versioning.** The master OCF accumulates over years. Tools should encourage git, cloud document history, encrypted backups, or another versioning system, so users can recover from bad imports and compare changes.

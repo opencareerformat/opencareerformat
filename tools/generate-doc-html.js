@@ -23,6 +23,11 @@ const docs = [
     description: "File-role and workflow patterns for Open Career Format.",
   },
   {
+    source: "spec/updating-an-ocf.md",
+    title: "Propose And Apply An OCF Update",
+    description: "Prepare reviewable targeted changes and apply accepted updates to a complete current OCF master.",
+  },
+  {
     source: "spec/implementer-quick-reference.md",
     title: "OCF Implementer Quick Reference",
     description: "A compact tool-builder view of Open Career Format.",

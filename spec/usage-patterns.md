@@ -18,6 +18,8 @@ OCF does not define a first-class `meta.controller` field. The controller is usu
 
 ## Candidate-Owned Master
 
+For changes to an existing master, follow [Propose and apply an OCF update](updating-an-ocf.md). It explains proposal review, revision identifiers, and application to the complete current file.
+
 A `candidate-master` OCF is the person's private, durable career memory. It may be broad and candid if the person chooses: achievements, source artifacts, compensation history, reflections, cautions, private notes, and open questions.
 
 Because the candidate-owned master is controlled by the person, it is the right place for long-term accumulation and high-candor material. It should not be handed out by default. Curated or export-ready files are the normal shareable layer.

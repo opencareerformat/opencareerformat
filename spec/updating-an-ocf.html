@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propose And Apply An OCF Update — Open Career Format</title>
+<meta name="description" content="Prepare reviewable targeted changes and apply accepted updates to a complete current OCF master.">
+<link rel="canonical" href="https://opencareerformat.org/spec/updating-an-ocf.html">
+<link rel="icon" type="image/png" href="./assets/ocf-logo.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Propose And Apply An OCF Update">
+<meta property="og:description" content="Prepare reviewable targeted changes and apply accepted updates to a complete current OCF master.">
+<meta property="og:url" content="https://opencareerformat.org/spec/updating-an-ocf.html">
+<meta property="og:image" content="https://opencareerformat.org/spec/assets/ocf-logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Propose And Apply An OCF Update">
+<meta name="twitter:description" content="Prepare reviewable targeted changes and apply accepted updates to a complete current OCF master.">
+<meta name="twitter:image" content="https://opencareerformat.org/spec/assets/ocf-logo.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Propose And Apply An OCF Update",
+  "name": "Propose And Apply An OCF Update",
+  "url": "https://opencareerformat.org/spec/updating-an-ocf.html",
+  "description": "Prepare reviewable targeted changes and apply accepted updates to a complete current OCF master.",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://opencareerformat.org/#website",
+    "name": "Open Career Format",
+    "url": "https://opencareerformat.org/"
+  },
+  "about": {
+    "@type": "CreativeWork",
+    "@id": "https://opencareerformat.org/#spec",
+    "name": "Open Career Format",
+    "alternateName": "OCF",
+    "url": "https://opencareerformat.org/"
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+}
+</script>
+<style>
+  :root {
+    --bg: #fafaf9;
+    --fg: #1c1917;
+    --muted: #57534e;
+    --accent: #2563eb;
+    --accent-light: #dbeafe;
+    --border: #d6d3d1;
+    --code-bg: #f5f5f4;
+    --card-bg: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.7;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 5rem;
+  }
+  .site-header {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 2rem;
+  }
+  .site-header img {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+  }
+  .site-header a {
+    color: var(--fg);
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .doc-meta {
+    color: var(--muted);
+    font-size: 0.94rem;
+    margin-bottom: 2rem;
+  }
+  h1 {
+    font-size: 2.05rem;
+    line-height: 1.2;
+    margin: 0 0 0.75rem;
+  }
+  h2 {
+    font-size: 1.45rem;
+    line-height: 1.25;
+    margin: 2.25rem 0 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 1.1rem;
+    margin: 1.5rem 0 0.5rem;
+  }
+  h4 {
+    font-size: 1rem;
+    margin: 1.25rem 0 0.5rem;
+  }
+  p, ul, ol, table, pre, blockquote {
+    margin: 0 0 1rem;
+  }
+  ul, ol {
+    padding-left: 1.4rem;
+  }
+  li + li {
+    margin-top: 0.25rem;
+  }
+  a {
+    color: var(--accent);
+  }
+  code {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.1rem 0.25rem;
+    font-size: 0.92em;
+  }
+  pre {
+    overflow-x: auto;
+    background: #1c1917;
+    color: #fafaf9;
+    border-radius: 8px;
+    padding: 1rem;
+  }
+  pre code {
+    background: transparent;
+    border: 0;
+    color: inherit;
+    padding: 0;
+  }
+  blockquote {
+    border-left: 4px solid var(--accent-light);
+    color: var(--muted);
+    padding-left: 1rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.55rem 0.7rem;
+    vertical-align: top;
+    text-align: left;
+  }
+  th {
+    background: var(--card-bg);
+  }
+  hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 2rem 0;
+  }
+  .source-link {
+    border-top: 1px solid var(--border);
+    margin-top: 3rem;
+    padding-top: 1rem;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a href=".."><img src="./assets/ocf-logo.png" alt="Open Career Format logo"></a>
+  <a href="..">Open Career Format</a>
+</header>
+<main>
+<p class="doc-meta">Readable HTML version. <a href="./updating-an-ocf.md">View the Markdown source</a>.</p>
+<h1>Propose And Apply An OCF Update</h1>
+
+<p>Use this workflow when a conversation, document, or downstream tool produces changes for an existing OCF master. Propose the specific changes, review them with the person, and apply the accepted changes to the complete current master.</p>
+
+<p>OCF v0.3 defines complete documents. It does not define an update-file schema or a standard patch envelope. The OCF schema tells you what the resulting document may contain; it does not specify how to package incremental operations. This page is workflow guidance. <a href="./v0.4-planning.html#provider-neutral-patch-sets">Provider-neutral patch sets</a> remain a future consideration.</p>
+
+<h2>Identify The Starting File</h2>
+
+<p>Read the complete master before preparing an update. Record its location, declared schema version, and <code>meta.id</code> when present. Locate the exact affected items by stable ID and read their surrounding context, including relevant provenance, variants, cautions, and open questions. If an item lacks an ID, identify it unambiguously and propose an ID where useful; never guess which of several similar items was intended.</p>
+
+<p>State what identifies the starting revision. These identifiers serve different purposes:</p>
+
+<table>
+<thead><tr><th>Identifier</th><th>What it identifies</th><th>Practical limit</th></tr></thead>
+<tbody>
+<tr><td><code>schemaVersion</code></td><td>The OCF format used by the file</td><td>Does not identify a revision of the person's career content.</td></tr>
+<tr><td><code>meta.version</code></td><td>A content revision label maintained by the file's editor or tool</td><td>May be absent or stale; is not necessarily a content hash.</td></tr>
+<tr><td>File-content hash</td><td>The exact bytes read, when the algorithm and scope are specified</td><td>Even formatting changes alter a byte hash. Name the algorithm, such as SHA-256; distinguish byte hashing from any tool-specific canonical-JSON hashing.</td></tr>
+<tr><td>Git revision</td><td>A repository snapshot</td><td>Also identify the repository and file path. Uncommitted edits are not identified by the commit.</td></tr>
+</tbody>
+</table>
+
+<p>Avoid an unexplained label such as “version fc7c39ff475f.” Say whether it is a Git revision, a hash, or a literal <code>meta.version</code> value. Use the identifiers available in the workflow; Git is optional. A timestamp or familiar filename alone does not establish that the file is unchanged.</p>
+
+<h2>Prepare A Reviewable Proposal</h2>
+
+<p>Readable Markdown with partial JSON fragments is sufficient. Label it as an update proposal and label any fragments as partial objects. It is not an independently valid OCF document. A tool may use its own machine-readable proposal format, but should identify that convention rather than claiming it is the OCF update format.</p>
+
+<p>For each proposed change, record:</p>
+
+<ul>
+<li>a proposal-local label so the person can accept or reject it separately;</li>
+<li>the operation: add, change, or explicitly remove;</li>
+<li>the target item ID and affected field, or the parent and collection for an addition;</li>
+<li>the current value or expected state needed to understand and safely apply the change;</li>
+<li>the proposed value, wording, or new item;</li>
+<li>the reason and source, including proposed provenance, visibility, and review state where applicable.</li>
+</ul>
+
+<p>Group dependent changes visibly. For example, a new variant referencing a source artifact depends on adding that source artifact unless it already exists. Accepting one change must not silently authorize unrelated additions or removals.</p>
+
+<p>Separate factual corrections from alternate wording and application-specific choices. A new career fact may belong in the master; a useful phrasing may belong in an existing variant collection. A job description's preference for Iowa candidates while accepting remote work does not establish that the person will relocate to Iowa. Preserve only deliberately accepted, reusable career memory from that application discussion.</p>
+
+<p>For example, a fictional proposal might read:</p>
+
+<blockquote><p>Change U1 — Achievement <code>northstar-team-growth</code>, field <code>statement</code>.</p>
+
+<p>Current: “Built a team of 12 implementation specialists.”</p>
+
+<p>Proposed: “Grew the implementation team from 8 to 12 specialists.”</p>
+
+<p>Reason: The person clarified that eight specialists were already on the team when they assumed responsibility. Check related metrics and variants for the same attribution issue and propose any necessary corrections separately.</p></blockquote>
+
+<p>Present the complete proposed set and identify what remains unresolved. Record which changes the person accepts. Generating a proposal or passing validation does not itself establish user acceptance or corroboration.</p>
+
+<h2>Apply Accepted Changes To The Current Master</h2>
+
+<ol>
+<li>Re-read the complete master immediately before application. Confirm the file identity and compare the starting revision information and affected values with the proposal's assumptions.</li>
+<li>If the file changed, inspect the differences. Preserve unrelated edits. If an affected value changed, a target disappeared, or a dependency is unresolved, return that change for review rather than overwriting it or silently retargeting it. A tool may conservatively refuse a stale proposal altogether.</li>
+<li>Apply only the accepted changes and their explicitly accepted dependencies. Preserve unmentioned content, stable IDs, provenance, extensions, and unknown fields. Do not reconstruct the master from a resume, curated subset, proposal fragments, or partial model context.</li>
+<li>Preserve the master's <code>meta.id</code>. Update <code>meta.version</code> and <code>meta.lastModified</code> if the workflow manages those fields. Preserve a recoverable prior copy through the user's existing backup or versioning practice.</li>
+<li>Validate the resulting complete document against its declared OCF schema and check semantic integrity, including IDs and references. Validate after combining changes: individually plausible fragments can conflict in the complete file. If validation fails, retain the proposal for correction and leave the prior master intact.</li>
+<li>Review the resulting diff against the accepted set, then save the validated result as the master under the agreed workflow. If a tool can detect intervening edits during this step, it should refuse to overwrite them. If further substantive changes are needed, present those for acceptance first.</li>
+<li>Report which changes were applied, skipped, or left unresolved, the validation result, and where the updated master and recoverable prior version can be found.</li>
+</ol>
+
+<p>A tool may serialize the entire JSON file when saving. The logical operation is still a targeted update derived from the complete current object plus accepted changes. If the tool cannot validate the declared schema version, keep the result as a clearly labeled review copy and report that limitation rather than presenting it as a validated master update.</p>
+
+<p>For related guidance, see <a href="./usage-patterns.html">file roles and usage patterns</a>, the <a href="./design-guide.html">Design Guide</a>, and the <a href="./semantic-integrity.html">semantic-integrity contract</a>.</p>
+</main>
+<footer class="source-link">
+  <p>This page is generated from <a href="./updating-an-ocf.md"><code>spec/updating-an-ocf.md</code></a>.</p>
+</footer>
+</body>
+</html>
