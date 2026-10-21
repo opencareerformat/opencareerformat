@@ -80,6 +80,18 @@ Later conversations combine that OCF with a job description, goal, or question. 
 
 OCF does not ask an LLM to rewrite your career history. It gives the model enough structure to ask useful questions, probe for missing context, and propose ways of expressing what it hears. You remain the authority. When you correct, reject, qualify, or improve a suggestion, that response often reveals parts of your story you do not normally articulate. OCF preserves those lessons as corrections, cautions, voice guidance, and truthful variants so future conversations begin from a better understanding of you.
 
+### Career History and Discovering What Comes Next
+
+OCF puts structure around career information that a resume usually expresses only through formatting. As the record grows, it can hold a deeper account of your career than any single resume: what you did, how you did it, what you learned, and the context behind the claims. Applying for opportunities develops a different, complementary view: what you want next.
+
+That view often emerges through actual choices rather than an initial preferences questionnaire. Discussions about specific opportunities reveal which responsibilities interest you, which work you want more or less of, and what compromises you would consider under particular circumstances. Accumulated application discussions can help a person or tool reach genuinely new questions quickly instead of repeatedly establishing the same background.
+
+Keep those discussions and application records separate from, but connected to, the career record. Resumes, cover letters, form answers, correspondence, outcomes, and optional working notes can remain in the surrounding application environment. OCF need not become an application log or store every exchange, and it does not prescribe how that environment maintains continuity.
+
+The connection runs both ways: career history informs the search, and the search helps clarify the future the person wants. Reviewed conclusions can become OCF goals, preferences, motivations, positioning, or corrections to career knowledge. Exploration and application-specific decisions need not. Willingness to relocate for one attractive opportunity, for example, is not automatically a general relocation preference. An answer that the person has not used a particular product need not become a permanent negative fact or caution merely because an application asked about it.
+
+Proposed updates may accumulate for deliberate batch review. Creating a new master means selecting and reconciling what deserves to be carried forward, not applying every proposal. Preserve the useful conclusions with their scope and context; leave the surrounding exploration available without requiring it all to become OCF data.
+
 <!-- OCF_LOOP -->
 
 ## Privacy, Visibility, and Control
