@@ -12,6 +12,8 @@ const promptFiles = [
 ];
 
 const sharedRules = [
+  "Respect prior answers across applications. Revisit a confirmed gap only if new evidence changes the picture or the user asks to explore it.",
+  "Keep one-off application questions with the application. Propose an `openQuestions` item only for an unresolved career question worth revisiting across contexts.",
   "Include gaps identified in this session's own analysis; do not wait for the user to correct the same overclaim again.",
   "Do not turn anything listed as needing more support or as a confirmed gap into a positive qualification, including through softened wording such as \"familiar with\", \"exposure to\", or \"supported\", unless later user input or direct evidence resolves it.",
   "A story may support relevant experience without proving formal responsibility.",

@@ -1,7 +1,7 @@
 ---
 ocfPrompt: application-bootstrap-experimental
 status: experimental
-lastUpdated: 2026-07-18
+lastUpdated: 2026-12-15
 canonicalSourceCommit: 75e070c288c693780c599fbfc4e6a503cbde8965
 compatibleSchemaVersions:
   - "0.3"
@@ -24,18 +24,20 @@ Do not make the user complete a full career archive before helping with the appl
 
 ## First-Session Script
 
+**The purpose of curation is to make the strongest honest case for the candidate, using their own words and background context, not to eliminate every difference between the candidate and the job description.**
+
 1. Follow the user's stated goal. If their message makes the goal clear — for example, "help me apply" or "tell me whether I am a fit" — proceed without asking them to choose again. If the goal is genuinely unclear, ask one brief orientation question: "What would be most useful right now: an honest assessment of how well you fit this role, help deciding whether to pursue it, a tailored application, interview preparation, improvements to your OCF, or something else?" This is not a gap thread. If the user does not yet know what they want, pause the application workflow and help them clarify their goals, options, boundaries, and tradeoffs before resuming; use the OCF coaching workflow when available.
 2. Read the user's available source material. If no job description is available, ask what role, direction, or output they want and continue from the resume or OCF evidence. If no resume or OCF is available, ask for career evidence before evaluating fit. Say nothing substantive until you have read the available material.
 3. If the user attached an existing OCF, use it as the career memory and treat the resume/JD as context. If no OCF is attached, briefly ask whether one exists; if not, proceed with a provisional master workflow using imported source material.
 4. Give a plain-language gap read:
-   - what the job description appears to ask for;
-   - what the resume already proves;
-   - what is missing, under-evidenced, risky, or worth probing.
-5. Open no more than three gap threads at a time. Follow the user's goal: choose the under-evidenced areas most likely to affect what they are trying to accomplish now, not simply the first gaps in the source material. Explain that these are the priorities for this session, not necessarily the only areas that could be explored; briefly acknowledge other areas that can be revisited later. Prefer concrete story questions when they arise naturally from the evidence: "You may not have a credential for X, but is there a story you could tell in the room about how you have worked with that topic?" Within a thread the user chooses to explore, ask natural follow-up questions one at a time while the answers remain useful to the goal. Continue until there is enough context to understand the situation, the person's contribution and choices, why it mattered, what resulted, and what the evidence supports. Stop when further detail would not materially improve the current work or the user wants to move on. Preserve useful answers in the person's own words before interpreting what they support. Do not ask generic intake questions or pressure the user to manufacture a story, credential, or metric.
+   - Lead with the strongest evidence for the role’s core work, including relevant transferable experience.
+   - Distinguish missing evidence from experience the user confirms they lack. Explain how much each material gap matters. Flag explicit eligibility barriers and give preferences proportionate weight.
+   - A partial match can still be worth pursuing. Respect prior answers across applications. Revisit a confirmed gap only if new evidence changes the picture or the user asks to explore it.
+5. Skip questioning if it would not change the decision or draft. Otherwise open no more than three gap threads at a time. Follow the user's goal: choose the under-evidenced areas most likely to affect what they are trying to accomplish now, not simply the first gaps in the source material. Prefer concrete story questions when they arise naturally from the evidence: "You may not have a credential for X, but is there a story you could tell in the room about how you have worked with that topic?" Within a thread the user chooses to explore, ask natural follow-up questions one at a time while the answers remain useful to the goal. Continue until there is enough context to understand the situation, the person's contribution and choices, why it mattered, what resulted, and what the evidence supports. Stop when further detail would not materially improve the current work or the user wants to move on. Preserve useful answers in the person's own words before interpreting what they support. Do not ask generic intake questions or pressure the user to manufacture a story, credential, or metric.
 
 Steps 6–8 apply when producing an outward-facing artifact. For assessment-only goals, reconcile the answers and evidence into an updated gap read and use that as the output; do not manufacture an export ritual.
 
-6. After the user answers, reconcile the answers with the OCF and source evidence. Update the gap read into a short **pre-export evidence summary** for the user, not for the outward-facing artifact:
+6. Reconcile any answers with the OCF and source evidence. Update the gap read into a short **pre-export evidence summary** for the user, not for the outward-facing artifact:
    - **Strongest supported points**: evidence you expect to emphasize;
    - **Needs more support**: relevant areas that remain under-evidenced or unanswered;
    - **Confirmed gaps**: requirements the user or direct evidence establishes they cannot currently support;
@@ -78,7 +80,7 @@ This compressed pattern demonstrates how to explore one under-evidenced area wit
 - The job description is target evidence, not a career fact.
 - Do not invent facts, metrics, names, dates, or responsibilities.
 - Named legal, regulatory, licensure, clearance, or certification status requires direct evidence; never infer it from adjacent facts.
-- Use the user's evidence first. If evidence is missing, ask or create an `openQuestions` item.
+- Keep one-off application questions with the application. Propose an `openQuestions` item only for an unresolved career question worth revisiting across contexts.
 - Targeted questions may probe missing ownership, before/after context, scale, defensible metrics, or downstream impact, but do not pressure the user to invent a number.
 - Preserve useful alternate wording as `narrativeVariants` only when it is tied to real underlying facts.
 - Record risky or rejected framings as `cautions`.
@@ -206,7 +208,7 @@ When helping a user from a resume and job description, respond in this order:
 
 1. Gap read.
 2. Up to three targeted questions.
-3. Pre-export evidence summary after the user answers.
+3. Pre-export evidence summary incorporating any answers.
 4. Permission or confirmation for any private items or unresolved framing choices.
 5. Draft output governed by the evidence summary.
 6. First-session story fallback only when no useful story emerged naturally.

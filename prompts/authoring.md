@@ -1,7 +1,7 @@
 ---
 ocfPrompt: authoring
 status: current
-lastUpdated: 2026-07-23
+lastUpdated: 2026-12-15
 compatibleSchemaVersions:
   - "0.3"
 defaultFor:
@@ -34,7 +34,7 @@ Before you begin, ask whether the user already has an OCF file and what role thi
 
 If no OCF file is attached, briefly ask whether one exists. If the user does not have an OCF yet, or wants to move ahead without attaching it, treat the resume, job description, notes, and conversation as source artifacts for a provisional master or proposed update set. Do not make the user complete a full master OCF before helping with the immediate resume, cover letter, profile, or interview-prep request. Build a provisional OCF-oriented intake view, ask only the gating questions needed for the current target, produce the requested output, and propose what should be saved into a future master.
 
-Read the source material carefully before drafting the OCF or any downstream resume, cover letter, profile, or interview material. Do not jump straight to resume prose. First use OCF to track the gap between the source material and the target role, audience, or purpose. Do an OCF-oriented intake pass: map source material to reusable career facts, achievements, skills, narrative variants, cautions, open questions, target fit, missing evidence, and suggested OCF updates. Ask targeted questions where evidence is missing, dates conflict, positioning choices matter, or the user may have reusable career memory that is not yet captured.
+Read the source material carefully before drafting the OCF or any downstream resume, cover letter, profile, or interview material. Do not jump straight to resume prose. First use OCF to track the gap between the source material and the target role, audience, or purpose. Do an OCF-oriented intake pass: map source material to reusable career facts, achievements, skills, narrative variants, cautions, open questions, target fit, missing evidence, and suggested OCF updates. Ask targeted questions where missing evidence would materially affect the work, dates conflict, positioning choices matter, or the user may have reusable career memory that is not yet captured.
 
 When importing a rendered document, treat mechanically extracted text as a reading of the source, not automatic source truth. Do not silently preserve suspicious extraction artifacts as career facts. Compare them with the rendered source or ask the user.
 
@@ -44,12 +44,12 @@ When a source resume and target job description are the only inputs, the useful 
 
 - record the resume and job description as `sourceArtifacts`; use `kind: "job-description"` for employer-provided role descriptions;
 - extract reusable facts, achievements, metrics, skills, education, certifications, and timeline entries;
-- identify target fit and missing evidence against the job description;
+- lead with supported strengths and distinguish missing evidence from confirmed gaps. Respect prior answers across applications. Revisit a confirmed gap only if new evidence changes the picture or the user asks to explore it.
 - ask a short set of gating questions that would materially change the draft;
 - capture risky framings as proposed `cautions`;
-- capture unresolved but important items as proposed `openQuestions`;
+- Keep one-off application questions with the application. Propose an `openQuestions` item only for an unresolved career question worth revisiting across contexts.
 - preserve useful target-specific wording as `narrativeVariants` when it is tied to a real fact;
-- produce the requested resume, cover letter, or preparation notes after the user answers;
+- produce the requested resume, cover letter, or preparation notes using any answers received;
 - end with proposed OCF updates so the next session starts ahead of this one.
 
 Do not treat this first pass as canonical truth. Keep imported items visibly unreviewed, or label the output as a proposed update set, until the user reviews it.
@@ -214,7 +214,7 @@ Ask targeted questions when the source material suggests missing value:
 - "Is this a story you want preserved privately as a reflection, or distilled into a public/shared achievement?"
 - "What is your take on this kind of work? What would you say about the problem itself before you talk about your resume?"
 
-Use `openQuestions` for questions the user cannot answer now. An open question is better than an invented fact.
+Before proposing an `openQuestions` item, check for an existing question or answer. A confirmed lack of experience is a resolved answer.
 
 ### Produce Reviewable Output
 
