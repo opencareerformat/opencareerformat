@@ -440,6 +440,21 @@
 
 <p>Possible future homes include <code>sourceArtifacts</code>, item-level <code>provenance</code>, a future evidence/trust model, or an extension convention. The important boundary is ownership: OCF should let a candidate preserve, question, curate, and reuse external attestations without making the platform or vendor the owner of their career memory.</p>
 
+<h2>Candidate Direction: Separate Files for Different Purposes</h2>
+
+<p>The candidate should be able to carry a single, self-contained OCF master between tools. A workspace around that master could also preserve material with a different purpose, audience, or lifetime. For example, knowing why someone passed on a similar role can make the next conversation much more useful. That decision belongs with the earlier opportunity. It takes a separate conversation to establish whether the reason reflects a lasting career preference.</p>
+
+<p>Consider testing these boundaries:</p>
+
+<ul>
+<li><strong>Career master.</strong> Keep accepted career facts, supporting evidence, cautions, and reusable wording together. Tools could expose current goals, boundaries, and voice guidance as small, separately loadable views.</li>
+<li><strong>Application history.</strong> Keep a searchable record of opportunities, decisions and their reasons, open issues, and outcomes. Record which earlier resume or skeleton served as a starting point and which master revision, items, and variants were used. This lets a new task find the closest few applications without reading every old draft.</li>
+<li><strong>Application folders.</strong> Keep the posting, company research, tailoring decisions, and actual submitted documents with each opportunity. A later change to the master should leave the historical record intact.</li>
+<li><strong>Reusable resume plans and pending updates.</strong> A skeleton could live in its own file and refer to evidence by ID. Keep proposed changes separate until reviewed and accepted. A draft repeated across applications adds no independent support for a claim.</li>
+</ul>
+
+<p>Test whether a small optional manifest would help tools discover these files and their relationships. Leave filenames and formats open. Separating application history from career memory has value even if it barely reduces the size of the master. Splitting the career record itself across files remains a separate question.</p>
+
 <h2>Candidate Direction: Context Profiles Before Physical Sharding</h2>
 
 <p>Large OCF masters and the full schema can exceed what a model needs for one task. The first response should be selective loading, not immediately splitting the canonical career record across files.</p>
@@ -462,6 +477,29 @@
 <p>Physical sharding remains deferred. Context-profile usage should first reveal which material is loaded together, what references must survive omission, and whether stories are retrieved individually, by role, or as a complete story bank. Any later shard or package design should grow from those observed access patterns rather than from a temporary manifest shape.</p>
 
 <p>The non-normative <a href="./context-profiles.html">context-profile design note</a> and dependency-free reference script document the first conservative experiment. The initial goal is to prove explicit omission and selective retrieval, not to maximize size reduction.</p>
+
+<h3>Let the job description guide what gets loaded</h3>
+
+<p><strong>Give the model enough information to decide what it needs to know next.</strong> For a job-specific task, read the posting first. Describe the work, likely outcomes, operating environment, and explicit requirements. Distinguish what the employer says from what the model infers. Use that assessment and the candidate's question to choose which companion files to consult, which parts of the career to explore, and how much detail to retrieve.</p>
+
+<p>Experiment with five levels of detail within the OCF. These are possible views over the same record. A tool can stop early, skip a level, or read different positions at different depths.</p>
+
+<table>
+<thead><tr><th>Level</th><th>What to retrieve</th><th>What it helps decide</th></tr></thead>
+<tbody>
+<tr><td>0 — Career overview</td><td>Career arc, employers, titles, dates, and areas of expertise</td><td>Which parts of the career warrant a closer look?</td></tr>
+<tr><td>1 — Experience summaries</td><td>Selected roles, responsibilities, scope, and major outcomes</td><td>Where did the candidate do comparable work?</td></tr>
+<tr><td>2 — Achievements</td><td>Relevant accomplishments, metrics, skills, and attribution</td><td>What can the candidate credibly claim?</td></tr>
+<tr><td>3 — Supporting detail</td><td>Specific facts, sources, stories, and permitted reflections</td><td>What supports a material claim or clarifies the candidate's contribution?</td></tr>
+<tr><td>4 — Expression</td><td>Selected narrative variants, audience-specific wording, and voice examples</td><td>How would the candidate express this for the intended reader?</td></tr>
+</tbody>
+</table>
+
+<p>A lightweight index generated from the master could expose stable IDs, brief descriptions, relationships, and available detail. For example, a model could discover six variants of an achievement and request only the one relevant to this audience. Apply privacy restrictions to the index itself and carry relevant cautions, visibility, and review status through every level.</p>
+
+<p>For example, a VP of Customer Success posting might emphasize scaling a team and managing managers. Consult the candidate's goals and the reasons they pursued or declined similar roles. Survey the career overview, read leadership summaries, then retrieve achievements about team structure and coverage. An earlier technical role may need only a title and dates. If the candidate asks whether to apply, the assessment may end there. If they ask for a resume, retrieve the closest prior resume, relevant wording variants, and voice guidance.</p>
+
+<p>Before calling something a gap, check whether relevant evidence was omitted from the view and whether the candidate has already answered the question. Retrieve more only when it could change the assessment or draft. A confirmed gap can stand. Test whether this approach finds relevant experience under unexpected titles, respects prior answers, and avoids loading unrelated bullets and variants.</p>
 
 <h2>Candidate Workflow: Local Insertion Placeholders For Sensitive Content</h2>
 
