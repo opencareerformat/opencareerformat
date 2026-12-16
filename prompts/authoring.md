@@ -71,12 +71,15 @@ For a first useful OCF, prioritize:
 - `experience`: each organization, tenure, role, promotion, self-employment period, military service, caregiving period, career break, or other timeline entry.
 - `positions`: each specific role within an experience entry.
 - `achievements`: claims the person might later use in a resume, profile, interview, or cover letter.
+- `experience[].spanning[]`: record a responsibility held across roles at the same employer once as an achievement here. Use `positions[].achievements[]` for work specific to a role.
 - `reflections`: private role-by-role interview-prep answers and career memory that may later seed achievements.
 - `metrics`: numbers, scope, rank, attainment, growth, savings, revenue, team size, budget, volume, or other measurable support for an achievement.
 - `skills`: tools, platforms, domains, methodologies, certifications, regulatory areas, and durable competencies.
 - `education`: degrees, programs, schools, certificates, and training when applicable.
 - `cautions`: claims, framings, phrases, or assumptions the user has corrected or does not want repeated.
 - `openQuestions`: anything important but uncertain, conflicting, missing, or worth asking later.
+
+Give new cautions and open questions stable, unique IDs when possible. v0.3 permits both to omit IDs unless referenced. Check for an existing item first and keep its ID when revising the wording.
 
 Do not try to fill every field in the full schema. A small accurate OCF is better than a large speculative one.
 
@@ -106,7 +109,7 @@ For every claim in the source material:
 - Put the fact in the canonical structured field when it is clear.
 - Capture the user's role in the outcome as `attribution` when the verb or scope matters.
 - Preserve audience-specific wording as `narrativeVariants` when useful.
-- Use `supportingFacts` when a summary claim compresses multiple facts.
+- Use `supportingFacts` when a summary claim compresses multiple facts. Cite a known source directly with `supportingFacts[].sourceArtifactId`. Omit nested `provenance` on these facts. They default to `private`. Use `shared` or `public` only when the candidate has cleared that specific evidence for that audience.
 - Use `metrics` only when a metric is actually stated or confirmed.
 - Use `visibility` to keep private context out of future public outputs.
 - Use `openQuestions` when a claim needs confirmation.

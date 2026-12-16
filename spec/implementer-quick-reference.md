@@ -21,6 +21,17 @@ The schema remains the validation contract. If skill or prompt advice conflicts 
 | Provenance and interop | `id`, `provenance`, `sourceArtifactId`, `sourceFileId`, `sourceItemId`, `extensions`, `meta.parentFileId`, `meta.parentVersion`, `meta.lineageNotes` | Preserve on round-trip. Stable IDs and boring provenance make files reviewable and mergeable. |
 | Advanced or likely to evolve | richer trust tiers, renderer hints, region-specific export policy, third-party workflow metadata, sharding/manifest conventions | Use `extensions` or provenance notes for now unless the current schema has a first-class field. Expect feedback-driven changes before 1.0. |
 
+## Frequently Missed v0.3 Fields
+
+| When recording | Field | Tool behavior |
+|---|---|---|
+| A responsibility across roles at one employer | `experience[].spanning[]` | Use the same achievement shape as `positions[].achievements[]`. Include both paths when looking for evidence. |
+| A source for one supporting fact | `supportingFacts[].sourceArtifactId` | Cite the source artifact's ID directly. A supporting fact has no `provenance` object. |
+| A supporting fact's intended audience | `supportingFacts[].visibility` | Default to `private` when absent. Accept explicit `private`, `shared`, or `public`. Check the parent claim separately. |
+| A caution or question to revisit | `cautions[].id`, `openQuestions[].id` | Optional unless referenced. Assign a unique ID at creation when possible and retain it through rewording. |
+
+See the [worked example in the field guide](schema-field-guide.md#tenure-wide-achievements-and-supporting-facts).
+
 ## v0.3 Lineage Names
 
 OCF v0.3 replaces the old "derived file" vocabulary with parent/lineage names:

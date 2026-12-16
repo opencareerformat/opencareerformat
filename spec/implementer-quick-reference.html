@@ -202,6 +202,20 @@
 </tbody>
 </table>
 
+<h2>Frequently Missed v0.3 Fields</h2>
+
+<table>
+<thead><tr><th>When recording</th><th>Field</th><th>Tool behavior</th></tr></thead>
+<tbody>
+<tr><td>A responsibility across roles at one employer</td><td><code>experience[].spanning[]</code></td><td>Use the same achievement shape as <code>positions[].achievements[]</code>. Include both paths when looking for evidence.</td></tr>
+<tr><td>A source for one supporting fact</td><td><code>supportingFacts[].sourceArtifactId</code></td><td>Cite the source artifact's ID directly. A supporting fact has no <code>provenance</code> object.</td></tr>
+<tr><td>A supporting fact's intended audience</td><td><code>supportingFacts[].visibility</code></td><td>Default to <code>private</code> when absent. Accept explicit <code>private</code>, <code>shared</code>, or <code>public</code>. Check the parent claim separately.</td></tr>
+<tr><td>A caution or question to revisit</td><td><code>cautions[].id</code>, <code>openQuestions[].id</code></td><td>Optional unless referenced. Assign a unique ID at creation when possible and retain it through rewording.</td></tr>
+</tbody>
+</table>
+
+<p>See the <a href="./schema-field-guide.html#tenure-wide-achievements-and-supporting-facts">worked example in the field guide</a>.</p>
+
 <h2>v0.3 Lineage Names</h2>
 
 <p>OCF v0.3 replaces the old &quot;derived file&quot; vocabulary with parent/lineage names:</p>

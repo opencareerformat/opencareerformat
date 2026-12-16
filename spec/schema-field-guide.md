@@ -31,6 +31,7 @@ OCF is deliberately a file format, not a platform. The schema defines what can b
 - [`organizations`](#organizations)
 - [Projects And Open Source](#projects-and-open-source)
 - [Achievements](#achievements)
+- [Tenure-wide Achievements and Supporting Facts](#tenure-wide-achievements-and-supporting-facts)
 - [Attribution](#attribution)
 - [Metrics](#metrics)
 - [Narrative Variants](#narrative-variants)
@@ -299,7 +300,7 @@ Do not use `confidence` as a substitute for future review status, verification, 
 
 ## Stable ID Rules
 
-Use stable IDs on durable items that tools may need to reference later: source artifacts, experience entries, positions, achievements, supporting facts, narrative/title variants, reflections, cautions, open questions, talking points, and positioning variants. IDs are optional unless another item references them. If an ID exists, future editors must preserve it. If an eligible item lacks an ID, future editors may add one.
+Use stable IDs on durable items that tools may need to reference later: source artifacts, experience entries, positions, achievements, supporting facts, narrative/title variants, reflections, cautions, open questions, talking points, and positioning variants. Check the item's schema for required IDs. For example, a source artifact requires an ID. A caution or open question can omit it until referenced, but assigning one at creation lets a later session find the item even after its wording changes. If an ID exists, future editors must preserve it. If an eligible item lacks an ID, future editors may add one.
 
 IDs are local to an OCF lineage: the master file and files intentionally derived from, curated from, or split from it. They are not global identifiers and must not be used to link across people or unrelated OCF files. Do not rewrite existing IDs to match a tool's preferred style. Use provenance to record which tool or person created or edited an item; the ID is not a tool signature.
 
@@ -369,6 +370,8 @@ Filtering by visibility does not anonymize a file. Organization names, dates, lo
 `experience` is one chronological list of career periods: jobs, military service, self-employment, consulting, caregiving, career breaks, academic appointments, or other work-like periods.
 
 Each experience entry can contain positions. This lets one organization tenure hold promotions, lateral moves, assignments, and multiple roles.
+
+Use `experience[].positions[].achievements[]` for work tied to one role. For a responsibility that continued across roles at the same employer, record it once in [`experience[].spanning[]`](#tenure-wide-achievements-and-supporting-facts). Both arrays hold achievement objects.
 
 Example:
 
@@ -489,6 +492,50 @@ Partial canonical example from Maria Reyes:
 Use `longform` for the fuller story: stakes, context, judgment, lessons, tradeoffs, and caveats.
 
 Use `importance` and `audiences` to help curators choose among many valid achievements.
+
+## Tenure-wide Achievements and Supporting Facts
+
+Suppose a candidate mentored apprentices throughout two roles at the same employer. A public program announcement names them as a mentor. Their private notes also mention individual apprentices. Here is a compact OCF showing the shared responsibility, one publicly shareable fact, and two items to revisit by ID.
+
+```json
+{
+  "schemaVersion": "0.3",
+  "person": { "name": { "renderAs": "Avery Chen" } },
+  "sourceArtifacts": [
+    {
+      "id": "mentor-announcement",
+      "kind": "other",
+      "label": "2024 apprentice program announcement",
+      "capturedDate": { "year": 2025, "month": 3 }
+    }
+  ],
+  "experience": [
+    {
+      "name": "Linden Works",
+      "spanning": [
+        {
+          "statement": "Mentored apprentices throughout my time at Linden Works.",
+          "supportingFacts": [
+            {
+              "statement": "Served as a mentor for the 2024 cohort.",
+              "sourceArtifactId": "mentor-announcement",
+              "visibility": "public"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "cautions": [
+    { "id": "mentor-scope", "claim": "Managed the apprenticeship program." }
+  ],
+  "openQuestions": [
+    { "id": "mentor-years", "question": "Which other cohorts did I mentor?" }
+  ]
+}
+```
+
+Put the citation directly on the fact as `sourceArtifactId`. It points to the matching `sourceArtifacts[].id`. A v0.3 supporting fact has no nested `provenance` field. Its visibility defaults to `private` and may be set to `shared` or `public`. Review each fact separately. Making the cohort fact public leaves the source record and private notes under their own visibility rules.
 
 ## Attribution
 
