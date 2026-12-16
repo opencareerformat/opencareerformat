@@ -51,6 +51,7 @@ prompts/          # OPTIONAL OPERATING GUIDANCE — LLM/coach/curator prompts th
   application-bootstrap-experimental.md # Incubating application workflow changes, not canonical guidance.
   authoring.md    # Prompt for creating or updating a master OCF or proposed update set.
   coaching.md     # Prompt for discovering story, voice, goals, boundaries, and reflection.
+  consolidation.md # Reconcile accumulated conversations and drafts with a saved master.
   curation.md     # Prompt for target-specific filtering, questioning, ranking, and improvement.
   interview-prep-questions.md # Reusable questions and canonical reflection kinds.
   llm-operating.md # Baseline instruction set for conversational OCF use.

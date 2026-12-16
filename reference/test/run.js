@@ -38,6 +38,7 @@ testFilterExtensionWarning();
 testStandaloneValidator();
 testPythonCli();
 testContextProfile();
+require("./consolidation");
 console.log("reference behavior tests: PASS");
 
 function testPrivateDefaults() {

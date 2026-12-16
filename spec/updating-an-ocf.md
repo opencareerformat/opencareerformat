@@ -6,6 +6,8 @@ OCF v0.3 defines complete documents. It does not define an update-file schema or
 
 ## Consolidating Several Conversations
 
+Use the [consolidation prompt](../prompts/consolidation.md) to guide a review. The [local comparison and fragment tools](../reference/validator/README.md) check proposed OCF 0.3 content without editing either file.
+
 The candidate chooses when to update the master. Use the available conversations, notes, drafts, and corrections even if nobody recorded formal changes. Ask which file to build on if several versions are plausible. Preserve a distinction between the candidate's own account, a tool's suggestions, and what appeared in a particular output.
 
 For example, a candidate describes a training program in one conversation. A later resume uses that story before it reaches the master. Weeks later the candidate explains that the attendance figure was the largest class, not the usual class size.

@@ -4,7 +4,7 @@ OCF is an open schema for preserving private career history and using it for cur
 
 Humans: Start at https://opencareerformat.org/ instead.
 
-Current schema version: 0.3. This file last updated: 2026-08-04.
+Current schema version: 0.3. This file last updated: 2026-12-16.
 
 If documents conflict: the JSON Schema wins for file structure; the most specific prompt wins for behavior. See https://opencareerformat.org/prompts/README.md for the schema-vs-advice boundary.
 
@@ -41,6 +41,7 @@ Published documentation, prompts, skills, examples, and guidance use the latest 
 - OCF Career-Ops export skill package: https://opencareerformat.org/skills/ocf-export-career-ops/SKILL.md
 - Application bootstrap prompt: https://opencareerformat.org/prompts/application-bootstrap.md
 - Language bootstrap gateways: https://opencareerformat.org/prompts/application-bootstrap.es.md, https://opencareerformat.org/prompts/application-bootstrap.fr.md, https://opencareerformat.org/prompts/application-bootstrap.de.md, https://opencareerformat.org/prompts/application-bootstrap.pt.md, https://opencareerformat.org/prompts/application-bootstrap.ja.md
+- Periodic consolidation prompt: https://opencareerformat.org/prompts/consolidation.md
 - Authoring prompt: https://opencareerformat.org/prompts/authoring.md
 - Coaching prompt: https://opencareerformat.org/prompts/coaching.md
 - Profile and bio prompt: https://opencareerformat.org/prompts/profile-and-bio.md

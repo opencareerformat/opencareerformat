@@ -73,3 +73,59 @@ or content that should not be exported or shared with a particular recipient.
 
 Human review is still required before treating imported material as reviewed master content,
 applying proposed updates, or using any externally facing output.
+
+## Review a proposed OCF 0.3 revision
+
+Run these local commands from the repository root after the validator dependencies
+are installed. They write only to the terminal. Treat the output as private.
+It can include sensitive values from both files.
+
+### Check a fragment
+
+Pass an exact v0.3 schema definition name or a property path from the document
+root. Use `[]` for one array element. The second argument is a JSON file or
+`-` for standard input.
+
+```bash
+printf '%s\n' '{"statement":"Mentored apprentices."}' | node reference/validator/validate-fragment.js achievement -
+printf '%s\n' '{"question":"Which cohorts?"}' | node reference/validator/validate-fragment.js 'openQuestions[]' -
+printf '%s\n' '{"statement":"Mentored the 2024 cohort.","visibility":"public","sourceArtifactId":"announcement"}' | node reference/validator/validate-fragment.js 'experience[].spanning[].supportingFacts[]' -
+```
+
+Other targets include `reflection`, `supportingFact`, `cautions[]` and
+`experience[].positions[].achievements[]`. For a partial edit, check the resulting
+complete item. Paths follow explicit schema properties and array items. For
+a registry entry use its definition, such as `organization`. The check cannot
+establish that a cited ID exists or that the surrounding document is valid.
+
+### Compare complete files
+
+```bash
+node reference/validator/compare.js spec/examples/maria-reyes/maria-reyes-revision-6.ocf.json spec/examples/maria-reyes/maria-reyes-revision-7.ocf.json
+```
+
+The first file is the starting revision. The second is the proposed replacement.
+The report runs structural and semantic checks on both, separates new, remaining,
+and cleared diagnostics, and shows changes including old and new values. A
+diagnostic is matched by location, rule, and error details. Check that the
+revisions belong together even if both pass.
+
+Within the same collection, unique local IDs identify items. `[#0]` denotes
+the first sibling without a usable unique ID. These siblings match by position
+among themselves. Reordering, assigning an ID, or moving an item between parents
+can produce apparent edits or removal and addition. Report paths are for review,
+not executable patches.
+
+Review the highlighted questions, cautions, visibility, review fields, variants,
+and references. The advisory list also checks selected prose fields outside
+extensions for verbatim reuse of a changed field’s previous text (at least 12
+characters). A removed question might have been resolved, moved, or dropped.
+OCF 0.3 has no dedicated question resolution status. The tool cannot infer intent,
+find every paraphrase, or authorize changes. Follow the
+[consolidation prompt](../../prompts/consolidation.md) to reconcile these with
+the candidate.
+
+Both commands exit 0 on a passing fragment or proposed file, 1 on validation
+failure, and 2 on input or usage errors. An invalid starting file remains visible
+in the report even when the proposed file passes. Use the ordinary validator
+for other schema versions.

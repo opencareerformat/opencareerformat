@@ -25,6 +25,7 @@ The prompts are examples of useful approaches, not a prescribed elicitation meth
 - [`application-bootstrap.md`](application-bootstrap.md): single-fetch first-session prompt for resume-plus-job-description application help.
 - Language gateways for the application bootstrap: [`Español`](application-bootstrap.es.md), [`Français`](application-bootstrap.fr.md), [`Deutsch`](application-bootstrap.de.md), [`Português`](application-bootstrap.pt.md), and [`日本語`](application-bootstrap.ja.md). Each wrapper asks the model to use the current canonical English bootstrap while conversing in the selected language.
 - [`authoring.md`](authoring.md): create or update an OCF from resumes, notes, conversations, or other source artifacts.
+- [`consolidation.md`](consolidation.md) brings several conversations, notes, and drafts into a reviewable revision of an existing master.
 - [`curation.md`](curation.md): select, question, rank, improve, and prepare content for a target or export.
 - [`profile-and-bio.md`](profile-and-bio.md): use existing OCF career memory to create LinkedIn, website About, professional bio, speaker bio, and similar public self-description while preserving durable discoveries.
 - [`coaching.md`](coaching.md): help a user discover story, voice, goals, boundaries, and reflection from their OCF.

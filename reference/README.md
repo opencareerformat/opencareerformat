@@ -21,6 +21,8 @@ The importer and curator are deliberately deterministic and shallow so the pipel
 
 OCF is tool- and model-neutral. The Ollama example is included because local LLMs are one practical way to reduce oversharing with hosted services while still using OCF prompts and structured career memory. It is an example workflow, not a requirement or endorsement of one model provider.
 
+For periodic consolidation, [compare a proposed revision or check a fragment](validator/README.md) locally. Both commands are read-only and use the existing validator dependencies.
+
 ## Generated Schema Index
 
 `reference/schema-index.json` is a generated, version-specific implementer aid. It contains no candidate data. It records schema paths and defaults needed by reference behavior, including path-sensitive visibility defaults, visibility-free structural paths, and ID/reference information used for semantic checks.

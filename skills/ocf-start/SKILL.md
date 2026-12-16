@@ -47,6 +47,7 @@ Use this routing table:
 | --- | --- |
 | User wants local folder organization, does not know where files should live, or is starting a job-search folder | Read and follow `references/local-setup.md`. |
 | User has resume/profile material plus a job description and wants help applying now | Use `prompts/application-bootstrap.md` (or https://opencareerformat.org/prompts/application-bootstrap.md); follow the bundled local setup reference first when local files or outputs matter. |
+| User wants to reconcile accumulated conversations, drafts, or proposals with an existing OCF | Use `prompts/consolidation.md` (or https://opencareerformat.org/prompts/consolidation.md). |
 | User has old resumes, LinkedIn exports, notes, or pasted history and wants to build a master | Use `prompts/authoring.md` (or https://opencareerformat.org/prompts/authoring.md). |
 | User has an existing OCF and a target job, target role, application audience, or application output | Use `prompts/curation.md` (or https://opencareerformat.org/prompts/curation.md). |
 | User has an existing OCF and wants a resume, cover letter, or interview-prep packet | Use `prompts/curation.md` (or https://opencareerformat.org/prompts/curation.md); treat export formatting as downstream of curation. |
