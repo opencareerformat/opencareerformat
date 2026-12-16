@@ -605,6 +605,35 @@
 
 <p>This is a consideration for possible exploration, not a commitment to add patch sets to OCF or undertake the work.</p>
 
+<h3>Lessons from merging 46 update sets</h3>
+
+<p>One implementer reported combining 46 Markdown proposals written in separate job-application conversations. Later conversations could draw on earlier proposals and resumes before those changes reached the master. A proposal could therefore depend on work absent from its declared base. The observations below come from that report. The private files and merge results were not independently verified.</p>
+
+<h4>Checks to try in the next batch</h4>
+
+<ol>
+<li><strong>Check proposed content when it is written.</strong> Keep the readable explanation. Validate each proposed addition against the item definition at its intended destination in the declared schema version. For a partial edit, check the resulting item. Catch unsupported source kinds, review states, and date shapes while the author still has the context to correct them. Identify references that depend on pending additions.</li>
+<li><strong>Validate before and after merging.</strong> A previous update had already left the master invalid. Report existing errors separately and review repairs on their own. Apply accepted changes to a recoverable copy, then run structural and <a href="./semantic-integrity.html">semantic integrity</a> checks on the complete result and review the diff before replacing the master.</li>
+<li><strong>Record dependencies between proposals.</strong> Roughly 40 sets named the same base revision. Two dependencies ran counter to filename order. Use the base to detect changes to the master and stable proposal IDs to express prerequisites. Test missing prerequisites, cycles, competing edits, and replay of an already applied set. Ask for review when order or intent is ambiguous.</li>
+<li><strong>Make corrections traceable.</strong> A corrected numeric range appeared in a note as well as in resume wording. List the affected item and variant IDs, field paths, expected values, and replacements. Search for other occurrences to flag for review. Leave unrelated text and historical submissions intact.</li>
+<li><strong>Give reusable items stable identities early.</strong> v0.3 already permits IDs on cautions and open questions. Assign them at creation so later proposals can resolve an item without matching prose. One supporting-fact ID was reused across employers. Detect collisions across the batch and record any agreed ID changes so dependent references can be repaired.</li>
+<li><strong>Preserve review decisions.</strong> Accepting a batch for incorporation leaves draft wording, uncertain claims, and disclosure choices subject to their own review. Show what was applied, skipped, combined, or left unresolved, including any material moved into notes or extensions.</li>
+</ol>
+
+<h4>Which gaps belong in the schema?</h4>
+
+<p>Some reported difficulties point to better field guidance. In v0.3, <code>experience[].spanning[]</code> holds facts across a tenure. A supporting fact can cite <code>sourceArtifactId</code> and can explicitly use public visibility despite its private default. A missing target ID calls for reference resolution before choosing where to store the content.</p>
+
+<p>Other cases deserve worked examples before adding fields. Test a supporting fact about a position as a whole, richer provenance on a supporting fact, a reflection tied to one achievement, and a reusable story spanning employers. Can a tool preserve their scope and retrieve them without flattening them into notes? Can it distinguish reusable letter or profile wording from a choice made for one application? Document agreed extension conventions wherever tools need to exchange material that v0.3 cannot express directly.</p>
+
+<h4>What the application split revealed</h4>
+
+<p>The implementer reported that separating 49 application records reduced the master from about 633 KB to 570 KB, roughly 10%. Short source records stayed in the master so career facts retained their citations. The split clarified what belonged to the career record. The remaining size makes selective retrieval worth testing independently.</p>
+
+<p>Only 17 of the 49 records linked to the master items used. Older notes often named evidence by label. Capture the master ID and revision, selected item and variant IDs, and the prior resume used as a starting point when producing each artifact. Leave uncertain historical links unresolved. Distinguish a draft from a confirmed submission.</p>
+
+<p>Open questions grew from 24 to 106 during consolidation. Moving 11 application-specific questions and merging eight groups of duplicates left 86. Before adding another question, check its subject and prior answers. When combining duplicates, preserve what each contributed and which records were absorbed. A question about a particular employer's contacts can stay with that application.</p>
+
 <h2>Candidate Corrections From v0.3 Use</h2>
 
 <p>These are considerations for a future schema design pass, not approved v0.4 fields or approved changes to v0.3.</p>
