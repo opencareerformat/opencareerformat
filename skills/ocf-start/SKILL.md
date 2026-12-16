@@ -1,6 +1,6 @@
 ---
 name: ocf-start
-description: Use as the shared router and local-workspace entry point for Open Career Format when the user is not sure where to begin, has mixed career materials, asks how to use OCF, needs to create or locate a local OCF workspace, changes direction during a conversation, or needs routing between resume import, first application, curation, profile and bio, coaching, export, or translation workflows.
+description: Use as the shared router and local-workspace entry point for Open Career Format when the user is not sure where to begin, has mixed career materials, asks how to use OCF, needs to create or locate a local OCF workspace, changes direction during a conversation, or needs routing between memory capture, resume import, first application, curation, profile and bio, coaching, export, or translation workflows.
 ---
 
 # OCF Start
@@ -35,7 +35,7 @@ When unclear, ask:
 
 Then ask:
 
-> What are you trying to do right now: apply to a specific job, organize your career history, update an existing OCF, create a targeted resume or cover letter, summarize your career for a profile or bio, prepare for an interview, think through a career change, translate/localize materials, or something else?
+> What are you trying to do right now: capture a memory, apply to a specific job, organize your career history, update an existing OCF, create a targeted resume or cover letter, summarize your career for a profile or bio, prepare for an interview, think through a career change, translate/localize materials, or something else?
 
 If working in a local agent environment, always establish the workspace before any file-writing workflow unless it is already known. Ask whether the user already has a resume, career, or job-search folder. When a workspace needs to be created, located, changed, or reorganized, read [`references/local-setup.md`](references/local-setup.md) completely and follow it. If `~/.ocf-home` exists, read it as a pointer to the user's preferred OCF workspace, but confirm before using it.
 
@@ -47,6 +47,7 @@ Use this routing table:
 | --- | --- |
 | User wants local folder organization, does not know where files should live, or is starting a job-search folder | Read and follow `references/local-setup.md`. |
 | User has resume/profile material plus a job description and wants help applying now | Use `prompts/application-bootstrap.md` (or https://opencareerformat.org/prompts/application-bootstrap.md); follow the bundled local setup reference first when local files or outputs matter. |
+| User wants to remember a moment, decision, or unfinished story | Use `prompts/capture.md` (or https://opencareerformat.org/prompts/capture.md). Start with their words. A private note can stand alone until they choose to file it. |
 | User wants to reconcile accumulated conversations, drafts, or proposals with an existing OCF | Use `prompts/consolidation.md` (or https://opencareerformat.org/prompts/consolidation.md). |
 | User has old resumes, LinkedIn exports, notes, or pasted history and wants to build a master | Use `prompts/authoring.md` (or https://opencareerformat.org/prompts/authoring.md). |
 | User has an existing OCF and a target job, target role, application audience, or application output | Use `prompts/curation.md` (or https://opencareerformat.org/prompts/curation.md). |

@@ -50,6 +50,7 @@ prompts/          # OPTIONAL OPERATING GUIDANCE — LLM/coach/curator prompts th
   application-bootstrap.md # Single-fetch first-session prompt for resume + job-description help.
   application-bootstrap-experimental.md # Incubating application workflow changes, not canonical guidance.
   authoring.md    # Prompt for creating or updating a master OCF or proposed update set.
+  capture.md      # Prompt for preserving a moment or unfinished thought while it is fresh.
   coaching.md     # Prompt for discovering story, voice, goals, boundaries, and reflection.
   consolidation.md # Reconcile accumulated conversations and drafts with a saved master.
   curation.md     # Prompt for target-specific filtering, questioning, ranking, and improvement.

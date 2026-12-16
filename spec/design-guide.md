@@ -88,6 +88,16 @@ Later conversations combine that OCF with a job description, goal, or question. 
 
 OCF does not ask an LLM to rewrite your career history. It gives the model enough structure to ask useful questions, probe for missing context, and propose ways of expressing what it hears. You remain the authority. When you correct, reject, qualify, or improve a suggestion, that response often reveals parts of your story you do not normally articulate. OCF preserves those lessons as corrections, cautions, voice guidance, and truthful variants so future conversations begin from a better understanding of you.
 
+### Capturing a Memory While It Is Fresh
+
+> **A career memory does not need to be complete to be worth preserving. Sometimes its greatest value is its ability to help the person remember more later.**
+
+A few words after a customer meeting might be enough. “I was worried we were solving the wrong problem. Turns out their biggest concern wasn't technical at all.” Three years later, those lines might bring back the moment the conversation changed.
+
+> **Preserve the person's perspective at the time, including uncertainty, reasoning, expectations, and unfinished thoughts. Later understanding can enrich that perspective without replacing it.**
+
+The [capture prompt](../prompts/capture.md) helps you keep that thought in your own words as a private reflection. You can add what happened next when you know it. You may never need to turn it into an achievement.
+
 ### Career History and Discovering What Comes Next
 
 OCF puts structure around career information that a resume usually expresses only through formatting. As the record grows, it can hold a deeper account of your career than any single resume: what you did, how you did it, what you learned, and the context behind the claims. Applying for opportunities develops a different, complementary view: what you want next.
@@ -185,7 +195,7 @@ Most people use a handful of these. A useful OCF can start with person informati
 
 Achievements are the structured layer of OCF — the part that can be curated into resumes, cover letters, and exports. **Reflections** are a second, parallel layer: open-ended, often subjective answers about each role and company that are useful for outside review, coaching, interview prep, self-reflection, and conversational tools, but are not appropriate for resumes. They live alongside achievements rather than competing with them.
 
-The questions reflections are designed to answer come from the Topgrading interview methodology (Smart, *Who: The A Method for Hiring*) and similar structured interview frameworks: who did you work for, how would that person rate you 1–10, what did you like most about this role, what's your biggest mistake, why did you leave, what are you proudest of. Hiring managers ask these constantly. Candidates rarely think them through in advance. Writing the answers once into a master file means every future interview starts from a much stronger position.
+Some reflection questions come from the Topgrading interview methodology (Smart, *Who: The A Method for Hiring*) and similar structured interview frameworks: who did you work for, how would that person rate you 1–10, what did you like most about this role, what's your biggest mistake, why did you leave, what are you proudest of. Hiring managers ask these constantly. Candidates rarely think them through in advance. Writing the answers once into a master file means every future interview starts from a much stronger position.
 
 The "who did you work for" answer is structured data, not just reflection prose. OCF stores it on `position.supervisor`, including name, title, contact methods, and an optional LinkedIn URL. That URL is useful because work emails and phone numbers go stale, while a LinkedIn profile often remains the durable way to identify the person later. Supervisor details default to private.
 

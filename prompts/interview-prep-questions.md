@@ -1,7 +1,7 @@
 ---
 ocfPrompt: interview-prep-questions
 status: current
-lastUpdated: 2026-06-12
+lastUpdated: 2026-12-16
 compatibleSchemaVersions:
   - "0.3"
 defaultFor:
@@ -59,6 +59,10 @@ These are asked at the company / experience-entry level rather than per role. Th
 | What was the company's biggest weakness? | `company-weakness` | `text` |
 | What's your overall takeaway from working there? | `overall-takeaway` | `text` |
 | Would you work there again? | `would-work-again` | `text` or `value` (1–10) |
+
+## A reminder for later
+
+Use `memory-cue` for a private reminder on a position or experience entry when the person wants to preserve a moment or unfinished thought. The [capture prompt](capture.md) shows how one short note can be enough. This is an optional naming convention for the existing v0.3 reflection shape. It adds no required interview question.
 
 ## Conversational pattern
 
