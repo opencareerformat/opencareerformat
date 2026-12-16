@@ -2,18 +2,18 @@
 
 An OCF master is intentionally broader than any one resume, application, interview, or conversation. Over time it may contain years of roles, achievements, alternate wording, cautions, source records, and stories preserved in the person's own words. That completeness is useful, but a model rarely needs all of it at once.
 
-The first response should not be to split the person's career memory into competing partial masters. OCF is testing a smaller step: keep one complete authoritative master and create disposable context views containing what a tool or model needs to know at that time.
+The first response should not be to split the person's career memory into competing partial masters. OCF is testing a smaller step: keep the complete saved master and create disposable context views containing what a tool or model needs to know at that time.
 
 ## The Basic Pattern
 
 The pattern has four parts:
 
-1. **Complete master:** The candidate-owned OCF remains the authoritative career record.
+1. **Complete master:** The full file supplies the saved revision from which the view is drawn. The candidate may have newer information.
 2. **Local profile:** A small, readable configuration describes which expensive fields to withhold for a particular kind of task.
 3. **Disposable view:** A local tool creates a reduced context envelope and records exactly what was not loaded.
 4. **Selective retrieval:** If the task needs a withheld story or other durable item, the tool retrieves that complete item from the master by its file-local stable ID.
 
-Accepted improvements flow back to the complete master after user review. The context view is never promoted into a replacement master and never becomes a second source of career truth.
+Accepted improvements flow back to the complete master after user review. Never replace the master with a reduced view.
 
 ```text
 complete OCF master

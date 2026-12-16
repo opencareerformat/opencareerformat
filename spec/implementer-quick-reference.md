@@ -31,6 +31,8 @@ OCF v0.3 replaces the old "derived file" vocabulary with parent/lineage names:
 
 `parentFileId` is the parent file's `meta.id`, not a filename. `parentVersion` is the parent file's `meta.version` at the time the child file was prepared. `lineageNotes` records the target, filter, translation, conversion, or export context.
 
+Lineage tells you where a file came from. If the candidate corrected a claim while reviewing a child file, carry that correction into the next review of the master. The parent link alone cannot settle a disagreement between versions.
+
 Do not confuse these with provenance values such as `interview-derived`. That phrase describes how an item was elicited from an interview or conversation and is still useful.
 
 ## File Roles
@@ -125,8 +127,7 @@ specific export or recipient.
 
 ## Large Masters And Selective Context
 
-A complete candidate-owned master remains authoritative even when it is too
-large for one model interaction. Tools may use a local, human-readable context
+The saved master can be too large for one model interaction. Tools may use a local, human-readable context
 profile to build a disposable reduced view, but they must make omitted content
 observable as **not loaded**, retain stable IDs and source-master identity, and
 apply accepted updates to the complete master.
@@ -177,4 +178,4 @@ After visibility filtering, prune references and registries that no longer have 
 - Round-trip editors should preserve unknown extension namespaces. A generic filtered projection cannot determine whether their arbitrary payload belongs with a recipient, so it should exclude a namespace that lacks explicit valid visibility. Even explicitly permitted extension content remains opaque and requires an extension-aware curator or user review.
 - Stable item IDs should survive edits.
 - Tools creating content from imports, inference, or unreviewed source material should assign an explicit conservative `visibility` rather than relying on the schema default for ordinary reviewed material.
-- The master is the source of truth for career memory; exported files are outputs.
+- The candidate decides what to preserve. Reconcile newer evidence with the saved master before applying approved changes.

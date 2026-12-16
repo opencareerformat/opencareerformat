@@ -4,6 +4,18 @@ Use this workflow when a conversation, document, or downstream tool produces cha
 
 OCF v0.3 defines complete documents. It does not define an update-file schema or a standard patch envelope. The OCF schema tells you what the resulting document may contain; it does not specify how to package incremental operations. This page is workflow guidance. [Provider-neutral patch sets](v0.4-planning.md#provider-neutral-patch-sets) remain a future consideration.
 
+## Consolidating Several Conversations
+
+The candidate chooses when to update the master. Use the available conversations, notes, drafts, and corrections even if nobody recorded formal changes. Ask which file to build on if several versions are plausible. Preserve a distinction between the candidate's own account, a tool's suggestions, and what appeared in a particular output.
+
+For example, a candidate describes a training program in one conversation. A later resume uses that story before it reaches the master. Weeks later the candidate explains that the attendance figure was the largest class, not the usual class size.
+
+- Reconcile the story and the correction together. The missing item in the starting file need not prevent a proposal to add the corrected account.
+- Check related variants, talking points, and notes for the same claim. Flag wording that implies a typical class size. Preserve wording that accurately describes the largest class and leave submitted documents intact.
+- If the typical size is still unknown, keep that uncertainty visible. Repetition across drafts adds no independent evidence.
+
+Present the proposed result for review. The candidate can correct the record without approving every earlier draft or deciding every open question.
+
 ## Identify The Starting File
 
 Read the complete master before preparing an update. Record its location, declared schema version, and `meta.id` when present. Locate the exact affected items by stable ID and read their surrounding context, including relevant provenance, variants, cautions, and open questions. If an item lacks an ID, identify it unambiguously and propose an ID where useful; never guess which of several similar items was intended.

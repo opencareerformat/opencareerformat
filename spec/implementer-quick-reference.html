@@ -214,6 +214,8 @@
 
 <p><code>parentFileId</code> is the parent file's <code>meta.id</code>, not a filename. <code>parentVersion</code> is the parent file's <code>meta.version</code> at the time the child file was prepared. <code>lineageNotes</code> records the target, filter, translation, conversion, or export context.</p>
 
+<p>Lineage tells you where a file came from. If the candidate corrected a claim while reviewing a child file, carry that correction into the next review of the master. The parent link alone cannot settle a disagreement between versions.</p>
+
 <p>Do not confuse these with provenance values such as <code>interview-derived</code>. That phrase describes how an item was elicited from an interview or conversation and is still useful.</p>
 
 <h2>File Roles</h2>
@@ -313,7 +315,7 @@
 
 <h2>Large Masters And Selective Context</h2>
 
-<p>A complete candidate-owned master remains authoritative even when it is too large for one model interaction. Tools may use a local, human-readable context profile to build a disposable reduced view, but they must make omitted content observable as <strong>not loaded</strong>, retain stable IDs and source-master identity, and apply accepted updates to the complete master.</p>
+<p>The saved master can be too large for one model interaction. Tools may use a local, human-readable context profile to build a disposable reduced view, but they must make omitted content observable as <strong>not loaded</strong>, retain stable IDs and source-master identity, and apply accepted updates to the complete master.</p>
 
 <p>The dependency-free <code>reference/context/ocf-context.js</code> script demonstrates a compact context envelope and retrieval of one complete item by file-local ID. Its profile shape is reference-tool configuration rather than OCF schema. Context reduction does not enforce privacy; apply visibility filtering and curation separately when needed. See <a href="./context-profiles.html">Selective Context Without Splitting the Master</a> for the design rationale and the questions the first conservative profile is intended to test.</p>
 
@@ -358,7 +360,7 @@
 <li>Round-trip editors should preserve unknown extension namespaces. A generic filtered projection cannot determine whether their arbitrary payload belongs with a recipient, so it should exclude a namespace that lacks explicit valid visibility. Even explicitly permitted extension content remains opaque and requires an extension-aware curator or user review.</li>
 <li>Stable item IDs should survive edits.</li>
 <li>Tools creating content from imports, inference, or unreviewed source material should assign an explicit conservative <code>visibility</code> rather than relying on the schema default for ordinary reviewed material.</li>
-<li>The master is the source of truth for career memory; exported files are outputs.</li>
+<li>The candidate decides what to preserve. Reconcile newer evidence with the saved master before applying approved changes.</li>
 </ul>
 </main>
 <footer class="source-link">

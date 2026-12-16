@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Selective Context Without Splitting the Master — Open Career Format</title>
-<meta name="description" content="How local OCF context profiles can reduce model context while preserving one complete authoritative master.">
+<meta name="description" content="How local OCF context profiles can reduce model context while preserving the complete saved master.">
 <link rel="canonical" href="https://opencareerformat.org/spec/context-profiles.html">
 <link rel="icon" type="image/png" href="./assets/ocf-logo.png">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Selective Context Without Splitting the Master">
-<meta property="og:description" content="How local OCF context profiles can reduce model context while preserving one complete authoritative master.">
+<meta property="og:description" content="How local OCF context profiles can reduce model context while preserving the complete saved master.">
 <meta property="og:url" content="https://opencareerformat.org/spec/context-profiles.html">
 <meta property="og:image" content="https://opencareerformat.org/spec/assets/ocf-logo.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Selective Context Without Splitting the Master">
-<meta name="twitter:description" content="How local OCF context profiles can reduce model context while preserving one complete authoritative master.">
+<meta name="twitter:description" content="How local OCF context profiles can reduce model context while preserving the complete saved master.">
 <meta name="twitter:image" content="https://opencareerformat.org/spec/assets/ocf-logo.png">
 <script type="application/ld+json">
 {
@@ -23,7 +23,7 @@
   "headline": "Selective Context Without Splitting the Master",
   "name": "Selective Context Without Splitting the Master",
   "url": "https://opencareerformat.org/spec/context-profiles.html",
-  "description": "How local OCF context profiles can reduce model context while preserving one complete authoritative master.",
+  "description": "How local OCF context profiles can reduce model context while preserving the complete saved master.",
   "inLanguage": "en",
   "isPartOf": {
     "@type": "WebSite",
@@ -180,20 +180,20 @@
 
 <p>An OCF master is intentionally broader than any one resume, application, interview, or conversation. Over time it may contain years of roles, achievements, alternate wording, cautions, source records, and stories preserved in the person's own words. That completeness is useful, but a model rarely needs all of it at once.</p>
 
-<p>The first response should not be to split the person's career memory into competing partial masters. OCF is testing a smaller step: keep one complete authoritative master and create disposable context views containing what a tool or model needs to know at that time.</p>
+<p>The first response should not be to split the person's career memory into competing partial masters. OCF is testing a smaller step: keep the complete saved master and create disposable context views containing what a tool or model needs to know at that time.</p>
 
 <h2>The Basic Pattern</h2>
 
 <p>The pattern has four parts:</p>
 
 <ol>
-<li><strong>Complete master:</strong> The candidate-owned OCF remains the authoritative career record.</li>
+<li><strong>Complete master:</strong> The full file supplies the saved revision from which the view is drawn. The candidate may have newer information.</li>
 <li><strong>Local profile:</strong> A small, readable configuration describes which expensive fields to withhold for a particular kind of task.</li>
 <li><strong>Disposable view:</strong> A local tool creates a reduced context envelope and records exactly what was not loaded.</li>
 <li><strong>Selective retrieval:</strong> If the task needs a withheld story or other durable item, the tool retrieves that complete item from the master by its file-local stable ID.</li>
 </ol>
 
-<p>Accepted improvements flow back to the complete master after user review. The context view is never promoted into a replacement master and never becomes a second source of career truth.</p>
+<p>Accepted improvements flow back to the complete master after user review. Never replace the master with a reduced view.</p>
 
 <pre><code class="language-text">complete OCF master
         |

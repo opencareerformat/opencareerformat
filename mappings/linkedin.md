@@ -1,6 +1,6 @@
 # OCF to LinkedIn Mapping
 
-LinkedIn is both a public profile and a platform with its own editing UI. OCF should remain the source of truth; LinkedIn should be treated as an output target or source artifact, not the master.
+LinkedIn is both a public profile and a platform with its own editing UI. LinkedIn may contain newer information than the saved OCF. Review discrepancies with the candidate before carrying changes in either direction.
 
 For the conversation that develops a LinkedIn headline, About section, and related public self-description from an existing OCF, use the [profile and bio prompt](../prompts/profile-and-bio.md). This mapping describes the field-level handoff after that work.
 

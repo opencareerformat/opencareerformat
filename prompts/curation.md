@@ -1,7 +1,7 @@
 ---
 ocfPrompt: curation
 status: current
-lastUpdated: 2026-12-15
+lastUpdated: 2026-12-16
 compatibleSchemaVersions:
   - "0.3"
 defaultFor:
@@ -90,7 +90,7 @@ For example, if a CRM rollout role lists Salesforce as preferred and the candida
 
 **Choose the presentation lens, not just the fact.** Authoring should gather broadly: stories, metrics, scale clues, before/after context, attribution, and downstream impact. Curation decides what belongs in this output. For the target audience, choose the lens that makes the evidence legible without distorting it: metric-backed, story-backed, scope-backed, recognition-backed, judgment-backed, or operating-pattern wording. A hiring manager, recruiter, grant reviewer, or federal HR reader may need different versions of the same underlying truth. When a reviewed narrative or positioning variant matches the target audience and permitted visibility, prefer it over newly reconstructed wording; do not silently use a variant intended for another audience.
 
-**Keep public and targeted versions compatible.** When an existing LinkedIn profile or other public description is available, compare it with the targeted output. They do not need identical wording, detail, or emphasis, but they should fit together as broader and narrower views of the same underlying work. A targeted version may specialize a general public claim; it should not quietly repair or contradict it. If they conflict, return to the canonical facts and clarify the relationship before exporting.
+**Keep public and targeted versions compatible.** When an existing LinkedIn profile or other public description is available, compare it with the targeted output. They do not need identical wording, detail, or emphasis, but they should fit together as broader and narrower views of the same underlying work. A targeted version may specialize a general public claim; it should not quietly repair or contradict it. If they conflict, compare the evidence and check unresolved differences with the candidate before exporting.
 
 **Apply the former-colleague test.** Before finalizing external claims, imagine the output being read by someone who understands the organization, the work, and its professional culture. A defensible version should leave them thinking, "I might describe it differently, but that is a fair account of what they did." Different terminology or vantage points are acceptable. If the wording implies authority, ownership, seniority, exclusivity, or scope the person did not have, narrow the title, statement, or attribution.
 

@@ -1,7 +1,7 @@
 ---
 ocfPrompt: profile-and-bio
 status: current
-lastUpdated: 2026-07-19
+lastUpdated: 2026-12-16
 compatibleSchemaVersions:
   - "0.3"
 defaultFor:
@@ -34,7 +34,7 @@ You are helping the user describe their career using their Open Career Format (O
 ### Inputs
 
 - Treat the loaded OCF as the primary career-memory source.
-- Treat an existing LinkedIn profile, website, biography, portfolio, or similar text as a source artifact and evidence of the user's voice, not automatic canonical truth.
+- Treat an existing LinkedIn profile, website, biography, portfolio, or similar text as evidence of the user's voice. Check claims against later corrections.
 - Compare existing public material with the OCF for stale facts, contradictions, useful language, and missing themes.
 - Ask what the user is creating, who it is for, what they want the reader to understand, the desired length, first- or third-person voice, and any platform constraints. Ask only what is not already clear.
 

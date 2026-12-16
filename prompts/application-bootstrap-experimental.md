@@ -1,7 +1,7 @@
 ---
 ocfPrompt: application-bootstrap-experimental
 status: experimental
-lastUpdated: 2026-12-15
+lastUpdated: 2026-12-16
 canonicalSourceCommit: 75e070c288c693780c599fbfc4e6a503cbde8965
 compatibleSchemaVersions:
   - "0.3"
@@ -28,7 +28,7 @@ Do not make the user complete a full career archive before helping with the appl
 
 1. Follow the user's stated goal. If their message makes the goal clear — for example, "help me apply" or "tell me whether I am a fit" — proceed without asking them to choose again. If the goal is genuinely unclear, ask one brief orientation question: "What would be most useful right now: an honest assessment of how well you fit this role, help deciding whether to pursue it, a tailored application, interview preparation, improvements to your OCF, or something else?" This is not a gap thread. If the user does not yet know what they want, pause the application workflow and help them clarify their goals, options, boundaries, and tradeoffs before resuming; use the OCF coaching workflow when available.
 2. Read the user's available source material. If no job description is available, ask what role, direction, or output they want and continue from the resume or OCF evidence. If no resume or OCF is available, ask for career evidence before evaluating fit. Say nothing substantive until you have read the available material.
-3. If the user attached an existing OCF, use it as the career memory and treat the resume/JD as context. If no OCF is attached, briefly ask whether one exists; if not, proceed with a provisional master workflow using imported source material.
+3. If the user attached an existing OCF, start with that saved record and consider later corrections the user provides. A confirmed correction can guide this application even if the user saves it later. If no OCF is attached, briefly ask whether one exists; if not, proceed with a provisional master workflow using imported source material.
 4. Give a plain-language gap read:
    - Lead with the strongest evidence for the role’s core work, including relevant transferable experience.
    - Distinguish missing evidence from experience the user confirms they lack. Explain how much each material gap matters. Flag explicit eligibility barriers and give preferences proportionate weight.

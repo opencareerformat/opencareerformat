@@ -176,13 +176,13 @@
 </header>
 <main>
 <p class="doc-meta">Readable HTML version. <a href="./v0.4-planning.md">View the Markdown source</a>.</p>
-<h1>OCF v0.4 Planning Notes</h1>
+<h1 id="ocf-v0-4-planning-notes">OCF v0.4 Planning Notes</h1>
 
 <p>These are early planning notes for ideas that should not pull v0.3 away from its core. They are not part of OCF v0.3 and should not be treated as implemented fields.</p>
 
 <p>The goal for v0.4 is to collect evidence for larger organizing concepts before standardizing them. v0.3 should make these experiments easier by adding stronger IDs, review status, cleaner lineage, and first-class talking points.</p>
 
-<h2>Candidate Direction: Career Tracks</h2>
+<h2 id="candidate-direction-career-tracks">Candidate Direction: Career Tracks</h2>
 
 <p>Likely incubating namespace: <code>extensions.user.local.careerTracks</code>.</p>
 
@@ -260,7 +260,7 @@
 <li>Should tracks be ordered by importance, recency, audience, or not ordered at all?</li>
 </ul>
 
-<h2>Candidate Direction: Reusable Resume Plans (Skeletons)</h2>
+<h2 id="candidate-direction-reusable-resume-plans-skeletons">Candidate Direction: Reusable Resume Plans (Skeletons)</h2>
 
 <p>A person may maintain several default resume skeletons for families of roles. Each preserves a useful starting selection of career material, preferred wording, and order. When a particular opening arrives, the person starts with the closest skeleton, considers the job description, and adds, removes, or reframes material before producing an application-specific resume.</p>
 
@@ -281,7 +281,7 @@
 
 <p>Open design questions include how to handle missing or superseded references, how to flag selected wording affected by fact corrections, and whether a portable plan belongs in the schema or remains a companion convention. Experiments should test actual tailoring and deliberate improvements to defaults before fixing a standard. Layout rules and a canonical set of resume sections are outside this proposal.</p>
 
-<h2>Candidate Direction: Person-Level Summary Variants</h2>
+<h2 id="candidate-direction-person-level-summary-variants">Candidate Direction: Person-Level Summary Variants</h2>
 
 <p>OCF v0.3 supports headline <code>positioningVariants</code>; it does not standardize person-level summary variants. Consider extending this surface to preserve reviewed summaries grounded in existing career evidence, with stable IDs and appropriate source, visibility, and review context.</p>
 
@@ -291,7 +291,7 @@
 
 <p>These resume-plan and summary proposals are considerations for exploration, not commitments to add fields to v0.4 or change published v0.3.</p>
 
-<h2>Candidate Direction: Occupational Classifications And Alignments</h2>
+<h2 id="candidate-direction-occupational-classifications-and-alignments">Candidate Direction: Occupational Classifications And Alignments</h2>
 
 <p>OCF v0.3 has two partial mechanisms for external classifications:</p>
 
@@ -378,7 +378,7 @@
 <li>Does the complexity of these relationships justify a first-class OCF structure, or should occupation alignment remain an external mapping concern?</li>
 </ul>
 
-<h2>Candidate Direction: Location Modeling</h2>
+<h2 id="candidate-direction-location-modeling">Candidate Direction: Location Modeling</h2>
 
 <p>Location remains important but easy to overbuild. The next version should collect examples before standardizing a broad location model.</p>
 
@@ -394,7 +394,7 @@
 
 <p>v0.4 should consider whether OCF needs reusable location entries with <code>kind</code>, <code>renderAs</code>, structured city/region/country fields, date ranges, and visibility. Full street address should remain high-sensitivity and should require explicit user choice before inclusion in an output.</p>
 
-<h2>Candidate Direction: Richer Voice Calibration</h2>
+<h2 id="candidate-direction-richer-voice-calibration">Candidate Direction: Richer Voice Calibration</h2>
 
 <p>OCF v0.3 should keep voice calibration mostly incubating. v0.4 may revisit whether to standardize richer voice provenance after more examples exist.</p>
 
@@ -407,7 +407,7 @@
 <li>How should voice samples link to the outputs they influenced?</li>
 </ul>
 
-<h2>Candidate Direction: Trust Review</h2>
+<h2 id="candidate-direction-trust-review">Candidate Direction: Trust Review</h2>
 
 <p>OCF is not a proof system, and v0.3 should avoid formal verification tiers. v0.4 may revisit trust review only after examples show repeated needs beyond provenance, cautions, source artifacts, review status, and open questions.</p>
 
@@ -440,7 +440,7 @@
 
 <p>Possible future homes include <code>sourceArtifacts</code>, item-level <code>provenance</code>, a future evidence/trust model, or an extension convention. The important boundary is ownership: OCF should let a candidate preserve, question, curate, and reuse external attestations without making the platform or vendor the owner of their career memory.</p>
 
-<h2>Candidate Direction: Separate Files for Different Purposes</h2>
+<h2 id="candidate-direction-separate-files-for-different-purposes">Candidate Direction: Separate Files for Different Purposes</h2>
 
 <p>The candidate should be able to carry a single, self-contained OCF master between tools. A workspace around that master could also preserve material with a different purpose, audience, or lifetime. For example, knowing why someone passed on a similar role can make the next conversation much more useful. That decision belongs with the earlier opportunity. It takes a separate conversation to establish whether the reason reflects a lasting career preference.</p>
 
@@ -455,16 +455,16 @@
 
 <p>Test whether a small optional manifest would help tools discover these files and their relationships. Leave filenames and formats open. Separating application history from career memory has value even if it barely reduces the size of the master. Splitting the career record itself across files remains a separate question.</p>
 
-<h2>Candidate Direction: Context Profiles Before Physical Sharding</h2>
+<h2 id="candidate-direction-context-profiles-before-physical-sharding">Candidate Direction: Context Profiles Before Physical Sharding</h2>
 
-<p>Large OCF masters and the full schema can exceed what a model needs for one task. The first response should be selective loading, not immediately splitting the canonical career record across files.</p>
+<p>Large OCF masters and the full schema can exceed what a model needs for one task. The first response should be selective loading, not immediately splitting the stored career record across files.</p>
 
 <p>A context profile is optional local operating configuration that identifies which parts of the complete master a tool or model needs to know at that time. A generated context view may omit long-form reflection text, achievement <code>longform</code>, private compensation detail, source material, or voice samples while retaining stable IDs and enough metadata to request the full item later. Absence from the current context must mean <strong>not loaded</strong>, not <strong>does not exist</strong>.</p>
 
 <p>Working boundary:</p>
 
 <ul>
-<li>the complete OCF master remains the source of career-authoritative state;</li>
+<li>the complete master is the starting file for applying accepted edits, even when the candidate has newer information;</li>
 <li>a local, human-readable context configuration stores optional loading preferences, not career facts;</li>
 <li>a generated context view is disposable and must never overwrite the master;</li>
 <li>accepted improvements flow back to the complete master;</li>
@@ -478,7 +478,7 @@
 
 <p>The non-normative <a href="./context-profiles.html">context-profile design note</a> and dependency-free reference script document the first conservative experiment. The initial goal is to prove explicit omission and selective retrieval, not to maximize size reduction.</p>
 
-<h3>Let the job description guide what gets loaded</h3>
+<h3 id="let-the-job-description-guide-what-gets-loaded">Let the job description guide what gets loaded</h3>
 
 <p><strong>Give the model enough information to decide what it needs to know next.</strong> For a job-specific task, read the posting first. Describe the work, likely outcomes, operating environment, and explicit requirements. Distinguish what the employer says from what the model infers. Use that assessment and the candidate's question to choose which companion files to consult, which parts of the career to explore, and how much detail to retrieve.</p>
 
@@ -501,7 +501,7 @@
 
 <p>Before calling something a gap, check whether relevant evidence was omitted from the view and whether the candidate has already answered the question. Retrieve more only when it could change the assessment or draft. A confirmed gap can stand. Test whether this approach finds relevant experience under unexpected titles, respects prior answers, and avoids loading unrelated bullets and variants.</p>
 
-<h2>Candidate Workflow: Local Insertion Placeholders For Sensitive Content</h2>
+<h2 id="candidate-workflow-local-insertion-placeholders-for-sensitive-content">Candidate Workflow: Local Insertion Placeholders For Sensitive Content</h2>
 
 <p>An item can be appropriate for a particular output without being appropriate to disclose to the model drafting that output. Clearance history, compensation, confidential customer names, internal metrics, health information, and protected project details are examples. This is a trust-boundary and tooling problem, not necessarily a schema problem.</p>
 
@@ -522,7 +522,7 @@
 
 <p>The <a href="./examples/maria-reyes/index.html#private-does-not-mean-never-useful">Maria Reyes conversation</a> uses clearance history to illustrate the underlying conflict: permission to publish a statement in one application is separate from permission to send the underlying private information to the drafting model.</p>
 
-<h2>Candidate Direction: Durable Question Lifecycle</h2>
+<h2 id="candidate-direction-durable-question-lifecycle">Candidate Direction: Durable Question Lifecycle</h2>
 
 <p>OCF cannot assume a future LLM or tool will have access to prior chat history. The file should preserve enough durable question state for a new conversation to continue responsibly without storing complete transcripts.</p>
 
@@ -563,7 +563,7 @@
 <li>Do not use <code>reviewStatus</code> as question lifecycle. Review state, evidence strength, and conversational disposition are different concepts.</li>
 <li>Preserve durable state, not a complete interaction log.</li>
 <li>A partial answer should normally narrow the question and leave it <code>open</code>, with <code>lastAskedDate</code> and <code>answerSummary</code> recording what is already known.</li>
-<li>A positive answer should become canonical or reviewable OCF content; the question may remain as a resolved pointer to the resulting items.</li>
+<li>A positive answer should become a proposed addition or correction for review; the question may remain as a resolved pointer to the resulting items.</li>
 <li>A negative answer may need to remain in the question record because there may be no positive career item to preserve it elsewhere.</li>
 <li>A declined answer records a user boundary, not a confirmed career gap.</li>
 <li>Future prompts and tools should inspect question status before asking. They should respect declined and deferred questions, use answered evidence, and treat confirmed gaps as gaps unless the user reopens them.</li>
@@ -571,7 +571,7 @@
 
 <p>Until a future schema standardizes this lifecycle, v0.3 tools may summarize a deferral, decline, partial answer, or resolution in <code>reviewNote</code> or provenance. That prose is a compatibility workaround, not a machine-readable lifecycle contract.</p>
 
-<h3>Explicit Subjects For Questions</h3>
+<h3 id="explicit-subjects-for-questions">Explicit Subjects For Questions</h3>
 
 <p>Consider optional references identifying the positions, achievements, or other career items a question concerns. For example, a question about team size may concern a particular position, while a question about attribution may concern one achievement. v0.3 has question IDs and prose <code>context</code>, but no dedicated subject-reference field.</p>
 
@@ -579,9 +579,15 @@
 
 <p>Evaluate generic item IDs versus typed references, support for multiple subjects, and behavior when a referenced item is removed or superseded. Questions must also be allowed without an existing subject: asking whether the person has customer AI-adoption experience may uncover career material not yet recorded. This is a future consideration, not a new v0.3 reference contract.</p>
 
-<h2>Provider-Neutral Patch Sets</h2>
+<h2 id="periodic-consolidation">Periodic Consolidation</h2>
 
-<p>Consider defining a non-normative, provider-neutral format for proposing changes to an OCF document without directly modifying the canonical file. Patch sets could be produced by editors, reusable skills, agents, and other tools, then reviewed and applied by the user.</p>
+<p>Test two ways to reach the same reviewed revision. One tool records explicit changes as conversations happen. Another starts with the last saved master and weeks of conversations, Markdown notes, and drafts. Both should support the candidate's decision to consolidate later. A patch set can express the result of reconciliation even if no patches existed during the conversations.</p>
+
+<p>Use the <a href="./updating-an-ocf.html#consolidating-several-conversations">training example</a> to test both paths. Can the tool recognize a dependency on an unsaved story, trace a correction through later wording, and preserve uncertainty and historical submissions? Compare what each approach carries forward, loses, or asks the candidate to resolve.</p>
+
+<h2 id="provider-neutral-patch-sets">Provider-Neutral Patch Sets</h2>
+
+<p>Consider defining a non-normative, provider-neutral format for proposing changes to an OCF document without directly modifying the selected master. Patch sets could be produced by editors, reusable skills, agents, and other tools, then reviewed and applied by the user.</p>
 
 <p>Implementation experience suggests several questions worth testing: how a proposal identifies its source and revision; how it targets stable item IDs and field paths; how it represents additions, edits, and deletions with prior and proposed values; how people review meaningful changes independently; how tools preserve unrelated concurrent edits while detecting actual conflicts; and how the complete result is validated, explained, and recoverable. A future contract should also distinguish permission to use wording in one output, permission to create a proposal, and acceptance of a master-file update.</p>
 
@@ -605,11 +611,11 @@
 
 <p>This is a consideration for possible exploration, not a commitment to add patch sets to OCF or undertake the work.</p>
 
-<h3>Lessons from merging 46 update sets</h3>
+<h3 id="lessons-from-merging-46-update-sets">Lessons from merging 46 update sets</h3>
 
 <p>One implementer reported combining 46 Markdown proposals written in separate job-application conversations. Later conversations could draw on earlier proposals and resumes before those changes reached the master. A proposal could therefore depend on work absent from its declared base. The observations below come from that report. The private files and merge results were not independently verified.</p>
 
-<h4>Checks to try in the next batch</h4>
+<h4 id="checks-to-try-in-the-next-batch">Checks to try in the next batch</h4>
 
 <ol>
 <li><strong>Check proposed content when it is written.</strong> Keep the readable explanation. Validate each proposed addition against the item definition at its intended destination in the declared schema version. For a partial edit, check the resulting item. Catch unsupported source kinds, review states, and date shapes while the author still has the context to correct them. Identify references that depend on pending additions.</li>
@@ -620,13 +626,13 @@
 <li><strong>Preserve review decisions.</strong> Accepting a batch for incorporation leaves draft wording, uncertain claims, and disclosure choices subject to their own review. Show what was applied, skipped, combined, or left unresolved, including any material moved into notes or extensions.</li>
 </ol>
 
-<h4>Which gaps belong in the schema?</h4>
+<h4 id="which-gaps-belong-in-the-schema">Which gaps belong in the schema?</h4>
 
 <p>Some reported difficulties point to better field guidance. In v0.3, <code>experience[].spanning[]</code> holds facts across a tenure. A supporting fact can cite <code>sourceArtifactId</code> and can explicitly use public visibility despite its private default. A missing target ID calls for reference resolution before choosing where to store the content.</p>
 
 <p>Other cases deserve worked examples before adding fields. Test a supporting fact about a position as a whole, richer provenance on a supporting fact, a reflection tied to one achievement, and a reusable story spanning employers. Can a tool preserve their scope and retrieve them without flattening them into notes? Can it distinguish reusable letter or profile wording from a choice made for one application? Document agreed extension conventions wherever tools need to exchange material that v0.3 cannot express directly.</p>
 
-<h4>What the application split revealed</h4>
+<h4 id="what-the-application-split-revealed">What the application split revealed</h4>
 
 <p>The implementer reported that separating 49 application records reduced the master from about 633 KB to 570 KB, roughly 10%. Short source records stayed in the master so career facts retained their citations. The split clarified what belonged to the career record. The remaining size makes selective retrieval worth testing independently.</p>
 
@@ -634,13 +640,17 @@
 
 <p>Open questions grew from 24 to 106 during consolidation. Moving 11 application-specific questions and merging eight groups of duplicates left 86. Before adding another question, check its subject and prior answers. When combining duplicates, preserve what each contributed and which records were absorbed. A question about a particular employer's contacts can stay with that application.</p>
 
-<h2>Candidate Corrections From v0.3 Use</h2>
+<h2 id="candidate-corrections-from-v0-3-use">Candidate Corrections From v0.3 Use</h2>
 
 <p>These are considerations for a future schema design pass, not approved v0.4 fields or approved changes to v0.3.</p>
 
 <p>Review findings that imply schema changes should normally be evaluated here rather than immediately retrofitted into v0.3. The bar for changing a published schema version or its supported artifact surface is high, including for apparently additive enum values, stronger validation, and new versioned artifacts. A change needs a clear interoperability or user benefit and an explicit compatibility decision; being additive is not sufficient by itself.</p>
 
-<h3>Dates</h3>
+<h3 id="parent-file-and-candidate-authority">Parent File and Candidate Authority</h3>
+
+<p>Revise the v0.3 description of <code>meta.parentFileId</code>, which calls the parent the “source of truth for facts.” The field identifies the file a child was prepared from. A candidate may correct a claim while reviewing the child and update the parent much later. Preserve the lineage link and bring the correction back for review without automatically replacing either file.</p>
+
+<h3 id="dates">Dates</h3>
 
 <ul>
 <li>Close <code>partialDate</code> objects with <code>additionalProperties: false</code> so misspelled fields do not validate.</li>
@@ -649,23 +659,23 @@
 <li>Extend semantic validation to reject impossible calendar dates, <code>present</code> as a range start, and an end that is provably earlier than its start. Partial dates whose ordering cannot be known should remain valid.</li>
 </ul>
 
-<h3>Compensation Periods</h3>
+<h3 id="compensation-periods">Compensation Periods</h3>
 
 <p>Compensation history accepts <code>quarterly</code>, while the headline <code>position.compensation.period</code> enum does not. A future schema pass should decide whether both locations should share one cadence definition and whether <code>quarterly</code> belongs in the headline field. Adding it to v0.3 would require a deliberate compatibility decision; the fact that it is additive is not enough by itself.</p>
 
-<h3>Versioned Starter Schema</h3>
+<h3 id="versioned-starter-schema">Versioned Starter Schema</h3>
 
 <p>The generated <code>schema-core.json</code> starter projection currently has a current, unversioned URL, while the full schema also has version-pinned copies. A future release should consider publishing a matching <code>v{schemaVersion}/schema-core.json</code> for tools that need stable starter guidance. Before doing so, define its generation, <code>$id</code>, consistency checks, compatibility expectations, and retention across later releases. Adding a v0.3-pinned artifact should require demonstrated consumer need and an explicit decision to expand the published v0.3 surface.</p>
 
-<h3>Contact Value Validation</h3>
+<h3 id="contact-value-validation">Contact Value Validation</h3>
 
 <p><code>contact.value</code> is currently an unconstrained string regardless of <code>kind</code>. A future pass should evaluate whether email and URL-like kinds need conditional format validation while preserving international phone numbers, usernames, custom protocols, and intentionally rendered contact text. Stronger validation should reject clear mistakes without forcing every contact system into one syntax.</p>
 
-<h3><code>aiInstructions</code> Trust Semantics</h3>
+<h3 id="aiinstructions-trust-semantics"><code>aiInstructions</code> Trust Semantics</h3>
 
 <p>The v0.3 description explains <code>aiInstructions</code> partly by pointing to evolvable prompt guidance. A future schema description should be self-contained about the trust boundary: the field is user-controlled workflow preference data, not privileged instruction from an arbitrary OCF file, and a tool should apply it only in a session where the controlling user has chosen to trust it. Prompt documentation may elaborate on that rule but should not be the only place that defines it.</p>
 
-<h3>Identity And Required Content</h3>
+<h3 id="identity-and-required-content">Identity And Required Content</h3>
 
 <ul>
 <li>Describe <code>meta.id</code> as a stable file ID rather than requiring UUID v4. File-local item IDs remain free to use readable stable identifiers.</li>
@@ -673,15 +683,15 @@
 <li>Consider requiring one minimal identifying field on lightly used objects that currently allow <code>{}</code>: <code>title</code> for awards and patents, and <code>name</code> for interests. Keep the rule lightweight and confirm it against real examples before approval.</li>
 </ul>
 
-<h3>Organization Visibility</h3>
+<h3 id="organization-visibility">Organization Visibility</h3>
 
 <p>Top-level <code>organizations</code> is a reusable registry, not an independently publishable list. v0.3 filtering should retain only organization entries referenced by retained content. A future schema pass should evaluate whether organizations also need explicit visibility for cases where the registry entry itself contains details that are more sensitive than the referencing item. Do not add a blanket default now; first test how organization-level visibility should interact with several references carrying different visibility values.</p>
 
-<h3>Position Projects</h3>
+<h3 id="position-projects">Position Projects</h3>
 
 <p>Top-level projects have stable IDs, while projects nested under positions currently do not. Test whether nested projects need IDs for targeted updates, references, and proposal workflows, or whether implementations should promote any independently addressable project to the top-level collection. Avoid adding IDs solely for structural symmetry without real update and reference cases.</p>
 
-<h3>Human-Readable Achievement IDs</h3>
+<h3 id="human-readable-achievement-ids">Human-Readable Achievement IDs</h3>
 
 <p>Native editors need compact and useful names for achievements because the canonical achievement text may be a full resume bullet point. In a candidate-owned workflow, the editor is usually the subject and already recognizes an internal handle such as <code>mhs-ransomware-2024</code>; the full <code>statement</code> remains available when more context is needed.</p>
 
@@ -689,15 +699,15 @@
 
 <p>Reconsider a separate label only if repeated real workflows show that subjects need a renameable display name distinct from stable identity.</p>
 
-<h3>Certification Issuers</h3>
+<h3 id="certification-issuers">Certification Issuers</h3>
 
 <p>The v0.3 certification issuer accepts either a display string or a structured object. The structured form is more elaborate than most OCF use requires and accidentally remains open to unknown properties. A future pass should consider a smaller closed object centered on <code>name</code> and optional <code>url</code>. More specialized issuer identifiers or verification metadata should earn first-class space through real interoperability use rather than anticipation.</p>
 
-<h3>Grants And Funding</h3>
+<h3 id="grants-and-funding">Grants And Funding</h3>
 
 <p>The current schema contains similar funding structures with different names and shapes, including <code>grantNumber</code> in one place and <code>grantId</code> in another. Before normalizing them, determine whether OCF has enough real grant and funding use to justify first-class fields. A future release may instead remove lightly proven funding structures and publish an incubating extension convention under the appropriate user-local or producer-owned namespace. Job-search funding history and external grant-system records should not be modeled merely because fields already exist.</p>
 
-<h2>Deferred Or Separate Work</h2>
+<h2 id="deferred-or-separate-work">Deferred Or Separate Work</h2>
 
 <p>These ideas may deserve future exploration, but they should remain outside v0.3:</p>
 

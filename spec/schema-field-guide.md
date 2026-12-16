@@ -58,7 +58,7 @@ An OCF file is a structured career memory. The top-level `person` is always the 
 
 The same career fact may appear in several forms:
 
-- canonical fact: what happened
+- base claim: the account recorded in the underlying field, subject to review and correction
 - `longform`: the fuller story behind a claim
 - `narrativeVariants`: alternate audience-specific wording
 - `reflections`: private review or coaching material
@@ -472,7 +472,7 @@ See `spec/examples/open-source-project.json` for a compact example using Open Ca
 
 ## Achievements
 
-Achievements are canonical claims. They store what happened, not just how it should be worded in a resume.
+An achievement records a claim about what happened. Review its provenance and any corrections before choosing wording for a resume.
 
 Partial canonical example from Maria Reyes:
 

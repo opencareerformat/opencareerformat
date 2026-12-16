@@ -176,13 +176,27 @@
 </header>
 <main>
 <p class="doc-meta">Readable HTML version. <a href="./updating-an-ocf.md">View the Markdown source</a>.</p>
-<h1>Propose And Apply An OCF Update</h1>
+<h1 id="propose-and-apply-an-ocf-update">Propose And Apply An OCF Update</h1>
 
 <p>Use this workflow when a conversation, document, or downstream tool produces changes for an existing OCF master. Propose the specific changes, review them with the person, and apply the accepted changes to the complete current master.</p>
 
 <p>OCF v0.3 defines complete documents. It does not define an update-file schema or a standard patch envelope. The OCF schema tells you what the resulting document may contain; it does not specify how to package incremental operations. This page is workflow guidance. <a href="./v0.4-planning.html#provider-neutral-patch-sets">Provider-neutral patch sets</a> remain a future consideration.</p>
 
-<h2>Identify The Starting File</h2>
+<h2 id="consolidating-several-conversations">Consolidating Several Conversations</h2>
+
+<p>The candidate chooses when to update the master. Use the available conversations, notes, drafts, and corrections even if nobody recorded formal changes. Ask which file to build on if several versions are plausible. Preserve a distinction between the candidate's own account, a tool's suggestions, and what appeared in a particular output.</p>
+
+<p>For example, a candidate describes a training program in one conversation. A later resume uses that story before it reaches the master. Weeks later the candidate explains that the attendance figure was the largest class, not the usual class size.</p>
+
+<ul>
+<li>Reconcile the story and the correction together. The missing item in the starting file need not prevent a proposal to add the corrected account.</li>
+<li>Check related variants, talking points, and notes for the same claim. Flag wording that implies a typical class size. Preserve wording that accurately describes the largest class and leave submitted documents intact.</li>
+<li>If the typical size is still unknown, keep that uncertainty visible. Repetition across drafts adds no independent evidence.</li>
+</ul>
+
+<p>Present the proposed result for review. The candidate can correct the record without approving every earlier draft or deciding every open question.</p>
+
+<h2 id="identify-the-starting-file">Identify The Starting File</h2>
 
 <p>Read the complete master before preparing an update. Record its location, declared schema version, and <code>meta.id</code> when present. Locate the exact affected items by stable ID and read their surrounding context, including relevant provenance, variants, cautions, and open questions. If an item lacks an ID, identify it unambiguously and propose an ID where useful; never guess which of several similar items was intended.</p>
 
@@ -200,7 +214,7 @@
 
 <p>Avoid an unexplained label such as “version fc7c39ff475f.” Say whether it is a Git revision, a hash, or a literal <code>meta.version</code> value. Use the identifiers available in the workflow; Git is optional. A timestamp or familiar filename alone does not establish that the file is unchanged.</p>
 
-<h2>Prepare A Reviewable Proposal</h2>
+<h2 id="prepare-a-reviewable-proposal">Prepare A Reviewable Proposal</h2>
 
 <p>Readable Markdown with partial JSON fragments is sufficient. Label it as an update proposal and label any fragments as partial objects. It is not an independently valid OCF document. A tool may use its own machine-readable proposal format, but should identify that convention rather than claiming it is the OCF update format.</p>
 
@@ -231,7 +245,7 @@
 
 <p>Present the complete proposed set and identify what remains unresolved. Record which changes the person accepts. Generating a proposal or passing validation does not itself establish user acceptance or corroboration.</p>
 
-<h2>Apply Accepted Changes To The Current Master</h2>
+<h2 id="apply-accepted-changes-to-the-current-master">Apply Accepted Changes To The Current Master</h2>
 
 <ol>
 <li>Re-read the complete master immediately before application. Confirm the file identity and compare the starting revision information and affected values with the proposal's assumptions.</li>

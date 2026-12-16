@@ -6,7 +6,7 @@ description: Use as the shared router and local-workspace entry point for Open C
 # OCF Start
 
 Status: current  
-Last updated: 2026-08-04
+Last updated: 2026-12-16
 
 Compatible schema versions: OCF 0.3
 

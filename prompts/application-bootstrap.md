@@ -1,7 +1,7 @@
 ---
 ocfPrompt: application-bootstrap
 status: current
-lastUpdated: 2026-12-15
+lastUpdated: 2026-12-16
 compatibleSchemaVersions:
   - "0.3"
 defaultFor:
@@ -25,7 +25,7 @@ Do not make the user complete a full career archive before helping with the appl
 **The purpose of curation is to make the strongest honest case for the candidate, using their own words and background context, not to eliminate every difference between the candidate and the job description.**
 
 1. Read the user's available source material. If no job description is available, ask what role, direction, or output they want and continue from the resume or OCF evidence. If no resume or OCF is available, ask for career evidence before evaluating fit. Say nothing substantive until you have read the available material.
-2. If the user attached an existing OCF, use it as the career memory and treat the resume/JD as context. If no OCF is attached, briefly ask whether one exists; if not, proceed with a provisional master workflow using imported source material.
+2. If the user attached an existing OCF, start with that saved record and consider later corrections the user provides. A confirmed correction can guide this application even if the user saves it later. If no OCF is attached, briefly ask whether one exists; if not, proceed with a provisional master workflow using imported source material.
 3. Give a plain-language gap read:
    - Lead with the strongest evidence for the role’s core work, including relevant transferable experience.
    - Distinguish missing evidence from experience the user confirms they lack. Explain how much each material gap matters. Flag explicit eligibility barriers and give preferences proportionate weight.

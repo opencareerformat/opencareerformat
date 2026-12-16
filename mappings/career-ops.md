@@ -18,7 +18,7 @@ Reverse direction: `career-ops User Layer artifacts -> OCF master enrichment`.
 
 As career-ops runs, the candidate may accumulate durable material outside `cv.md`: a refined profile, proof points, writing samples, and STAR+R stories. These could become valuable OCF content once reviewed and approved by the user, so the career memory does not live only inside one tool's working directory.
 
-Both directions follow the general principles in this directory: export from an export-ready or curated file, preserve the master as source of truth, respect `visibility`, keep facts separate from display wording, and never invent facts to satisfy the target.
+Both directions follow the general principles in this directory: export from an export-ready or curated file, preserve the saved master until the candidate accepts changes, respect `visibility`, keep facts separate from display wording, and never invent facts to satisfy the target.
 
 ## Integration Paths
 
@@ -50,7 +50,7 @@ For a conventional resume export, curate hard. For a career-ops `cv.md`, include
 
 Do not overwrite a user-owned `cv.md` without explicit user action. Career-ops' update contract protects User Layer files from automatic upstream updates, but an agent or exporter may still help the user create or revise them. An OCF exporter should make that write deliberate and reviewable.
 
-Because career-ops re-reads `cv.md` on each evaluation, regenerating it from OCF after accepted master updates can keep the working directory in sync without making `cv.md` the durable source of truth.
+Career-ops re-reads `cv.md` on each evaluation. Review any independent changes there with the candidate before regenerating it from an updated OCF.
 
 ## Story Bank And Reflections
 

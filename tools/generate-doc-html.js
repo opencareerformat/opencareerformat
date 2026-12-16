@@ -15,7 +15,7 @@ const docs = [
   {
     source: "spec/context-profiles.md",
     title: "Selective Context Without Splitting the Master",
-    description: "How local OCF context profiles can reduce model context while preserving one complete authoritative master.",
+    description: "How local OCF context profiles can reduce model context while preserving the complete saved master.",
   },
   {
     source: "spec/usage-patterns.md",
@@ -24,6 +24,7 @@ const docs = [
   },
   {
     source: "spec/updating-an-ocf.md",
+    layout: "anchored",
     title: "Propose And Apply An OCF Update",
     description: "Prepare reviewable targeted changes and apply accepted updates to a complete current OCF master.",
   },
@@ -60,6 +61,7 @@ const docs = [
   },
   {
     source: "spec/v0.4-planning.md",
+    layout: "anchored",
     title: "OCF v0.4 Planning Notes",
     description: "Early parking-lot notes for larger Open Career Format concepts deferred beyond v0.3.",
   },

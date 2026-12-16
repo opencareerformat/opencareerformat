@@ -65,7 +65,7 @@ Explain the model briefly:
 2. If a folder exists, inspect names and obvious subfolders only. Do not deeply read private files unless needed.
 3. Propose a structure using either the existing folder or a new `career/` folder.
 4. Ask for confirmation before creating folders or copying files.
-5. Locate any existing OCF master. If multiple plausible masters exist, ask which one is authoritative.
+5. Locate any existing OCF master. If multiple plausible masters exist, ask the user which file to build on and whether other versions contain changes to reconcile.
 6. If no OCF exists, create the folders and leave master creation to the next workflow, such as the application bootstrap prompt, unless the user explicitly asks to create a blank starter.
 7. If a master exists, recommend making a dated backup before any workflow edits it.
 8. Ask whether to remember the chosen workspace on this machine by writing `~/.ocf-home`.

@@ -24,7 +24,11 @@
 
 Most career details disappear before you need them. The numbers, stories, decisions, and context that explain your work are scattered across memory, old documents, performance reviews, dashboards, notes, and systems you may not use forever.
 
-The Open Career Format (OCF) solves this. You build and update *one master file* that holds your private career memory — every job, every skill, every certification, every achievement, every useful note. Then, when you need a resume, profile, interview packet, or career-coach brief, a tool reads your master file and curates the version you need from memory you already trust.
+> **An OCF is a portable, structured representation of a person's career knowledge at a point in time. The person's knowledge, experiences, and understanding of their career continue to evolve between versions of that file.**
+
+**The candidate is the authority. The OCF is the record they have chosen to preserve.**
+
+You decide what to carry forward. A private master can preserve the context behind a single accomplishment or decades of experience. You can take that record to another tool, review it with a coach, or draw on it for a particular resume.
 
 ## Two Ways to Use OCF
 
@@ -72,6 +76,10 @@ For more detail, see [spec/usage-patterns.html](usage-patterns.html).
 
 ## How OCF Improves Over Time
 
+> **Creating an updated OCF is an act of consolidation and reconciliation. It may involve incorporating new information, correcting earlier understanding, resolving contradictions, and preserving uncertainty. It need not depend on a continuous sequence of formally recorded updates.**
+
+You might update your file after each conversation or work through dozens of applications before you revisit it. A later conversation may build on a story you told weeks earlier that never made it into the file. Both conversations can inform the next revision. The [update guide](updating-an-ocf.md) shows how to reconcile them.
+
 A first conversation turns existing resumes, notes, and remembered stories into useful career memory. The first OCF does not need to hold your complete career history; it needs to be an honest, valid file that can improve over time.
 
 Later conversations combine that OCF with a job description, goal, or question. The tool uses the career memory to help with the immediate need, while approved corrections, stories, and better wording make the same OCF more useful next time. Tools change and improve; the file carries the history between them.
@@ -108,7 +116,7 @@ OCF is a file format, not a platform. The master file is yours.
 
 OCF defines the format of a career-memory file, but local skills and tools may organize supporting material around it: source documents, backups, generated outputs, and optional workflow settings. Those files remain under the user's control and are not required to interpret an ordinary OCF file.
 
-A local tool may also create a reduced context view for a particular task. That view should clearly identify itself as incomplete and point back to the complete OCF; it should not put placeholders such as "see master file" into ordinary career fields. The complete OCF remains authoritative. See [Selective Context Without Splitting the Master](context-profiles.md) for the reference pattern.
+A local tool may also create a reduced context view for a particular task. That view should clearly identify itself as incomplete and point back to the complete OCF; it should not put placeholders such as "see master file" into ordinary career fields. Apply approved edits to the complete file so omitted material survives. See [Selective Context Without Splitting the Master](context-profiles.md) for the reference pattern.
 
 ## How to Keep OCF Useful
 
@@ -302,7 +310,7 @@ These fields are metadata for curation. They're not meaningful in the master fil
 
 **The purpose of curation is to make the strongest honest case for the candidate, using their own words and background context, not to eliminate every difference between the candidate and the job description.**
 
-OCF separates what is true from how it is prepared for use. Canonical fields store facts the person can defend: titles, dates, organizations, achievements, metrics, skills, credentials, and source history. Variants store audience-specific wording for those same facts. Curation selects, filters, questions, ranks, reorders, and sometimes lightly rewrites for a target. Exporters turn the curated content into files: resumes, cover letters, profiles, interview packets, JSON Resume, LER-RS, Schema.org JSON-LD, or other target formats.
+Within a file, “canonical” identifies the underlying field that variants draw on. Its contents remain open to correction. Examples include titles, dates, organizations, achievements, metrics, skills, credentials, and source history. Variants store audience-specific wording for those same facts. Curation selects, filters, questions, ranks, reorders, and sometimes lightly rewrites for a target. Exporters turn the curated content into files: resumes, cover letters, profiles, interview packets, JSON Resume, LER-RS, Schema.org JSON-LD, or other target formats.
 
 This distinction is one of the design goals of the format. `position.title` is the actual title, rank, billet, or best-known official title; `titleVariants` are defensible display labels for specific audiences. `achievement.statement`, metrics, and skills are the canonical claim; `narrativeVariants` preserve alternate bullet phrasing. `dateRange` stores structured dates; an exporter decides how those dates appear in the target file. `visibility`, `importance`, and `audiences` are curation signals, not resume text.
 
