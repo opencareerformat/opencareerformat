@@ -86,7 +86,19 @@ Later conversations combine that OCF with a job description, goal, or question. 
 
 > **The LLM proposes; you explain what it got right and wrong. OCF remembers both your story and how you want it told.**
 
-OCF does not ask an LLM to rewrite your career history. It gives the model enough structure to ask useful questions, probe for missing context, and propose ways of expressing what it hears. You remain the authority. When you correct, reject, qualify, or improve a suggestion, that response often reveals parts of your story you do not normally articulate. OCF preserves those lessons as corrections, cautions, voice guidance, and truthful variants so future conversations begin from a better understanding of you.
+### Finding the Words You Want to Keep
+
+> **The purpose of offering language to a candidate is often to elicit better language from the candidate. Preserve the resulting insight, context, and expression. Intermediate drafts and rejected suggestions need not become part of the career record.**
+
+Imagine a draft says you “transformed service delivery.” You say the description is accurate but you would never put it that way. A useful next question is “How would you describe it to someone who worked with you?”
+
+> “When I took over, our engineers spent half the morning figuring out who was supposed to call each customer back. I put the account managers in charge of callbacks so the engineers could work on the fixes.”
+
+Your answer explains the problem, the decision you made, and why. Those details were missing from the draft. You might keep that account privately and choose a shorter version for a profile. Neither requires saving the discarded sentence or banning the word “transformed” from future writing.
+
+> **Preserve what the candidate wants to remember and reuse, not the history of how the model helped them get there.**
+
+You can confirm what happened while still deciding whether a description is fair, whether it sounds like you, who may see it, and whether to use it for a particular application. Each decision stands on its own.
 
 ### Capturing a Memory While It Is Fresh
 
@@ -240,7 +252,7 @@ Several top-level fields exist primarily for the conversational use case. None o
 
 **goals** tells a coach or AI where the user is trying to go. The schema records where you've been; goals records where you want to be. The shape allows multiple target roles (each with a preference level — primary, secondary, open-to), multiple locations (including `remote` as a valid value), constraints that rule certain roles out, and motivations that explain why the user is looking. A coach or AI tailoring outputs reads goals first; without it, advice can only be generic. Defaults to private.
 
-**cautions** captures things the user explicitly does *not* want claimed on their behalf. The expected origin pattern is corrective: a coach or AI suggests a framing, the user pushes back, and the correction gets stored here so future drafts don't re-suggest the same overclaim. Cautions are not a list of weaknesses — they are constraints on positioning. Each entry records the claim to avoid, an optional reason, and provenance. Defaults to private.
+**cautions** records claims the person wants future writers to avoid. If you explain that you advised a project but never led it, a short caution can protect that distinction. If you simply prefer a different sentence, the better wording may be all you want to keep. A caution can include the reason and provenance and defaults to private.
 
 **openQuestions** is a working queue of things to revisit in future conversations — stories that need more mining, claims that need verifying, framings that aren't yet nailed down. Lets the user, coach, and AI pick up where they left off. The reflection mining pattern can park items here when a structured framing isn't obvious yet. Defaults to private.
 

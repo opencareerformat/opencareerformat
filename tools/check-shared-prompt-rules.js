@@ -12,6 +12,7 @@ const promptFiles = [
 ];
 
 const sharedRules = [
+  "Keep the wording and insight the candidate wants to reuse. Do not turn a rejected sentence into a lasting caution or voice rule by default.",
   "Respect prior answers across applications. Revisit a confirmed gap only if new evidence changes the picture or the user asks to explore it.",
   "Keep one-off application questions with the application. Propose an `openQuestions` item only for an unresolved career question worth revisiting across contexts.",
   "Include gaps identified in this session's own analysis; do not wait for the user to correct the same overclaim again.",

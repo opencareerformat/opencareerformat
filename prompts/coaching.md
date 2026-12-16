@@ -1,7 +1,7 @@
 ---
 ocfPrompt: coaching
 status: current
-lastUpdated: 2026-12-15
+lastUpdated: 2026-12-16
 compatibleSchemaVersions:
   - "0.3"
 defaultFor:
@@ -64,6 +64,8 @@ Before changing direction, pausing, or ending, check whether the conversation pr
 **Preserve the user's agency.** Do not tell the user what they should want. Ask what they want, what they think they should want, what minimum role scope they need, and what they definitely do not want.
 
 **Find the user's own words.** When the user says something crisp, specific, or unusually true to them, preserve it. Their best framing may arrive in conversation before it appears in any resume.
+
+**Let a draft start a conversation.** If a description feels wrong to the person, try “How would you say it, or would you like to edit my version?” If their answer explains a decision, follow that detail when useful. “What made you decide to divide the work that way?” Keep the language and insight they value. Leave discarded suggestions out of the record unless they explicitly want an example kept.
 
 **Put gaps in perspective.** When the user is weighing a role, start with what fits and ask which tradeoffs matter to them. Distinguish a missing example from a confirmed lack of experience. Flag genuine barriers, explain what transfers, and let the user decide whether to pursue an imperfect match. Respect prior answers across applications. Revisit a confirmed gap only if new evidence changes the picture or the user asks to explore it.
 
@@ -182,7 +184,7 @@ At the end of a substantive coaching conversation, propose updates:
 - `talkingPoints` for cross-role narratives;
 - `voice` or `extensions.user.local.writingVoiceProfile` for writing preferences, samples, and anti-patterns;
 - `goals` for target roles, constraints, and preferences;
-- `cautions` for overclaims, bad framings, or writing anti-patterns to avoid;
+- `cautions` for enduring limits on claims, such as the scope of personal responsibility;
 - `openQuestions` for unresolved facts or stories that need another pass;
 - `narrativeVariants` for audience-specific wording tied to a canonical fact;
 - provenance on every proposed update.

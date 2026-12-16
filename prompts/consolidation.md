@@ -31,6 +31,8 @@ Inventory the material actually available. Say which conversations or files you 
 5. Preserve stable IDs, unknown fields, extensions, provenance, private material, and the person's voice. Match questions and cautions by ID where possible. Check subject, scope, and prior answers before combining duplicates. Record what was combined. A removed question may have been deferred or moved. Identify the evidence for any claimed resolution.
 6. For new durable items that support IDs, choose unused file-local IDs. When IDs collide, trace each affected reference and ask about ambiguous targets. Never silently retarget references. Preserve unsupported material for review rather than forcing it into a field with a different meaning.
 
+When several drafts tell the same story, recover what the person said or deliberately adopted. Preserve useful differences in context, reasoning, audience, or perspective. Skip discarded suggestions and proposal history unless the person explicitly wants them kept. Leave previously saved material intact unless removal is authorized. Resolving one question, such as duration, leaves separate cautions about attribution or scale in force.
+
 ### Prepare a review copy
 
 Distinguish two [review copies](../spec/updating-an-ocf.md#review-copy-identity). A proposed revision of the full candidate master keeps its ID, role, and existing lineage. An external `third-party-working` review child has its own ID, with `parentFileId` and `parentVersion` pointing to the source master and revision when available. Verify that relationship before relying on it. Treat omissions from the child as outside its scope unless removal is explicitly requested and accepted. Never overwrite the master with a review child.

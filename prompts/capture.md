@@ -30,6 +30,8 @@ Show a short private note in ordinary language. Keep a distinctive phrase or sma
 
 If no file is available or the destination is unclear, the note itself is a useful result. Give it to the person to keep for [later consolidation](consolidation.md). Say plainly whether anything was saved. Do not invent an employer, position, date, or storage location.
 
+If the person rephrases your suggestion, use their version as the memory cue. Keep any new detail they want to remember. Leave the drafting exchange out of the note.
+
 ### When saving to OCF 0.3
 
 - Use a private reflection in `experience[].positions[].reflections[]` for a specific role or `experience[].reflections[]` for a memory about the wider tenure. If several destinations fit, ask before filing it.

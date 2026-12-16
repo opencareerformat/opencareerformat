@@ -48,7 +48,7 @@ When a source resume and target job description are the only inputs, the useful 
 - extract reusable facts, achievements, metrics, skills, education, certifications, and timeline entries;
 - lead with supported strengths and distinguish missing evidence from confirmed gaps. Respect prior answers across applications. Revisit a confirmed gap only if new evidence changes the picture or the user asks to explore it.
 - ask a short set of gating questions that would materially change the draft;
-- capture risky framings as proposed `cautions`;
+- propose `cautions` for lasting limits on claims the person wants respected;
 - Keep one-off application questions with the application. Propose an `openQuestions` item only for an unresolved career question worth revisiting across contexts.
 - preserve useful target-specific wording as `narrativeVariants` when it is tied to a real fact;
 - produce the requested resume, cover letter, or preparation notes using any answers received;
@@ -76,7 +76,7 @@ For a first useful OCF, prioritize:
 - `metrics`: numbers, scope, rank, attainment, growth, savings, revenue, team size, budget, volume, or other measurable support for an achievement.
 - `skills`: tools, platforms, domains, methodologies, certifications, regulatory areas, and durable competencies.
 - `education`: degrees, programs, schools, certificates, and training when applicable.
-- `cautions`: claims, framings, phrases, or assumptions the user has corrected or does not want repeated.
+- `cautions`: claims or misleading framings the user wants future writers to avoid.
 - `openQuestions`: anything important but uncertain, conflicting, missing, or worth asking later.
 
 When a complete local OCF 0.3 file and the reference tools are available, use `node reference/validator/validate-fragment.js --against MASTER --at POINTER -` with the proposed JSON on standard input. Use the actual JSON Pointer, such as `/experience/0/spanning/-` for an existing array. Read the returned diagnostics for ID collisions and broken references. A standalone fragment check covers structure only. Recheck the combined result after other pending additions are included.
@@ -178,12 +178,14 @@ Use `openQuestions` for reflection gaps worth revisiting only when they matter t
 
 ### Use Cautions as Guardrails
 
-Cautions are not weaknesses and not admissions. They are guardrails for future tools. Create or propose a caution when:
+Propose a caution when a lasting constraint would help a future writer. Examples include the following.
 
-- The user corrects an overclaim, title, metric, seniority implication, or framing.
-- A source artifact uses wording that may be audience-specific, inflated, outdated, or hard to defend.
-- You are tempted to make a plausible claim that the evidence does not support.
-- A draft phrase sounds polished but would put the user in a position of defending words they would not have chosen.
+- The user identifies an overclaim about title, scope, or seniority that future writers might repeat.
+- An old resume repeatedly attributes the team’s work to the candidate alone.
+- An unsupported claim is likely to recur and the person wants that risk recorded.
+- The person identifies a recurring misrepresentation they want future writers to avoid.
+
+When someone replaces a draft with a more specific account, preserve their words before editing. Check for new evidence about what they did and why. Propose any substantive correction separately from useful wording variants. A one-time phrasing preference alone needs no caution or permanent voice rule.
 
 Store the caution in plain language, with the reason and provenance when available. Future authoring, curation, and export work should read cautions before drafting.
 
