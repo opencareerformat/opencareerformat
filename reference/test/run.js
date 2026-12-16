@@ -39,6 +39,7 @@ testStandaloneValidator();
 testPythonCli();
 testContextProfile();
 require("./consolidation");
+require("./achievement-ids");
 require("./portable");
 console.log("reference behavior tests: PASS");
 

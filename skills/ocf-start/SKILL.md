@@ -72,6 +72,7 @@ Use this routing table:
 - If private files are involved in a Git repository, verify ignore rules before writing private career data.
 - If local file work is likely and the OCF workspace is unknown, ask about setup before routing into a file-writing workflow. Do not say setup is unnecessary; say it is the next local-workflow question.
 - Do not create or change `~/.ocf-home` silently. Treat it as an optional convenience pointer, not schema data or application state.
+- During the next authorized master revision, automatically assign a stable, unique ID to each achievement that lacks one, including tenure-wide and project achievements. Preserve existing IDs and references. Report these metadata additions separately from substantive edits. Ask only when resolving an ambiguity requires judgment. Read-only operations must never assign or persist IDs.
 
 ## Changing Direction and Preserving Work
 

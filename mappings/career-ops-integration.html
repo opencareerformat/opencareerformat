@@ -326,6 +326,8 @@
 
 <p>A plugin-generated initial OCF file begins as <code>third-party-working</code>, even when it validates against the plugin's pinned OCF schema. It can become a candidate-owned master only after OCF-native validation and person acceptance. A plugin write-back proposal for an existing master is likewise untrusted review input: it should identify the source OCF ID, schema version and hash, plus the plugin version or immutable build hash. OCF-native tooling re-evaluates it against the current complete master and applies only the accepted subset. When a connector returns a separate <a href="../spec/updating-an-ocf.html#review-copy-identity">review child</a>, give it a distinct ID and <code>third-party-working</code> role. Record the source master's ID and version in <code>meta.parentFileId</code> and <code>meta.parentVersion</code> when available. Omitted items stay in the master. Connector package verification and OCF document validation answer separate questions.</p>
 
+<p>Projection, validation, comparison, and review-child preparation must leave the source unchanged. When a selected achievement has no ID, retain its location and original content against the checked source revision for review. Do not invent a durable source reference. At the next authorized master revision, <a href="../spec/updating-an-ocf.html#achievement-ids-during-an-authorized-revision">fill missing achievement IDs</a> automatically. Use the saved IDs on subsequent projections. Report this maintenance separately and involve the candidate only if a target cannot be determined safely.</p>
+
 <h2>Shared Values</h2>
 
 <p>The projects appear to share useful values:</p>

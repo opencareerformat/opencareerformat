@@ -17,11 +17,11 @@
       "path": "skills/ocf-start/SKILL.md",
       "url": "https://opencareerformat.org/skills/ocf-start/SKILL.md",
       "lastUpdated": "2026-12-16",
-      "sha256": "bc0c000966d95c13d934614202dff08384f0d0503cf83c9174437734360bab11",
+      "sha256": "ba9cfe9668cd2279d1eb11e9f74d270a1fcc992cfe190eefce2fa3cdbdc28480",
       "files": {
         "SKILL.md": {
           "url": "https://opencareerformat.org/skills/ocf-start/SKILL.md",
-          "sha256": "bc0c000966d95c13d934614202dff08384f0d0503cf83c9174437734360bab11"
+          "sha256": "ba9cfe9668cd2279d1eb11e9f74d270a1fcc992cfe190eefce2fa3cdbdc28480"
         },
         "references/local-setup.md": {
           "url": "https://opencareerformat.org/skills/ocf-start/references/local-setup.md",

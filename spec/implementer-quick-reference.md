@@ -25,6 +25,7 @@ The schema remains the validation contract. If skill or prompt advice conflicts 
 
 | When recording | Field | Tool behavior |
 |---|---|---|
+| An achievement without an ID | `achievements[].id`, `spanning[].id` | Accept on read. Fill automatically during an authorized master revision, retain thereafter, and report separately as metadata. |
 | A responsibility across roles at one employer | `experience[].spanning[]` | Use the same achievement shape as `positions[].achievements[]`. Include both paths when looking for evidence. |
 | A source for one supporting fact | `supportingFacts[].sourceArtifactId` | Cite the source artifact's ID directly. A supporting fact has no `provenance` object. |
 | A supporting fact's intended audience | `supportingFacts[].visibility` | Default to `private` when absent. Accept explicit `private`, `shared`, or `public`. Check the parent claim separately. |

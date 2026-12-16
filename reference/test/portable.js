@@ -76,6 +76,17 @@ try {
   copy("standalone.cjs");
   copy("standalone-formats.cjs");
   copy("../schema-index.json");
+  copy("prepare-revision.cjs");
+  consume(master => {
+    const { prepareRevision } = require("./prepare-revision.cjs");
+    const schemaIndex = require("./schema-index.json");
+    const options = { schemaIndex, authorized: true };
+    const { document, metadata } = prepareRevision(master, options);
+    assert.equal(metadata.length, 10);
+    assert.equal(prepareRevision(document, options).metadata.length, 0);
+    assert.deepEqual(require("./standalone-semantic.cjs").validateSemantic(document), []);
+  }, require("../../spec/examples/maria-reyes/maria-reyes-revision-7.ocf.json"));
+
   const report = compare(master, child);
   assert.match(render(report), /omissions do not request deletion/);
   assert.equal(report.introduced.length, 0);

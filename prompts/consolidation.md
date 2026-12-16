@@ -47,6 +47,8 @@ Compare the starting file and review copy with `reference/validator/compare.js`.
 
 Give a short account of what changed, what stayed out, what remains uncertain, which checks ran, and where the review copy and backup are. If validation is unavailable or fails, keep the result clearly labeled as a proposal and leave the master untouched.
 
+During the next authorized master revision, automatically assign a stable, unique ID to each achievement that lacks one, including tenure-wide and project achievements. Preserve existing IDs and references. Report these metadata additions separately from substantive edits. Ask only when resolving an ambiguity requires judgment. Read-only operations must never assign or persist IDs. Use the [revision helper](../reference/validator/README.md) on the complete accepted working copy before final versioning and validation. Keep changed claims visible in the substantive diff.
+
 Before replacing the master, confirm the candidate has authorized the changes and the save. Re-read the starting file and reconcile intervening edits. Apply only accepted changes and dependencies, validate again, and verify the final differences against the accepted set. Keep the prior version recoverable. If you cannot edit files, return reviewable proposals and explain what still needs to be applied.
 
 See [Propose and apply an OCF update](../spec/updating-an-ocf.md) and the [local tool instructions](../reference/validator/README.md).

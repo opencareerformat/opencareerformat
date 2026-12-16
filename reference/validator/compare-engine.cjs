@@ -21,7 +21,7 @@ function entries(array, pattern, idPaths) {
   ]);
 }
 
-function inspect(doc, { idPaths, index, documentErrors }) {
+function inspect(doc, { idPaths, index, documentErrors }, original = doc) {
   const paths = new Map();
   const references = [];
   const controls = new Map();
@@ -53,12 +53,47 @@ function inspect(doc, { idPaths, index, documentErrors }) {
     }
   }
   visit(doc, [], "", "");
-  const diagnostics = documentErrors(doc);
+  const diagnostics = documentErrors(original);
   if (!Array.isArray(diagnostics)) throw new TypeError("documentErrors must return an array of diagnostics.");
   const errors = diagnostics.map(error => ({
     ...error, instancePath: paths.get(error.instancePath) || error.instancePath,
   }));
   return { errors, references, controls, wording };
+}
+
+// Align only an observed ID addition to an otherwise unchanged achievement.
+// Never assign an ID to either input or guess across a simultaneous rewrite.
+function alignAchievementIds(before, after, { idPaths }, metadata) {
+  const aligned = structuredClone(before);
+  function visit(old, next, pattern, path) {
+    if (Array.isArray(old) && Array.isArray(next)) {
+      const member = [...pattern, "*"];
+      if (["achievements", "spanning"].includes(pattern.at(-1)) && idPaths.has(quote(member))) {
+        const existing = new Set(old.map(item => item?.id));
+        const incoming = entries(next, pattern, idPaths);
+        for (const [i, item] of old.entries()) {
+          if (!object(item) || Object.hasOwn(item, "id") || !incoming[i]) continue;
+          const [label, candidate] = incoming[i];
+          if (!label.startsWith("[id=") || !candidate.id || existing.has(candidate.id)) continue;
+          const { id, ...content } = candidate;
+          if (!equal(item, content)) continue;
+          item.id = id;
+          metadata.push({ path: path + label + "/id", id });
+        }
+        return;
+      }
+      const right = new Map(entries(next, pattern, idPaths));
+      for (const [label, item] of entries(old, pattern, idPaths)) {
+        visit(item, right.get(label), member, path + label);
+      }
+    } else if (object(old) && object(next)) {
+      for (const key of Object.keys(old)) {
+        if (Object.hasOwn(next, key)) visit(old[key], next[key], [...pattern, key], path + "/" + escape(key));
+      }
+    }
+  }
+  visit(aligned, after, [], "");
+  return aligned;
 }
 
 function createComparator({ schemaIndex, documentErrors }) {
@@ -82,7 +117,9 @@ function createComparator({ schemaIndex, documentErrors }) {
 
 function compareDocuments(before, after, context) {
   const { idPaths } = context;
-  const base = inspect(before, context);
+  const metadata = [];
+  const aligned = alignAchievementIds(before, after, context, metadata);
+  const base = inspect(aligned, context, before);
   const proposal = inspect(after, context);
   const changes = [];
   const affected = new Set();
@@ -127,7 +164,7 @@ function compareDocuments(before, after, context) {
       changes.push({ kind, path, before: old, after: next });
     }
   }
-  diff(before, after, [], "");
+  diff(aligned, after, [], "");
   for (const path of new Set([...base.controls.keys(), ...proposal.controls.keys()])) {
     if (!equal(base.controls.get(path), proposal.controls.get(path))) controls.add(path);
   }
@@ -163,7 +200,7 @@ function compareDocuments(before, after, context) {
     introduced: proposal.errors.filter(error => !prior.has(quote(error))),
     remaining: proposal.errors.filter(error => prior.has(quote(error))),
     cleared: base.errors.filter(error => !current.has(quote(error))),
-    changes, questions: [...questions], controls: [...controls], review: [...review],
+    changes, metadata, questions: [...questions], controls: [...controls], review: [...review],
   };
 }
 

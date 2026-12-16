@@ -207,6 +207,7 @@
 <table>
 <thead><tr><th>When recording</th><th>Field</th><th>Tool behavior</th></tr></thead>
 <tbody>
+<tr><td>An achievement without an ID</td><td><code>achievements[].id</code>, <code>spanning[].id</code></td><td>Accept on read. Fill automatically during an authorized master revision, retain thereafter, and report separately as metadata.</td></tr>
 <tr><td>A responsibility across roles at one employer</td><td><code>experience[].spanning[]</code></td><td>Use the same achievement shape as <code>positions[].achievements[]</code>. Include both paths when looking for evidence.</td></tr>
 <tr><td>A source for one supporting fact</td><td><code>supportingFacts[].sourceArtifactId</code></td><td>Cite the source artifact's ID directly. A supporting fact has no <code>provenance</code> object.</td></tr>
 <tr><td>A supporting fact's intended audience</td><td><code>supportingFacts[].visibility</code></td><td>Default to <code>private</code> when absent. Accept explicit <code>private</code>, <code>shared</code>, or <code>public</code>. Check the parent claim separately.</td></tr>

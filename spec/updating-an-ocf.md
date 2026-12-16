@@ -20,7 +20,7 @@ Present the proposed result for review. The candidate can correct the record wit
 
 ## Identify The Starting File
 
-Read the complete master before preparing an update. Record its location, declared schema version, and `meta.id` when present. Locate the exact affected items by stable ID and read their surrounding context, including relevant provenance, variants, cautions, and open questions. If an item lacks an ID, identify it unambiguously and propose an ID where useful; never guess which of several similar items was intended.
+Read the complete master before preparing an update. Record its location, declared schema version, and `meta.id` when present. Locate the exact affected items by stable ID and read their surrounding context, including relevant provenance, variants, cautions, and open questions. If an item lacks an ID, identify it unambiguously by its location and prior content; never guess which of several similar items was intended.
 
 State what identifies the starting revision. These identifiers serve different purposes:
 
@@ -79,12 +79,24 @@ For example, a fictional proposal might read:
 
 Present the complete proposed set and identify what remains unresolved. Record which changes the person accepts. Generating a proposal or passing validation does not itself establish user acceptance or corroboration.
 
+## Achievement IDs During an Authorized Revision
+
+During the next authorized master revision, automatically assign a stable, unique ID to each achievement that lacks one, including tenure-wide and project achievements. Preserve existing IDs and references. Report these metadata additions separately from substantive edits. Ask only when resolving an ambiguity requires judgment. Read-only operations must never assign or persist IDs.
+
+This is maintenance within an already authorized revision. A missing ID is valid in v0.3 and does not justify initiating an edit, forcing a migration, or asking someone to approve each identifier. Reading, validation, comparison, projection, export, and preparation of an external review child leave the master untouched.
+
+Apply the rule to every actual achievement in the complete working master, including `experience[].spanning[]`, position and nested project achievements, education, top-level projects, governance, memberships, service, and teaching. Keep each ID through later wording changes and reordering. Reserve existing identifiers and reference targets across the document. A generated collision calls for a fresh ID. Two unkeyed achievements with identical wording can receive different IDs without merging them.
+
+If a proposed correction could refer to either achievement, ask which one the candidate meant. Never guess a missing reference target, renumber an existing duplicate, or treat an ID as evidence of approval. Show the number of assigned IDs and keep the path-to-ID list available alongside the substantive diff.
+
+The [revision helper](../reference/validator/README.md) works on the full revision after accepted edits and before final versioning and validation. If the same achievement also changed substantively, compare the accepted edits separately from the mechanical assignment pass.
+
 ## Apply Accepted Changes To The Current Master
 
 1. Re-read the complete master immediately before application. Confirm the file identity and compare the starting revision information and affected values with the proposal's assumptions.
 2. If the file changed, inspect the differences. Preserve unrelated edits. If an affected value changed, a target disappeared, or a dependency is unresolved, return that change for review rather than overwriting it or silently retargeting it. A tool may conservatively refuse a stale proposal altogether.
 3. Apply only the accepted changes and their explicitly accepted dependencies. Preserve unmentioned content, stable IDs, provenance, extensions, and unknown fields. Do not reconstruct the master from a resume, curated subset, proposal fragments, or partial model context.
-4. Preserve the master's `meta.id`. Update `meta.version` and `meta.lastModified` if the workflow manages those fields. Preserve a recoverable prior copy through the user's existing backup or versioning practice.
+4. Fill missing achievement IDs as described above. Preserve the master's `meta.id`. Update `meta.version` and `meta.lastModified` if the workflow manages those fields. Preserve a recoverable prior copy through the user's existing backup or versioning practice.
 5. Validate the resulting complete document against its declared OCF schema and check semantic integrity, including IDs and references. Validate after combining changes: individually plausible fragments can conflict in the complete file. If validation fails, retain the proposal for correction and leave the prior master intact.
 6. Review the resulting diff against the accepted set, then save the validated result as the master under the agreed workflow. If a tool can detect intervening edits during this step, it should refuse to overwrite them. If further substantive changes are needed, present those for acceptance first.
 7. Report which changes were applied, skipped, or left unresolved, the validation result, and where the updated master and recoverable prior version can be found.

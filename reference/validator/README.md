@@ -77,7 +77,8 @@ applying proposed updates, or using any externally facing output.
 ## Review a proposed OCF 0.3 revision
 
 Run these local commands from the repository root after the validator dependencies
-are installed. They write only to the terminal. Treat the output as private.
+are installed. Comparison and fragment validation write only to the terminal.
+Revision preparation explicitly creates a separate output file. Treat the output as private.
 It can include sensitive values from both files.
 
 ### Check a fragment
@@ -129,6 +130,31 @@ through parent lineage follow the [usual rules](../../spec/semantic-integrity.md
 An allowed unresolved reference does not verify the parent's contents.
 Revalidate the complete combined revision before saving.
 
+### Prepare an authorized master revision
+
+After authorization and application of accepted edits, run this once on the
+complete working revision, before final versioning and saving. A missing ID
+does not trigger its own save. Never invoke this as part of a read, comparison,
+export, or connector projection.
+
+```bash
+node reference/validator/prepare-revision.cjs --authorized working.json prepared.json
+```
+
+The command validates the result, writes only to a new file, and prints
+`metadata` containing the assigned IDs and JSON Pointer paths. It refuses to
+overwrite files. The flag records the caller's decision to run the write step.
+It cannot establish the candidate's consent. Preserve the original backup
+and apply the [normal save checks](../../spec/updating-an-ocf.md).
+
+Connectors can copy [prepare-revision.cjs](prepare-revision.cjs) and call
+`prepareRevision(working, { authorized: true, schemaIndex })` with the matching
+v0.3 index. It returns `{ document, metadata }` without modifying the input.
+The caller validates the full result and manages the save. Use the returned
+copy through the rest of the revision. Each absent achievement ID receives
+an opaque `ach-` UUID once. Reuse those IDs on subsequent revisions.
+Never replace existing IDs or infer a link from similar wording.
+
 ### Compare complete files
 
 ```bash
@@ -148,7 +174,9 @@ revisions belong together even if both pass.
 
 Within the same collection, unique local IDs identify items. `[#0]` denotes
 the first sibling without a usable unique ID. These siblings match by position
-among themselves. Reordering, assigning an ID, or moving an item between parents
+among themselves. For an otherwise unchanged achievement at the same position,
+a newly supplied ID appears in `metadata` separately from changes. Reordering,
+simultaneous rewriting and ID assignment, or moving an item between parents
 can produce apparent edits or removal and addition. Report paths are for review,
 not executable patches.
 
@@ -216,7 +244,7 @@ Declare the version your validator actually implements. The engine cannot
 inspect a callback to prove it implements that version.
 
 The report contains `startingErrors`, `introduced`, `remaining`, `cleared`,
-`changes`, `questions`, `controls`, and advisory `review` notes. Keep reports
+`changes`, `metadata`, `questions`, `controls`, and advisory `review` notes. Keep reports
 private. The engine never applies changes. The existing `compare.js` CLI
 and its `compare` and `render` exports use the repository's default adapter.
 

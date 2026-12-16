@@ -126,6 +126,8 @@ It should not import Career-Ops runtime state back into OCF:
 
 A plugin-generated initial OCF file begins as `third-party-working`, even when it validates against the plugin's pinned OCF schema. It can become a candidate-owned master only after OCF-native validation and person acceptance. A plugin write-back proposal for an existing master is likewise untrusted review input: it should identify the source OCF ID, schema version and hash, plus the plugin version or immutable build hash. OCF-native tooling re-evaluates it against the current complete master and applies only the accepted subset. When a connector returns a separate [review child](../spec/updating-an-ocf.md#review-copy-identity), give it a distinct ID and `third-party-working` role. Record the source master's ID and version in `meta.parentFileId` and `meta.parentVersion` when available. Omitted items stay in the master. Connector package verification and OCF document validation answer separate questions.
 
+Projection, validation, comparison, and review-child preparation must leave the source unchanged. When a selected achievement has no ID, retain its location and original content against the checked source revision for review. Do not invent a durable source reference. At the next authorized master revision, [fill missing achievement IDs](../spec/updating-an-ocf.md#achievement-ids-during-an-authorized-revision) automatically. Use the saved IDs on subsequent projections. Report this maintenance separately and involve the candidate only if a target cannot be determined safely.
+
 ## Shared Values
 
 The projects appear to share useful values:
