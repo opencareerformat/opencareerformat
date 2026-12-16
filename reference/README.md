@@ -23,6 +23,10 @@ OCF is tool- and model-neutral. The Ollama example is included because local LLM
 
 For periodic consolidation, [compare a proposed revision or check a fragment](validator/README.md) locally. Both commands are read-only and use the existing validator dependencies.
 
+> **Where OCF defines deterministic behavior that multiple implementations must reproduce consistently, provide a portable reference implementation that consumers can use independently of the OCF repository.**
+
+The [portable validator and comparison modules](validator/README.md) run in Node without installed packages. Consumers can use the semantic checks alone or supply a matching document validator and schema index to the comparison engine.
+
 ## Generated Schema Index
 
 `reference/schema-index.json` is a generated, version-specific implementer aid. It contains no candidate data. It records schema paths and defaults needed by reference behavior, including path-sensitive visibility defaults, visibility-free structural paths, and ID/reference information used for semantic checks.

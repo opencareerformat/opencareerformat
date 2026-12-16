@@ -33,7 +33,9 @@ Inventory the material actually available. Say which conversations or files you 
 
 ### Prepare a review copy
 
-Work from a copy of the full master. Group the proposed changes so the candidate can accept or decline them independently. Show the affected item, old and proposed values, source or reason, and any dependent choices. Separate repairs to the starting file from newly learned information. Ask only questions that would materially change the result.
+Distinguish two [review copies](../spec/updating-an-ocf.md#review-copy-identity). A proposed revision of the full candidate master keeps its ID, role, and existing lineage. An external `third-party-working` review child has its own ID, with `parentFileId` and `parentVersion` pointing to the source master and revision when available. Verify that relationship before relying on it. Treat omissions from the child as outside its scope unless removal is explicitly requested and accepted. Never overwrite the master with a review child.
+
+Prepare the proposed master revision from a copy of the complete current master. Group the proposed changes so the candidate can accept or decline them independently. Show the affected item, old and proposed values, source or reason, and any dependent choices. Separate repairs to the starting file from newly learned information. Ask only questions that would materially change the result.
 
 Keep draft wording and unresolved claims visibly unreviewed. Permission to consolidate does not confirm every claim, grant permission to disclose private information, or reverse a do-not-use decision. Preserve the master's identity and update revision metadata according to the user's existing convention.
 

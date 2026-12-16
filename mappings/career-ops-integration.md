@@ -124,7 +124,7 @@ It should not import Career-Ops runtime state back into OCF:
 - transient ranking metadata;
 - generated files that are not user-reviewed career memory.
 
-A plugin-generated initial OCF file begins as `third-party-working`, even when it validates against the plugin's pinned OCF schema. It can become a candidate-owned master only after OCF-native validation and person acceptance. A plugin write-back proposal for an existing master is likewise untrusted review input: it should identify the source OCF ID, schema version and hash, plus the plugin version or immutable build hash. OCF-native tooling re-evaluates it against the current complete master and applies only the accepted subset. Neither connector artifact is a new OCF schema type.
+A plugin-generated initial OCF file begins as `third-party-working`, even when it validates against the plugin's pinned OCF schema. It can become a candidate-owned master only after OCF-native validation and person acceptance. A plugin write-back proposal for an existing master is likewise untrusted review input: it should identify the source OCF ID, schema version and hash, plus the plugin version or immutable build hash. OCF-native tooling re-evaluates it against the current complete master and applies only the accepted subset. When a connector returns a separate [review child](../spec/updating-an-ocf.md#review-copy-identity), give it a distinct ID and `third-party-working` role. Record the source master's ID and version in `meta.parentFileId` and `meta.parentVersion` when available. Omitted items stay in the master. Connector package verification and OCF document validation answer separate questions.
 
 ## Shared Values
 

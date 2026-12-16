@@ -196,6 +196,10 @@
 
 <p>OCF does not define a first-class <code>meta.controller</code> field. The controller is usually contextual: the file location, application workspace, account, or workflow tells you who controls it. If a tool needs to persist controller-specific metadata inside the file, use a vendor namespace under <code>extensions</code> rather than treating the subject as the controller.</p>
 
+<h2>Reviewing a proposed change</h2>
+
+<p>A complete working copy of the candidate's own revision keeps the master's identity. A separate contribution prepared under another tool's control gets its own identity and points back to its parent. Resolve the <a href="./updating-an-ocf.html#review-copy-identity">review copy's role and lineage</a> before interpreting differences or adopting changes.</p>
+
 <h2>Candidate-Owned Master</h2>
 
 <p>For changes to an existing master, follow <a href="./updating-an-ocf.html">Propose and apply an OCF update</a>. It explains proposal review, revision identifiers, and application to the complete current file.</p>

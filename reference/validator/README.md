@@ -135,7 +135,12 @@ Revalidate the complete combined revision before saving.
 node reference/validator/compare.js spec/examples/maria-reyes/maria-reyes-revision-6.ocf.json spec/examples/maria-reyes/maria-reyes-revision-7.ocf.json
 ```
 
-The first file is the starting revision. The second is the proposed replacement.
+The first file is the starting revision. The second may be a proposed master
+revision or a separate [review child](../../spec/updating-an-ocf.md#review-copy-identity).
+A change labeled `removed` means absent from the second file. Never infer a
+deletion request or a resolved issue solely from an omission. A third-party
+child can omit entire sections. Check its distinct ID and parent lineage,
+then revalidate accepted changes against the actual master.
 The report runs structural and semantic checks on both, separates new, remaining,
 and cleared diagnostics, and shows changes including old and new values. A
 diagnostic is matched by location, rule, and error details. Check that the
@@ -156,7 +161,66 @@ find every paraphrase, or authorize changes. Follow the
 [consolidation prompt](../../prompts/consolidation.md) to reconcile these with
 the candidate.
 
-Both commands exit 0 on a passing fragment or proposed file, 1 on validation
+The fragment and comparison commands exit 0 on a passing fragment or proposed file, 1 on validation
 failure, and 2 on input or usage errors. An invalid starting file remains visible
 in the report even when the proposed file passes. Use the ordinary validator
 for other schema versions.
+
+## Portable Node modules
+
+Copy the required files from the same OCF revision. Pin that revision along
+with the schema version. No package install, network access, or repository
+layout is required at runtime. Retain the applicable license notices.
+
+| Task | Files to copy from this directory |
+|---|---|
+| Structural validation with formats | [standalone.cjs](standalone.cjs) and [standalone-formats.cjs](standalone-formats.cjs) together |
+| Whole-document semantic checks only | [standalone-semantic.cjs](standalone-semantic.cjs) alone, with its rules and ID paths embedded |
+| Comparison with your own validator | [compare-engine.cjs](compare-engine.cjs) and a matching [schema index](../schema-index.json) supplied by the caller |
+
+Call `validateSemantic(document)` with a parsed OCF document of the declared
+version. It returns an array of diagnostics, empty on success. Run structural
+validation too. A semantic pass alone cannot establish that the file has a
+valid shape. The semantic module rejects an absent or mismatched schema version.
+
+For a complete example, place all five files in one folder with this CommonJS
+module. The function passed to the engine may instead wrap an existing bundled
+validator. It must synchronously return an array of errors for each document.
+Use stable `instancePath` JSON Pointers, `keyword`, `message`, and optional
+`params` so diagnostics compare consistently.
+
+```js
+const schemaIndex = require("./schema-index.json");
+const structure = require("./standalone.cjs");
+const semantic = require("./standalone-semantic.cjs");
+const { createComparator } = require("./compare-engine.cjs");
+
+if (structure.schemaVersion !== semantic.schemaVersion) {
+  throw new Error("Mismatched OCF validators");
+}
+
+function documentErrors(doc) {
+  const errors = structure(doc) ? [] : structure.errors.map(
+    ({ instancePath, keyword, message, params }) => ({ instancePath, keyword, message, params })
+  );
+  return [...errors, ...semantic.validateSemantic(doc)];
+}
+documentErrors.schemaVersion = structure.schemaVersion;
+module.exports = createComparator({ schemaIndex, documentErrors });
+```
+
+Call the returned function as `compare(before, after)`. It checks both version
+declarations against the index before invoking your validator. The factory
+requires `documentErrors.schemaVersion` to match `schemaIndex.schemaVersion`.
+Declare the version your validator actually implements. The engine cannot
+inspect a callback to prove it implements that version.
+
+The report contains `startingErrors`, `introduced`, `remaining`, `cleared`,
+`changes`, `questions`, `controls`, and advisory `review` notes. Keep reports
+private. The engine never applies changes. The existing `compare.js` CLI
+and its `compare` and `render` exports use the repository's default adapter.
+
+Maintainers regenerate the validators with `node tools/generate-schema-index.js`
+followed by `node reference/validator/generate-standalone.js` from the repository
+root. The build uses the pinned development environment. The reference tests
+exercise the copied modules outside the checkout.

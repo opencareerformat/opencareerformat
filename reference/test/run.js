@@ -39,6 +39,7 @@ testStandaloneValidator();
 testPythonCli();
 testContextProfile();
 require("./consolidation");
+require("./portable");
 console.log("reference behavior tests: PASS");
 
 function testPrivateDefaults() {

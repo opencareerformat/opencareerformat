@@ -16,6 +16,10 @@ In a candidate-owned master, these roles often collapse: the subject is the cand
 
 OCF does not define a first-class `meta.controller` field. The controller is usually contextual: the file location, application workspace, account, or workflow tells you who controls it. If a tool needs to persist controller-specific metadata inside the file, use a vendor namespace under `extensions` rather than treating the subject as the controller.
 
+## Reviewing a proposed change
+
+A complete working copy of the candidate's own revision keeps the master's identity. A separate contribution prepared under another tool's control gets its own identity and points back to its parent. Resolve the [review copy's role and lineage](updating-an-ocf.md#review-copy-identity) before interpreting differences or adopting changes.
+
 ## Candidate-Owned Master
 
 For changes to an existing master, follow [Propose and apply an OCF update](updating-an-ocf.md). It explains proposal review, revision identifiers, and application to the complete current file.

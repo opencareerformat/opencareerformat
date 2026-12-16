@@ -33,6 +33,8 @@ function documentErrors(doc) {
   return [...structuralErrors(ajv.getSchema(schema.$id), doc), ...validateSemantic(doc)];
 }
 
+documentErrors.schemaVersion = schema.properties.schemaVersion.const;
+
 // Check one proposed value against its real parent. Replacing the old value
 // before validation avoids treating its own retained IDs as collisions.
 function checkAgainst(master, at, value) {

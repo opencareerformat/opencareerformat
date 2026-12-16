@@ -1,0 +1,170 @@
+"use strict";
+
+const { isDeepStrictEqual: equal } = require("node:util");
+const quote = JSON.stringify;
+const object = value => value !== null && typeof value === "object" && !Array.isArray(value);
+const escape = key => key.replace(/~/g, "~0").replace(/\//g, "~1");
+
+// Use IDs only in schema-defined collections. Duplicate and unkeyed entries
+// must remain visible even when the starting document fails validation.
+function entries(array, pattern, idPaths) {
+  const counts = new Map();
+  if (idPaths.has(quote([...pattern, "*"]))) {
+    for (const item of array) {
+      if (typeof item?.id === "string") counts.set(item.id, (counts.get(item.id) || 0) + 1);
+    }
+  }
+  // Inserting an identified item must not shift every anonymous sibling.
+  let anonymous = 0;
+  return array.map(item => [
+    counts.get(item?.id) === 1 ? "[id=" + quote(item.id) + "]" : "[#" + anonymous++ + "]", item,
+  ]);
+}
+
+function inspect(doc, { idPaths, index, documentErrors }) {
+  const paths = new Map();
+  const references = [];
+  const controls = new Map();
+  const wording = [];
+  function visit(value, pattern, pointer, path) {
+    paths.set(pointer, path);
+    if (Array.isArray(value)) {
+      entries(value, pattern, idPaths).forEach(([label, item], i) =>
+        visit(item, [...pattern, "*"], pointer + "/" + i, path + label));
+    } else if (object(value)) {
+      for (const [key, item] of Object.entries(value)) {
+        const child = path + "/" + escape(key);
+        if (typeof item === "string" && !pattern.includes("extensions") &&
+            ["statement", "shortStatement", "longform", "summary", "headline", "description",
+              "text", "notes", "note", "claim", "context", "question"].includes(key)) {
+          wording.push({ path: child, text: item });
+        }
+        if (["visibility", "reviewStatus", "reviewNote", "supersededById"].includes(key)) {
+          controls.set(child, item);
+        }
+        const rule = Object.hasOwn(index.referenceFields, key) && index.referenceFields[key];
+        if (rule && rule.target !== "organization-key") {
+          for (const id of (Array.isArray(item) ? item : [item])) {
+            if (typeof id === "string") references.push({ path: child, id });
+          }
+        }
+        visit(item, [...pattern, key], pointer + "/" + escape(key), child);
+      }
+    }
+  }
+  visit(doc, [], "", "");
+  const diagnostics = documentErrors(doc);
+  if (!Array.isArray(diagnostics)) throw new TypeError("documentErrors must return an array of diagnostics.");
+  const errors = diagnostics.map(error => ({
+    ...error, instancePath: paths.get(error.instancePath) || error.instancePath,
+  }));
+  return { errors, references, controls, wording };
+}
+
+function createComparator({ schemaIndex, documentErrors }) {
+  const version = schemaIndex?.schemaVersion;
+  if (typeof version !== "string" || !version || !Array.isArray(schemaIndex.idDefinitionPaths) ||
+      !object(schemaIndex.referenceFields)) {
+    throw new TypeError("Expected a versioned OCF schema index.");
+  }
+  if (typeof documentErrors !== "function" || documentErrors.schemaVersion !== version) {
+    throw new TypeError("documentErrors.schemaVersion must match the schema index (" + version + ").");
+  }
+  const idPaths = new Set(schemaIndex.idDefinitionPaths.map(({ segments }) => quote(segments)));
+  const context = { index: schemaIndex, documentErrors, idPaths };
+  return function compare(before, after) {
+    if (before?.schemaVersion !== version || after?.schemaVersion !== version) {
+      throw new Error("Both documents must match OCF " + version + ".");
+    }
+    return compareDocuments(before, after, context);
+  };
+}
+
+function compareDocuments(before, after, context) {
+  const { idPaths } = context;
+  const base = inspect(before, context);
+  const proposal = inspect(after, context);
+  const changes = [];
+  const affected = new Set();
+  const review = new Set();
+  const controls = new Set();
+  const questions = new Set();
+
+  function diff(old, next, pattern, path) {
+    if (equal(old, next)) return;
+    // Record surrounding evidence even when a supporting fact has no ID.
+    if (idPaths.has(quote(pattern))) {
+      if (typeof old?.id === "string") affected.add(old.id);
+      if (object(old) && object(next)) {
+        for (const field of ["narrativeVariants", "titleVariants", "notes", "note"]) {
+          if (next[field] !== undefined) review.add(path + "/" + field);
+        }
+      }
+    }
+    if (pattern[0] === "cautions" && pattern.length === 2) controls.add(path);
+    const kind = old === undefined ? "added" : next === undefined ? "removed" : "changed";
+    if (pattern.length === 2 && pattern[0] === "openQuestions") {
+      questions.add(kind + " " + path);
+    }
+    if ((Array.isArray(old) || old === undefined) && (Array.isArray(next) || next === undefined)
+        && (old?.length || next?.length)) {
+      const left = new Map(entries(old || [], pattern, idPaths));
+      const right = new Map(entries(next || [], pattern, idPaths));
+      const common = map => [...map.keys()].filter(k => left.has(k) && right.has(k));
+      if (!equal(common(left), common(right))) {
+        changes.push({ kind: "reordered", path, before: common(left), after: common(right) });
+      }
+      for (const label of new Set([...left.keys(), ...right.keys()])) {
+        diff(left.get(label), right.get(label), [...pattern, "*"], path + label);
+      }
+    } else if (object(old) && object(next)) {
+      for (const field of new Set([...Object.keys(old), ...Object.keys(next)])) {
+        diff(Object.hasOwn(old, field) ? old[field] : undefined,
+          Object.hasOwn(next, field) ? next[field] : undefined,
+          [...pattern, field], path + "/" + escape(field));
+      }
+    } else {
+      changes.push({ kind, path, before: old, after: next });
+    }
+  }
+  diff(before, after, [], "");
+  for (const path of new Set([...base.controls.keys(), ...proposal.controls.keys()])) {
+    if (!equal(base.controls.get(path), proposal.controls.get(path))) controls.add(path);
+  }
+  if (after.meta?.fileRole === "third-party-working" && before.meta?.fileRole !== "third-party-working") {
+    review.add("External review child: omissions do not request deletion. Apply only explicitly accepted changes to the master.");
+    if (!after.meta.id || after.meta.id === before.meta?.id) review.add("Check the child's distinct meta.id.");
+    if (!before.meta?.id || after.meta.parentFileId !== before.meta.id) review.add("Cannot match the child's parentFileId to the starting file.");
+    if (before.meta?.version != null && after.meta.parentVersion !== before.meta.version) {
+      review.add("Check the child's parentVersion against the starting revision.");
+    }
+  }
+  for (const field of ["id", "fileRole"]) {
+    if (!equal(before.meta?.[field], after.meta?.[field])) review.add("Check file identity: /meta/" + field);
+  }
+  for (const { path, id } of proposal.references) {
+    if (affected.has(id)) review.add(path + " cites " + quote(id));
+  }
+  // Flag verbatim reuse without suggesting that two similar claims are identical.
+  const oldWording = new Map(base.wording.map(({ path, text }) => [path, text]));
+  for (const change of changes) {
+    const priorText = oldWording.get(change.path)?.trim();
+    if (!priorText || priorText.length < 12) continue;
+    for (const { path, text } of proposal.wording) {
+      if (path !== change.path && text.includes(priorText)) {
+        review.add(path + " repeats earlier wording from " + change.path);
+      }
+    }
+  }
+  const prior = new Set(base.errors.map(error => quote(error)));
+  const current = new Set(proposal.errors.map(error => quote(error)));
+  return {
+    startingErrors: base.errors,
+    introduced: proposal.errors.filter(error => !prior.has(quote(error))),
+    remaining: proposal.errors.filter(error => prior.has(quote(error))),
+    cleared: base.errors.filter(error => !current.has(quote(error))),
+    changes, questions: [...questions], controls: [...controls], review: [...review],
+  };
+}
+
+module.exports = { createComparator };

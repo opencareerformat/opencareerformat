@@ -4,6 +4,13 @@ Notable changes to the Open Career Format specification, guidance, and reference
 
 OCF follows relaxed semver in the 0.x series — small breaking changes are documented here but possible between minor versions. From v1.0 onward, minor versions are additive only.
 
+## 2026-12-16
+
+### Added
+
+- Distributed the v0.3 semantic validator as a standalone CommonJS file and separated comparison from CLI and AJV setup. The [portable modules](reference/validator/README.md) accept version-matched inputs and run without installed packages.
+- Distinguished a proposed master revision from an external review child in [update guidance](spec/updating-an-ocf.md#review-copy-identity). The comparison report flags omissions and lineage concerns for review.
+
 ## 2026-08-04
 
 ### Changed

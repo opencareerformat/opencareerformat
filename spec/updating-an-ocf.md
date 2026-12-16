@@ -33,6 +33,23 @@ State what identifies the starting revision. These identifiers serve different p
 
 Avoid an unexplained label such as “version fc7c39ff475f.” Say whether it is a Git revision, a hash, or a literal `meta.version` value. Use the identifiers available in the workflow; Git is optional. A timestamp or familiar filename alone does not establish that the file is unchanged.
 
+## Review Copy Identity
+
+Identify what the second file represents before interpreting a comparison. Who ran the editor matters less than whether the candidate is revising the same record or receiving a separate contribution.
+
+| Question | Proposed master revision | External review child |
+|---|---|---|
+| What is under review? | A complete candidate-controlled revision of the existing master | An independently prepared contribution that may contain only selected material |
+| `meta.id` | Keep the master's ID when present | Assign the child its own distinct ID |
+| `meta.fileRole` | Retain `candidate-master` | Use `third-party-working` |
+| `meta.parentFileId` and `meta.parentVersion` | Preserve existing lineage. Do not make the master its own parent. | Cite the source master's ID and its version at preparation time when available. |
+| What does an omission mean? | Check for accidental loss or an explicitly requested removal. | Material may be outside the child's scope. Absence alone never requests deletion. |
+| How is it adopted? | After approval and validation, save the accepted revision with the existing master identity. | Apply only accepted changes to the current complete master. Keep the child's file metadata separate. |
+
+For example, a tool may return eight talking points for review and omit every private reflection. Check the source revision, the evidence for each point, and any explicitly proposed removals. Preserve the reflections. Never promote that child by copying it over the master or changing its role.
+
+If a source identifier or revision is unavailable, record the limitation and check the source with the candidate. Never invent identifiers for an unseen parent. A declared parent can allow some unresolved references under the [semantic rules](semantic-integrity.md). It cannot prove that the parent contains those items. Recheck references in the actual proposed master before saving.
+
 ## Prepare A Reviewable Proposal
 
 Readable Markdown with partial JSON fragments is sufficient. Label it as an update proposal and label any fragments as partial objects. It is not an independently valid OCF document. A tool may use its own machine-readable proposal format, but should identify that convention rather than claiming it is the OCF update format.
