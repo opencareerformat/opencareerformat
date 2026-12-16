@@ -84,3 +84,46 @@ assert.equal(run("compare.js", [file, "-"], JSON.stringify(invalid)).status, 1);
 const fixed = run("compare.js", ["-", file], JSON.stringify(invalid));
 assert.equal(fixed.status, 0);
 assert.match(fixed.stdout, /Starting file: FAIL\nProposed file: PASS/);
+
+const { checkAgainst } = require("../validator/review");
+const sourceCopy = structuredClone(before);
+const append = "/experience/0/spanning/0/supportingFacts/-";
+assert.equal(checkAgainst(before, append, fact).valid, true);
+const duplicate = checkAgainst(before, append, { ...fact, id: "years" });
+assert.equal(duplicate.valid, false);
+assert(duplicate.introduced.some(e => e.message.includes("duplicate local id")));
+for (const sourceArtifactId of ["missing", "years"]) {
+  const result = checkAgainst(before, append, { ...fact, sourceArtifactId });
+  assert(result.introduced.some(e => e.message.includes("missing source-artifact")));
+}
+assert(checkAgainst(before, "/experience/0/spanning/0", before.experience[0].spanning[0]).valid);
+const broken = checkAgainst(before, "/experience/0/spanning/0/id", "different");
+assert(broken.introduced.some(e => e.message.includes("missing any-id")));
+assert(checkAgainst(before, "/cautions/0/supersededById", "scope").introduced
+  .some(e => e.message.includes("supersession cycle")));
+assert(checkAgainst(before, "/experience/0/organizationRef", "unknown").introduced
+  .some(e => e.message.includes("missing organization-key")));
+assert(checkAgainst(before, "/openQuestions/-", { claim: "Wrong shape" }).introduced
+  .some(e => e.keyword === "required"));
+assert(checkAgainst(before, "/experience/0/spanning/0/supportingFacts", [
+  { ...fact, id: "a" }, { ...fact, id: "a" },
+]).introduced.some(e => e.message.includes("duplicate local id")));
+const baseline = checkAgainst(invalid, append, fact);
+assert.equal(baseline.valid, false);
+assert.equal(baseline.introduced.length, 0);
+assert.equal(baseline.remaining.length, baseline.startingErrorCount);
+assert.deepEqual(before, sourceCopy);
+for (const pointer of ["/experience/99", "/experience/01", "/unknown/path", "bad", "/a~2", "/__proto__/name"]) {
+  assert.throws(() => checkAgainst(before, pointer, fact));
+}
+const contextualArgs = ["--against", file, "--at", "/cautions", "-"];
+const check = run("validate-fragment.js", contextualArgs, '[{"claim":"private test"}]');
+assert.equal(check.status, 0);
+assert.equal(JSON.parse(check.stdout).valid, true);
+assert(!check.stdout.includes("private test") && !check.stdout.includes("Maria"));
+const bad = run("validate-fragment.js", contextualArgs, '[{"claim":"A","id":"dup"},{"claim":"B","id":"dup"}]');
+assert.equal(bad.status, 1);
+assert.equal(JSON.parse(bad.stdout).introduced[0].keyword, "ocfSemantic");
+const malformed = run("validate-fragment.js", contextualArgs, "{");
+assert.equal(malformed.status, 2);
+assert(JSON.parse(malformed.stderr).error);

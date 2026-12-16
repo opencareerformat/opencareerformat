@@ -98,6 +98,37 @@ complete item. Paths follow explicit schema properties and array items. For
 a registry entry use its definition, such as `organization`. The check cannot
 establish that a cited ID exists or that the surrounding document is valid.
 
+### Check IDs and references against a local master
+
+A model can supply just a proposed value and its destination. The script reads
+the complete local OCF 0.3 file, inserts the value into an in-memory copy, and
+runs the ordinary structural and semantic checks on both revisions. No files
+are written. This is a dry run, not authorization to apply the change.
+
+```bash
+printf '%s\n' '{"id":"mentor","statement":"Mentored apprentices."}' | node reference/validator/validate-fragment.js --against spec/examples/minimal-useful.ocf.json --at /experience/0/positions/0/achievements/- -
+```
+
+Use a JSON Pointer with zero-based array indexes. The destination determines
+the schema. A final `/-` appends to an existing array. An existing index replaces
+that whole item, so retaining its ID is valid unless another item uses it.
+A property path adds or replaces a field. For an absent collection, supply the
+whole array at its property, such as `/cautions`. Intermediate parents must exist.
+Check the destination against the intended revision before using an index.
+
+Read the JSON result on stdout. `valid` describes the **entire proposed file**.
+`startingErrorCount` counts diagnostics before the edit. `introduced` and
+`remaining` distinguish new and pre-existing diagnostics by path, rule, and
+details. Moving an invalid item can change its diagnostic path. Errors may
+include private field names and IDs. The response omits the document itself.
+Input and usage errors return JSON on stderr with exit code 2.
+
+A check covers the supplied master and one proposed value. Pending additions
+elsewhere are invisible until included in a review copy. References allowed
+through parent lineage follow the [usual rules](../../spec/semantic-integrity.md).
+An allowed unresolved reference does not verify the parent's contents.
+Revalidate the complete combined revision before saving.
+
 ### Compare complete files
 
 ```bash

@@ -37,7 +37,9 @@ Work from a copy of the full master. Group the proposed changes so the candidate
 
 Keep draft wording and unresolved claims visibly unreviewed. Permission to consolidate does not confirm every claim, grant permission to disclose private information, or reverse a do-not-use decision. Preserve the master's identity and update revision metadata according to the user's existing convention.
 
-When the OCF reference tools are available, check new fragments or complete edited items at their intended destination with `reference/validator/validate-fragment.js`. Compare the starting file and review copy with `reference/validator/compare.js`. Run full schema and semantic validation on the proposed result. Inspect removals, changed IDs, visibility, review decisions, cautions, and related wording. The comparison can miss unlinked prose. Check it yourself.
+When the OCF reference tools are available, check new fragments or complete edited items at their intended destination with `node reference/validator/validate-fragment.js --against MASTER --at POINTER -`. Supply the local file path, a JSON Pointer, and the proposed JSON on standard input. Read the JSON diagnostics for new and remaining errors. Check against a review copy containing any prerequisite additions. Standalone fragment checks cover structure only.
+
+Compare the starting file and review copy with `reference/validator/compare.js`. Run full schema and semantic validation on the proposed result. Inspect removals, changed IDs, visibility, review decisions, cautions, and related wording. The comparison can miss unlinked prose. Check it yourself.
 
 ### Report and save
 

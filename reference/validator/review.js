@@ -28,9 +28,48 @@ function structuralErrors(validate, value) {
 
 function documentErrors(doc) {
   if (doc?.schemaVersion !== "0.3" || index.schemaVersion !== "0.3") {
-    throw new Error("Comparison requires two OCF 0.3 files and the 0.3 semantic index.");
+    throw new Error("Expected an OCF 0.3 document and the 0.3 semantic index.");
   }
   return [...structuralErrors(ajv.getSchema(schema.$id), doc), ...validateSemantic(doc)];
+}
+
+// Check one proposed value against its real parent. Replacing the old value
+// before validation avoids treating its own retained IDs as collisions.
+function checkAgainst(master, at, value) {
+  if (!at.startsWith("/") || /~(?![01])/.test(at)) {
+    throw new Error("Expected a non-root JSON Pointer for --at");
+  }
+  const parts = at.slice(1).split("/").map(s => s.replace(/~1/g, "/").replace(/~0/g, "~"));
+  if (parts[0] === "schemaVersion") throw new Error("Cannot change the OCF version in a fragment check.");
+  const starting = documentErrors(master);
+  const proposed = structuredClone(master);
+  let parent = proposed;
+  for (const [i, key] of parts.entries()) {
+    const last = i === parts.length - 1;
+    if (Array.isArray(parent)) {
+      if (last && key === "-") {
+        parent.push(value);
+        break;
+      }
+      if (!/^(0|[1-9][0-9]*)$/.test(key) || !Object.hasOwn(parent, key)) {
+        throw new Error("Expected an existing array index or final /- to append.");
+      }
+    } else if (!parent || typeof parent !== "object" || (!last && !Object.hasOwn(parent, key))) {
+      throw new Error("Missing or invalid parent at " + at);
+    }
+    if (last) {
+      Object.defineProperty(parent, key, { value, writable: true, enumerable: true, configurable: true });
+    } else {
+      parent = parent[key];
+    }
+  }
+  const errors = documentErrors(proposed);
+  const prior = new Set(starting.map(error => JSON.stringify(error)));
+  return {
+    at, valid: errors.length === 0, startingErrorCount: starting.length,
+    introduced: errors.filter(error => !prior.has(JSON.stringify(error))),
+    remaining: errors.filter(error => prior.has(JSON.stringify(error))),
+  };
 }
 
 // Resolve only known local definitions and property/item paths. Never compile
@@ -67,4 +106,4 @@ function describe(error) {
     (error.params && Object.keys(error.params).length ? " " + JSON.stringify(error.params) : "");
 }
 
-module.exports = { readJson, documentErrors, fragmentErrors, describe };
+module.exports = { readJson, documentErrors, fragmentErrors, checkAgainst, describe };
