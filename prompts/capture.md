@@ -32,6 +32,8 @@ If no file is available or the destination is unclear, the note itself is a usef
 
 If the person rephrases your suggestion, use their version as the memory cue. Keep any new detail they want to remember. Leave the drafting exchange out of the note.
 
+Let their explanation guide what to keep. A firm boundary or a general preference may be worth recalling in their own words. An edit to this note can stay here. Do not ask the candidate to classify every correction. Clarify only when a misunderstanding could materially change how the candidate is represented.
+
 ### When saving to OCF 0.3
 
 - Use a private reflection in `experience[].positions[].reflections[]` for a specific role or `experience[].reflections[]` for a memory about the wider tenure. If several destinations fit, ask before filing it.

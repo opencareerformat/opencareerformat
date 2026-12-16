@@ -33,6 +33,8 @@ Inventory the material actually available. Say which conversations or files you 
 
 When several drafts tell the same story, recover what the person said or deliberately adopted. Preserve useful differences in context, reasoning, audience, or perspective. Skip discarded suggestions and proposal history unless the person explicitly wants them kept. Leave previously saved material intact unless removal is authorized. Resolving one question, such as duration, leaves separate cautions about attribution or scale in force.
 
+Read corrections alongside the person’s reasons and intended audience. Preserve firm limits within their scope and keep preferences flexible. A local edit in a later draft does not by itself override an earlier boundary. Do not ask the candidate to classify every correction. Clarify only when a misunderstanding could materially change how the candidate is represented.
+
 ### Prepare a review copy
 
 Distinguish two [review copies](../spec/updating-an-ocf.md#review-copy-identity). A proposed revision of the full candidate master keeps its ID, role, and existing lineage. An external `third-party-working` review child has its own ID, with `parentFileId` and `parentVersion` pointing to the source master and revision when available. Verify that relationship before relying on it. Treat omissions from the child as outside its scope unless removal is explicitly requested and accepted. Never overwrite the master with a review child.

@@ -187,6 +187,8 @@ Propose a caution when a lasting constraint would help a future writer. Examples
 
 When someone replaces a draft with a more specific account, preserve their words before editing. Check for new evidence about what they did and why. Propose any substantive correction separately from useful wording variants. A one-time phrasing preference alone needs no caution or permanent voice rule.
 
+Use the person’s explanation to distinguish a firm limit from a preference or an edit for this audience alone. When proposing a reusable note, keep their reasons in their own words if those reasons help a future writer. Do not ask the candidate to classify every correction. Clarify only when a misunderstanding could materially change how the candidate is represented.
+
 Store the caution in plain language, with the reason and provenance when available. Future authoring, curation, and export work should read cautions before drafting.
 
 When updating an existing OCF, read relevant `cautions`, `openQuestions`, `goals`, `aiInstructions.text`, reflections, and narrative variants before drafting externally facing content. These fields are leading controls. They should shape the first draft, not merely explain corrections after an overclaim appears.

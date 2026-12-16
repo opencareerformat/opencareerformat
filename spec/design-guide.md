@@ -100,6 +100,14 @@ Your answer explains the problem, the decision you made, and why. Those details 
 
 You can confirm what happened while still deciding whether a description is fair, whether it sounds like you, who may see it, and whether to use it for a particular application. Each decision stands on its own.
 
+### How Far Does a Correction Reach?
+
+> **Listen for the strength, scope, and intent of the candidate's correction. Distinguish firm boundaries from general preferences, contextual judgments, and incidental edits. Preserve the candidate's own explanation when it conveys more than a rule could.**
+
+“Never imply that the customer was stupid” rules out that implication even in polite language. “I tend to be gentle when someone is in over their head” leaves room to describe a difficult situation candidly. Your explanation helps a future writer understand what you care about and how to choose words for a different audience.
+
+You shouldn’t have to classify every correction. A model can usually tell from your words, emphasis, and reasons how far to carry an edit. If the scope is unclear, apply the edit where you made it. Ask only when a misunderstanding could materially change how you’re represented. For example, if you say “Leave my name off that decision,” a useful question might be “Did someone else make the decision, or would you prefer to leave your role out of this version?”
+
 ### Capturing a Memory While It Is Fresh
 
 > **A career memory does not need to be complete to be worth preserving. Sometimes its greatest value is its ability to help the person remember more later.**
