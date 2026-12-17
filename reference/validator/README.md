@@ -248,6 +248,22 @@ The report contains `startingErrors`, `introduced`, `remaining`, `cleared`,
 private. The engine never applies changes. The existing `compare.js` CLI
 and its `compare` and `render` exports use the repository's default adapter.
 
+### Portable review summary
+
+The additive `summary.groups` object maps each category to zero-based indexes
+into `changes`. For example, `report.summary.groups.addedEvidence.map(i => report.changes[i])`
+returns the added evidence rows. The CLI displays lengths of nonempty groups.
+Every row belongs to one group. Counts describe rows, not distinct claims.
+
+- `identity` covers file identity, version and lineage. `other` includes routine timestamps, opaque extensions and unclassified edits.
+- `addedEvidence`, `editedEvidence` and `removedEvidence` describe changes to career records, including private recollections. A new entry counts once even when it contains several fields. A field edit within an existing entry counts separately.
+- `visibility` and `review` take priority for individual control fields, followed by `openQuestions`, `cautions` and `variants`. Look inside added or removed objects for embedded controls. The existing `controls` list also flags nested visibility changes.
+
+`summary.idMaintenance` counts the separate metadata rows. `summary.related`
+contains advisory wording and reference checks drawn from `review`. Neither
+adds to the change count. An edit need not be a factual correction. A removed
+question need not be answered. Check lineage before interpreting omissions.
+
 Maintainers regenerate the validators with `node tools/generate-schema-index.js`
 followed by `node reference/validator/generate-standalone.js` from the repository
 root. The build uses the pinned development environment. The reference tests

@@ -115,6 +115,30 @@ function createComparator({ schemaIndex, documentErrors }) {
   };
 }
 
+// Classify schema paths while they are still segments. Display paths can
+// contain arbitrary quoted IDs, including strings that look like field names.
+function category(pattern, kind) {
+  const [root, field] = pattern;
+  if (pattern.includes("extensions")) return "other";
+  if (root === "meta" && (!field || ["id", "version", "fileRole", "parentFileId", "parentVersion", "lineageNotes"].includes(field))) return "identity";
+  if (pattern.at(-1) === "visibility") return "visibility";
+  if (["reviewStatus", "reviewNote", "reviewedBy", "reviewedDate", "supersededById"].includes(pattern.at(-1))) return "review";
+  if (root === "openQuestions" || root === "cautions") return root;
+  if (pattern.some(key => ["narrativeVariants", "titleVariants", "positioningVariants"].includes(key))) return "variants";
+  if (kind === "reordered") return "other";
+  if (["experience", "projects", "education", "certifications", "service", "governance",
+    "teaching", "speaking", "memberships", "patents", "publications", "mediaAppearances",
+    "awards", "skills", "competencies", "languages", "sourceArtifacts"].includes(root)) {
+    const entry = pattern.at(-1) === "*" && (pattern.length === 2 ||
+      ["positions", "achievements", "spanning", "supportingFacts", "reflections",
+        "projects", "history", "salesPerformance", "metrics"].includes(pattern.at(-2)));
+    if (entry && kind === "added") return "addedEvidence";
+    if (entry && kind === "removed") return "removedEvidence";
+    return "editedEvidence";
+  }
+  return "other";
+}
+
 function compareDocuments(before, after, context) {
   const { idPaths } = context;
   const metadata = [];
@@ -127,6 +151,20 @@ function compareDocuments(before, after, context) {
   const controls = new Set();
   const questions = new Set();
 
+  const groups = {
+    identity: [], addedEvidence: [], editedEvidence: [], removedEvidence: [],
+    variants: [], visibility: [], review: [], openQuestions: [], cautions: [], other: [],
+  };
+  const related = new Set();
+  function flag(note) {
+    related.add(note);
+    review.add(note);
+  }
+  function record(pattern, change) {
+    groups[category(pattern, change.kind)].push(changes.length);
+    changes.push(change);
+  }
+
   function diff(old, next, pattern, path) {
     if (equal(old, next)) return;
     // Record surrounding evidence even when a supporting fact has no ID.
@@ -134,7 +172,7 @@ function compareDocuments(before, after, context) {
       if (typeof old?.id === "string") affected.add(old.id);
       if (object(old) && object(next)) {
         for (const field of ["narrativeVariants", "titleVariants", "notes", "note"]) {
-          if (next[field] !== undefined) review.add(path + "/" + field);
+          if (next[field] !== undefined) flag(path + "/" + field);
         }
       }
     }
@@ -149,7 +187,7 @@ function compareDocuments(before, after, context) {
       const right = new Map(entries(next || [], pattern, idPaths));
       const common = map => [...map.keys()].filter(k => left.has(k) && right.has(k));
       if (!equal(common(left), common(right))) {
-        changes.push({ kind: "reordered", path, before: common(left), after: common(right) });
+        record(pattern, { kind: "reordered", path, before: common(left), after: common(right) });
       }
       for (const label of new Set([...left.keys(), ...right.keys()])) {
         diff(left.get(label), right.get(label), [...pattern, "*"], path + label);
@@ -161,7 +199,7 @@ function compareDocuments(before, after, context) {
           [...pattern, field], path + "/" + escape(field));
       }
     } else {
-      changes.push({ kind, path, before: old, after: next });
+      record(pattern, { kind, path, before: old, after: next });
     }
   }
   diff(aligned, after, [], "");
@@ -180,7 +218,7 @@ function compareDocuments(before, after, context) {
     if (!equal(before.meta?.[field], after.meta?.[field])) review.add("Check file identity: /meta/" + field);
   }
   for (const { path, id } of proposal.references) {
-    if (affected.has(id)) review.add(path + " cites " + quote(id));
+    if (affected.has(id)) flag(path + " cites " + quote(id));
   }
   // Flag verbatim reuse without suggesting that two similar claims are identical.
   const oldWording = new Map(base.wording.map(({ path, text }) => [path, text]));
@@ -189,7 +227,7 @@ function compareDocuments(before, after, context) {
     if (!priorText || priorText.length < 12) continue;
     for (const { path, text } of proposal.wording) {
       if (path !== change.path && text.includes(priorText)) {
-        review.add(path + " repeats earlier wording from " + change.path);
+        flag(path + " repeats earlier wording from " + change.path);
       }
     }
   }
@@ -200,6 +238,7 @@ function compareDocuments(before, after, context) {
     introduced: proposal.errors.filter(error => !prior.has(quote(error))),
     remaining: proposal.errors.filter(error => prior.has(quote(error))),
     cleared: base.errors.filter(error => !current.has(quote(error))),
+    summary: { groups, idMaintenance: metadata.length, related: [...related] },
     changes, metadata, questions: [...questions], controls: [...controls], review: [...review],
   };
 }

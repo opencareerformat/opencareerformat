@@ -11,6 +11,19 @@ function render(report) {
     (report.introduced.length || report.remaining.length ? "FAIL" : "PASS")];
   const childWarning = report.review.find(note => note.startsWith("External review child:"));
   if (childWarning) lines.push(childWarning);
+  if (report.summary) {
+    const labels = {
+      identity: "Identity and lineage", addedEvidence: "Evidence added", editedEvidence: "Evidence edited",
+      removedEvidence: "Evidence removed", variants: "Wording variants", visibility: "Visibility",
+      review: "Review fields", openQuestions: "Open questions", cautions: "Cautions", other: "Other",
+    };
+    lines.push("", "Review summary (change rows)");
+    for (const [key, rows] of Object.entries(report.summary.groups)) {
+      if (rows.length) lines.push("  " + labels[key] + ": " + rows.length);
+    }
+    lines.push("  ID maintenance: " + report.summary.idMaintenance,
+      "  Related wording and reference checks: " + report.summary.related.length);
+  }
   function section(title, rows) {
     lines.push("", title + " (" + rows.length + ")");
     for (const row of rows) lines.push("  " + row);
