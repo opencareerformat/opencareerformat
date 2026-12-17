@@ -1,10 +1,10 @@
 # Maria Reyes: OCF in Practice
 
-Maria E. Reyes, most of her employers, and the specific events in this example are fictional. They are not based on a real person, but they are designed to be credible. The conversations are based on real interactions with LLMs, with some exchanges reconstructed or lightly edited to demonstrate the OCF workflow.
+Maria Reyes wants help applying for a cybersecurity job. She starts with a resume and a job description. Over several conversations, she remembers how she made a difficult decision, corrects a few claims, and finds words she wants to keep. Later, she comes back to record something that changed at work even though her title stayed the same.
 
-The example shows how one person's Open Career Format file can be created and grow through repeated conversations using OCF and modern LLMs. Maria's questions, corrections, targets, and remembered stories shape what her file contains. A different person, or different conversations, would produce a different OCF.
+**[Download Maria’s latest complete OCF](maria-reyes-revision-9.ocf.json)** (JSON, OCF v0.3)
 
-OCF provides the structure for what is learned; it does not prescribe a single interview or finished career record. The model follows what Maria is trying to accomplish in each conversation, preserves what matters, and leaves unanswered questions for another time.
+Maria, most of her employers, and the events in this example are fictional. The conversations draw on real exchanges with language models, reconstructed or edited to show how the file grows. Maria decides what to explore and what to save.
 
 <!-- markdown-only:start -->
 > The conversations below are easiest to follow in the [rendered HTML version](index.html).
@@ -20,9 +20,9 @@ OCF provides the structure for what is learned; it does not prescribe a single i
 6. **Conversation Six — 2026-06-11: recover the path behind the endpoint.** Maria fills in how she progressed from PV2 to Staff Sergeant and clarifies when she moved into cyber operations and leadership. Her OCF can now emphasize team scope for civilian audiences or retain rank and military specialty where government contractors expect them. The accumulated career-memory file at this point is [`OCF revision 6`](maria-reyes-revision-6.ocf.json).
 7. **[Conversation Seven](#conversation-seven-maria-considers-a-government-contractor-role) — 2026-07-14: reuse and improve the memory.** A government-contractor role first receives a resume-only gap read. Maria then supplies revision 6, which reveals much more relevant evidence and several claims that need correction. She clarifies her cybersecurity timeline, management scope, FedRAMP responsibility, executive briefings, and clearance wording. The accepted result is [`OCF revision 7`](maria-reyes-revision-7.ocf.json).
 
-[Two Fridays, one year apart](#two-fridays-one-year-apart) follows Maria in the same role through 2028.
+**Epilogue.** [Two Fridays, one year apart](#two-fridays-one-year-apart) shows how a change in the way Maria’s team makes decisions comes to light at an annual check-in.
 
-The full versions of Conversations One, Five, and Seven follow on this page. Revision 1 shows where Maria's OCF started; revisions 6 and 7 show the accumulated accepted results. Conversations Two, Three, Four, and Six, and revisions 2 through 5, are summarized rather than reproduced.
+Conversations One, Five, and Seven appear in full below. To see how the conversations changed the file, go to [Inside Maria’s OCF](inside-the-ocf.md).
 
 ## Conversation One: Maria Creates Her First OCF
 
@@ -331,22 +331,26 @@ Files used in the conversation:
 
 ## Two Fridays, one year apart
 
-Two years after Conversation Seven, Maria is still Director of Cybersecurity at Meridian. These fictional [annual check-ins](../../taking-stock.md) follow just one part of the job.
+A year after considering the government role, Maria is still Director of Cybersecurity at Meridian. She’s [taking stock of her work](../../taking-stock.md) and wants to remember one thing about Fridays.
 
 **July 14, 2027**
 
 > **Maria:** Every Friday I rewrite the shift leads’ incident summaries before they go to the CISO. It’s usually the same thing. They tell me what happened, but I still have to ask, “What do you need me to decide?”
 
+Maria keeps those words in a private note.
+
 **July 14, 2028**
+
+At her next annual check-in, Maria brings last July’s note to a new conversation.
 
 > **Assistant:** Last July you were rewriting the shift leads’ summaries on Fridays. What happens now?
 
 > **Maria:** I stopped rewriting those Friday summaries. The leads put the decision they need right at the top now. Last week I was the one who got a note back asking what I wanted them to do.
 
-Maria chooses to save both notes privately in [revision 8](maria-reyes-revision-8.ocf.json). Her title and team size haven’t changed. The detail worth remembering is that the leads now ask her the same question she used to ask them.
+Maria keeps both accounts under the same job. Her title and team size haven’t changed. The people she used to coach are now asking her the question she taught them to ask.
 
-[Compare revisions 7 and 8](../../../reference/validator/README.md#portable-review-summary). You should find two new reflections under the same position, a version and date change, and ten missing achievement IDs filled in separately. The earlier wording stays intact. To browse the same account by employer and role ID, use [revision 9](maria-reyes-revision-9.ocf.json).
+[See the two notes in Maria’s career record](inside-the-ocf.md#two-observations-then-id-maintenance).
 
 ### Continue Inside Maria's OCF
 
-The conversation shows what using OCF can feel like. [Inside Maria's OCF](inside-the-ocf.md) then opens the file and explains how the source resume, structured achievements, provenance, narrative variants, private reflections, talking points, cautions, and target-aware curation fit together.
+[Inside Maria’s OCF](inside-the-ocf.md) follows the conversations into the file, from Maria’s first resume bullet to the private reflections she saved years later.

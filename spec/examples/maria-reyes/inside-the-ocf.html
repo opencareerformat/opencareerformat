@@ -178,9 +178,11 @@
 <p class="doc-meta">Readable HTML version. <a href="./inside-the-ocf.md">View the Markdown source</a>.</p>
 <h1 id="inside-maria-s-ocf-from-conversation-to-json">Inside Maria's OCF: From Conversation to JSON</h1>
 
-<blockquote><p>Last updated: 2026-07-16.</p></blockquote>
+<p>Follow a detail from <a href="./index.html">Maria’s conversations</a> into the JSON she chose to keep. Each row pairs a moment in the story with the part of her OCF that changed.</p>
 
-<p>This page opens the OCF files behind <a href="./index.html">Maria Reyes: OCF in Practice</a> and shows how accepted conversation results become structured career memory. Read the conversations to see the workflow; use this page to inspect the resulting JSON.</p>
+<p><strong><a href="maria-reyes-revision-9.ocf.json" download>Download Maria’s latest complete OCF</a></strong> (JSON, OCF v0.3)</p>
+
+<p>For the complete files at each published step, see <a href="maria-reyes-revision-1.ocf.json">revision 1</a> for the initial import, <a href="maria-reyes-revision-6.ocf.json">6</a> and <a href="maria-reyes-revision-7.ocf.json">7</a> for the government role review, <a href="maria-reyes-revision-8.ocf.json">8</a> for the annual reflections, and <a href="maria-reyes-revision-9.ocf.json">9</a> for the same account with identifiers filled in.</p>
 
 <table>
 <thead><tr><th>Conversation example</th><th>Implementation lesson</th></tr></thead>
@@ -197,10 +199,10 @@
 <tr><td><a href="./index.html#the-conversation-improves-the-career-memory">Maria rejects claims that should not return</a></td><td><a href="#caution-added">Caution Added</a></td></tr>
 <tr><td><a href="./index.html#the-conversation-improves-the-career-memory">The target and review conversation become evidence</a></td><td><a href="#provenance-and-source-artifact-added">Provenance And Source Artifact Added</a></td></tr>
 <tr><td><a href="./index.html#the-conversation-improves-the-career-memory">Maria accepts the complete correction set</a></td><td><a href="#version-advanced-from-6-to-7">Version Advanced From 6 To 7</a></td></tr>
+<tr><td><a href="./index.html#two-fridays-one-year-apart">Two Fridays, one year apart</a></td><td><a href="#two-observations-then-id-maintenance">Two observations, then ID maintenance</a></td></tr>
+<tr><td><a href="./index.html#how-maria-built-her-ocf">Two job descriptions for the same person</a></td><td><a href="#what-a-new-reader-can-find">What a new reader can find</a></td></tr>
 </tbody>
 </table>
-
-<p>The complete <a href="maria-reyes-revision-1.ocf.json"><code>revision 1</code></a>, <a href="maria-reyes-revision-6.ocf.json"><code>revision 6</code></a>, and <a href="maria-reyes-revision-7.ocf.json"><code>revision 7</code></a> files are available for anyone who wants to inspect the full records or double-check the excerpts directly.</p>
 
 <h2 id="source-material-becomes-provisional-career-memory">Source Material Becomes Provisional Career Memory</h2>
 
@@ -753,11 +755,49 @@
 
 <h2 id="two-observations-then-id-maintenance">Two observations, then ID maintenance</h2>
 
-<p><a href="./index.html#two-fridays-one-year-apart">Two Fridays, one year apart</a> adds only two private reflections to Maria’s career history. Look up <code>mhs-friday-2027</code> and <code>mhs-friday-2028</code> in <a href="maria-reyes-revision-8.ocf.json">revision 8</a>. Both belong to the same director role.</p>
+<p>In <a href="./index.html#two-fridays-one-year-apart">Two Fridays, one year apart</a>, Maria’s first note says she rewrites her shift leads’ summaries every week. The second makes sense because she kept the first. Both sit in <code>reflections[]</code> under her Director of Cybersecurity position at Meridian. Here is the later entry from <a href="maria-reyes-revision-8.ocf.json">revision 8</a>.</p>
 
-<p><a href="maria-reyes-revision-9.ocf.json">Revision 9</a> is a separate maintenance example from the same day. It gives readable IDs to four employers, five positions, two education entries, four certifications, one service entry and one talk. All 74 records in the schema’s ID index now have IDs. The comparison with revision 8 shows 17 metadata additions and a version change. No earlier wording, IDs or references changed.</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;mhs-friday-2028&quot;,
+  &quot;kind&quot;: &quot;taking-stock&quot;,
+  &quot;date&quot;: {
+    &quot;year&quot;: 2028,
+    &quot;month&quot;: 7,
+    &quot;day&quot;: 14
+  },
+  &quot;text&quot;: &quot;I stopped rewriting those Friday summaries. The leads put the decision they need right at the top now. Last week I was the one who got a note back asking what I wanted them to do.&quot;,
+  &quot;visibility&quot;: &quot;private&quot;
+}</code></pre>
 
-<p>Try the <a href="../../../reference/cli/README.md">inspection CLI</a> with <code>-level 1 -filter meridian</code>, then <code>-level 2 -filter meridian-director</code>. Copy <code>mhs-friday-2028</code> into the level 3 filter to read just the later reflection.</p>
+<table>
+<thead><tr><th>Comparison</th><th>What changed in Maria’s account</th><th>What changed in the file</th></tr></thead>
+<tbody>
+<tr><td><a href="maria-reyes-revision-7.ocf.json">7</a> → <a href="maria-reyes-revision-8.ocf.json">8</a></td><td>Two private reflections, <code>mhs-friday-2027</code> and <code>mhs-friday-2028</code>, under one existing role</td><td>The version and modification date advanced. Ten achievements gained IDs.</td></tr>
+<tr><td><a href="maria-reyes-revision-8.ocf.json">8</a> → <a href="maria-reyes-revision-9.ocf.json">9</a></td><td>All wording, facts and earlier references stayed the same</td><td>The version advanced. Seventeen more records gained IDs, including four employers and five positions.</td></tr>
+</tbody>
+</table>
+
+<p>In revision 9, all 74 items covered by the schema’s ID index have identifiers. A tool can now find <code>meridian-director</code> even if the positions change order. You can also go straight to either note. From the repository root, try these <a href="https://github.com/opencareerformat/opencareerformat/tree/main/reference/cli">read-only inspection commands</a>.</p>
+
+<pre><code class="language-bash">file=spec/examples/maria-reyes/maria-reyes-revision-9.ocf.json
+node reference/cli/inspect.js &quot;$file&quot; -level 2 -filter meridian-director
+node reference/cli/inspect.js &quot;$file&quot; -level 3 -filter mhs-friday-2028</code></pre>
+
+<p>The first request lists both notes by date alongside Maria’s achievements. The second opens just the later note.</p>
+
+<h2 id="what-a-new-reader-can-find">What a new reader can find</h2>
+
+<p>We gave two assistants separate job descriptions and access to revision 9 through <code>inspect</code>. Neither saw the conversations that created the file. Each chose what to read next.</p>
+
+<table>
+<thead><tr><th>Assignment</th><th>What the assistant looked up first</th><th>What it could say</th><th>What still needed checking</th></tr></thead>
+<tbody>
+<tr><td><a href="healthcare-job-description.txt">Healthcare director</a></td><td>Roles and credentials, then Meridian’s work and Maria’s skills</td><td>Maria led security for a company handling protected health information for over two million patients. She led HITRUST and SOC 2 work.</td><td>Which HIPAA safeguards did she personally own?</td></tr>
+<tr><td><a href="government-contractor-job-description.txt">Government programs director</a></td><td>The outline, then eligibility, location and travel constraints</td><td>Her record confirms U.S. citizenship and shows her former clearance became inactive in 2022.</td><td>Could she obtain or reactivate the required clearance?</td></tr>
+</tbody>
+</table>
+
+<p>Both assistants found the distinction between 12 direct reports and an 18-person function. Neither needed the Friday notes. For a question about how Maria developed her team, those same notes might be the best place to start.</p>
 
 <h2 id="continue-into-the-ocf-design-guide">Continue Into The OCF Design Guide</h2>
 

@@ -13,6 +13,12 @@ const sample = JSON.parse(fs.readFileSync(path.join(repoRoot, "spec/examples/mar
 const jsonBlocks = [...markdown.matchAll(/```json\n([\s\S]*?)\n```/g)].map((match) => JSON.parse(match[1]));
 const designGuideJsonBlocks = [...designGuide.matchAll(/```json\n([\s\S]*?)\n```/g)].map((match) => JSON.parse(match[1]));
 
+const milestone = JSON.parse(fs.readFileSync(path.join(repoRoot, "spec/examples/maria-reyes/maria-reyes-revision-8.ocf.json"), "utf8"));
+const fridayNote = milestone.experience.flatMap(entry => entry.positions || [])
+  .flatMap(role => role.reflections || []).find(note => note.id === "mhs-friday-2028");
+assert(fridayNote, "missing Friday reflection in revision 8");
+assertEqual(jsonBlocks.find(block => block.id === fridayNote.id), fridayNote, "Friday reflection snippet drifted");
+
 const position = sample.experience
   .find((entry) => entry.name === "Meridian Health Systems")
   .positions.find((item) => item.title === "Director of Cybersecurity");

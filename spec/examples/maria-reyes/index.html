@@ -234,11 +234,11 @@
 <p class="doc-meta">Readable HTML version. <a href="./conversation.md">View the Markdown source</a>.</p>
 <h1 id="maria-reyes-ocf-in-practice">Maria Reyes: OCF in Practice</h1>
 
-<p>Maria E. Reyes, most of her employers, and the specific events in this example are fictional. They are not based on a real person, but they are designed to be credible. The conversations are based on real interactions with LLMs, with some exchanges reconstructed or lightly edited to demonstrate the OCF workflow.</p>
+<p>Maria Reyes wants help applying for a cybersecurity job. She starts with a resume and a job description. Over several conversations, she remembers how she made a difficult decision, corrects a few claims, and finds words she wants to keep. Later, she comes back to record something that changed at work even though her title stayed the same.</p>
 
-<p>The example shows how one person's Open Career Format file can be created and grow through repeated conversations using OCF and modern LLMs. Maria's questions, corrections, targets, and remembered stories shape what her file contains. A different person, or different conversations, would produce a different OCF.</p>
+<p><strong><a href="maria-reyes-revision-9.ocf.json" download>Download Maria’s latest complete OCF</a></strong> (JSON, OCF v0.3)</p>
 
-<p>OCF provides the structure for what is learned; it does not prescribe a single interview or finished career record. The model follows what Maria is trying to accomplish in each conversation, preserves what matters, and leaves unanswered questions for another time.</p>
+<p>Maria, most of her employers, and the events in this example are fictional. The conversations draw on real exchanges with language models, reconstructed or edited to show how the file grows. Maria decides what to explore and what to save.</p>
 
 <h2 id="how-maria-built-her-ocf">How Maria Built Her OCF</h2>
 
@@ -252,9 +252,9 @@
 <li><strong><a href="#conversation-seven-maria-considers-a-government-contractor-role">Conversation Seven</a> — 2026-07-14: reuse and improve the memory.</strong> A government-contractor role first receives a resume-only gap read. Maria then supplies revision 6, which reveals much more relevant evidence and several claims that need correction. She clarifies her cybersecurity timeline, management scope, FedRAMP responsibility, executive briefings, and clearance wording. The accepted result is <a href="maria-reyes-revision-7.ocf.json"><code>OCF revision 7</code></a>.</li>
 </ol>
 
-<p><a href="#two-fridays-one-year-apart">Two Fridays, one year apart</a> follows Maria in the same role through 2028.</p>
+<p><strong>Epilogue.</strong> <a href="#two-fridays-one-year-apart">Two Fridays, one year apart</a> shows how a change in the way Maria’s team makes decisions comes to light at an annual check-in.</p>
 
-<p>The full versions of Conversations One, Five, and Seven follow on this page. Revision 1 shows where Maria's OCF started; revisions 6 and 7 show the accumulated accepted results. Conversations Two, Three, Four, and Six, and revisions 2 through 5, are summarized rather than reproduced.</p>
+<p>Conversations One, Five, and Seven appear in full below. To see how the conversations changed the file, go to <a href="./inside-the-ocf.html">Inside Maria’s OCF</a>.</p>
 
 <h2 id="conversation-one-maria-creates-her-first-ocf">Conversation One: Maria Creates Her First OCF</h2>
 
@@ -602,25 +602,29 @@
 
 <h2 id="two-fridays-one-year-apart">Two Fridays, one year apart</h2>
 
-<p>Two years after Conversation Seven, Maria is still Director of Cybersecurity at Meridian. These fictional <a href="../../taking-stock.html">annual check-ins</a> follow just one part of the job.</p>
+<p>A year after considering the government role, Maria is still Director of Cybersecurity at Meridian. She’s <a href="../../taking-stock.html">taking stock of her work</a> and wants to remember one thing about Fridays.</p>
 
 <p><strong>July 14, 2027</strong></p>
 
 <blockquote class="conversation-turn user-turn"><p><strong>Maria:</strong> Every Friday I rewrite the shift leads’ incident summaries before they go to the CISO. It’s usually the same thing. They tell me what happened, but I still have to ask, “What do you need me to decide?”</p></blockquote>
 
+<p>Maria keeps those words in a private note.</p>
+
 <p><strong>July 14, 2028</strong></p>
+
+<p>At her next annual check-in, Maria brings last July’s note to a new conversation.</p>
 
 <blockquote class="conversation-turn assistant-turn"><p><strong>Assistant:</strong> Last July you were rewriting the shift leads’ summaries on Fridays. What happens now?</p></blockquote>
 
 <blockquote class="conversation-turn user-turn"><p><strong>Maria:</strong> I stopped rewriting those Friday summaries. The leads put the decision they need right at the top now. Last week I was the one who got a note back asking what I wanted them to do.</p></blockquote>
 
-<p>Maria chooses to save both notes privately in <a href="maria-reyes-revision-8.ocf.json">revision 8</a>. Her title and team size haven’t changed. The detail worth remembering is that the leads now ask her the same question she used to ask them.</p>
+<p>Maria keeps both accounts under the same job. Her title and team size haven’t changed. The people she used to coach are now asking her the question she taught them to ask.</p>
 
-<p><a href="../../../reference/validator/README.md#portable-review-summary">Compare revisions 7 and 8</a>. You should find two new reflections under the same position, a version and date change, and ten missing achievement IDs filled in separately. The earlier wording stays intact. To browse the same account by employer and role ID, use <a href="maria-reyes-revision-9.ocf.json">revision 9</a>.</p>
+<p><a href="./inside-the-ocf.html#two-observations-then-id-maintenance">See the two notes in Maria’s career record</a>.</p>
 
 <h3 id="continue-inside-maria-s-ocf">Continue Inside Maria's OCF</h3>
 
-<p>The conversation shows what using OCF can feel like. <a href="./inside-the-ocf.html">Inside Maria's OCF</a> then opens the file and explains how the source resume, structured achievements, provenance, narrative variants, private reflections, talking points, cautions, and target-aware curation fit together.</p>
+<p><a href="./inside-the-ocf.html">Inside Maria’s OCF</a> follows the conversations into the file, from Maria’s first resume bullet to the private reflections she saved years later.</p>
 </main>
 <footer class="source-link">
   <p>This page is generated from <a href="./conversation.md"><code>spec/examples/maria-reyes/conversation.md</code></a>.</p>

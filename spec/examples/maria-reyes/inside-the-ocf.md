@@ -1,8 +1,10 @@
 # Inside Maria's OCF: From Conversation to JSON
 
-> Last updated: 2026-07-16.
+Follow a detail from [Maria’s conversations](conversation.md) into the JSON she chose to keep. Each row pairs a moment in the story with the part of her OCF that changed.
 
-This page opens the OCF files behind [Maria Reyes: OCF in Practice](conversation.md) and shows how accepted conversation results become structured career memory. Read the conversations to see the workflow; use this page to inspect the resulting JSON.
+**[Download Maria’s latest complete OCF](maria-reyes-revision-9.ocf.json)** (JSON, OCF v0.3)
+
+For the complete files at each published step, see [revision 1](maria-reyes-revision-1.ocf.json) for the initial import, [6](maria-reyes-revision-6.ocf.json) and [7](maria-reyes-revision-7.ocf.json) for the government role review, [8](maria-reyes-revision-8.ocf.json) for the annual reflections, and [9](maria-reyes-revision-9.ocf.json) for the same account with identifiers filled in.
 
 | Conversation example | Implementation lesson |
 |---|---|
@@ -18,8 +20,8 @@ This page opens the OCF files behind [Maria Reyes: OCF in Practice](conversation
 | [Maria rejects claims that should not return](conversation.md#the-conversation-improves-the-career-memory) | [Caution Added](#caution-added) |
 | [The target and review conversation become evidence](conversation.md#the-conversation-improves-the-career-memory) | [Provenance And Source Artifact Added](#provenance-and-source-artifact-added) |
 | [Maria accepts the complete correction set](conversation.md#the-conversation-improves-the-career-memory) | [Version Advanced From 6 To 7](#version-advanced-from-6-to-7) |
-
-The complete [`revision 1`](maria-reyes-revision-1.ocf.json), [`revision 6`](maria-reyes-revision-6.ocf.json), and [`revision 7`](maria-reyes-revision-7.ocf.json) files are available for anyone who wants to inspect the full records or double-check the excerpts directly.
+| [Two Fridays, one year apart](conversation.md#two-fridays-one-year-apart) | [Two observations, then ID maintenance](#two-observations-then-id-maintenance) |
+| [Two job descriptions for the same person](conversation.md#how-maria-built-her-ocf) | [What a new reader can find](#what-a-new-reader-can-find) |
 
 ## Source Material Becomes Provisional Career Memory
 
@@ -606,11 +608,47 @@ Everything that remained valid in revision 6 stays available in revision 7, incl
 
 ## Two observations, then ID maintenance
 
-[Two Fridays, one year apart](conversation.md#two-fridays-one-year-apart) adds only two private reflections to Maria’s career history. Look up `mhs-friday-2027` and `mhs-friday-2028` in [revision 8](maria-reyes-revision-8.ocf.json). Both belong to the same director role.
+In [Two Fridays, one year apart](conversation.md#two-fridays-one-year-apart), Maria’s first note says she rewrites her shift leads’ summaries every week. The second makes sense because she kept the first. Both sit in `reflections[]` under her Director of Cybersecurity position at Meridian. Here is the later entry from [revision 8](maria-reyes-revision-8.ocf.json).
 
-[Revision 9](maria-reyes-revision-9.ocf.json) is a separate maintenance example from the same day. It gives readable IDs to four employers, five positions, two education entries, four certifications, one service entry and one talk. All 74 records in the schema’s ID index now have IDs. The comparison with revision 8 shows 17 metadata additions and a version change. No earlier wording, IDs or references changed.
+```json
+{
+  "id": "mhs-friday-2028",
+  "kind": "taking-stock",
+  "date": {
+    "year": 2028,
+    "month": 7,
+    "day": 14
+  },
+  "text": "I stopped rewriting those Friday summaries. The leads put the decision they need right at the top now. Last week I was the one who got a note back asking what I wanted them to do.",
+  "visibility": "private"
+}
+```
 
-Try the [inspection CLI](../../../reference/cli/README.md) with `-level 1 -filter meridian`, then `-level 2 -filter meridian-director`. Copy `mhs-friday-2028` into the level 3 filter to read just the later reflection.
+| Comparison | What changed in Maria’s account | What changed in the file |
+| --- | --- | --- |
+| [7](maria-reyes-revision-7.ocf.json) → [8](maria-reyes-revision-8.ocf.json) | Two private reflections, `mhs-friday-2027` and `mhs-friday-2028`, under one existing role | The version and modification date advanced. Ten achievements gained IDs. |
+| [8](maria-reyes-revision-8.ocf.json) → [9](maria-reyes-revision-9.ocf.json) | All wording, facts and earlier references stayed the same | The version advanced. Seventeen more records gained IDs, including four employers and five positions. |
+
+In revision 9, all 74 items covered by the schema’s ID index have identifiers. A tool can now find `meridian-director` even if the positions change order. You can also go straight to either note. From the repository root, try these [read-only inspection commands](https://github.com/opencareerformat/opencareerformat/tree/main/reference/cli).
+
+```bash
+file=spec/examples/maria-reyes/maria-reyes-revision-9.ocf.json
+node reference/cli/inspect.js "$file" -level 2 -filter meridian-director
+node reference/cli/inspect.js "$file" -level 3 -filter mhs-friday-2028
+```
+
+The first request lists both notes by date alongside Maria’s achievements. The second opens just the later note.
+
+## What a new reader can find
+
+We gave two assistants separate job descriptions and access to revision 9 through `inspect`. Neither saw the conversations that created the file. Each chose what to read next.
+
+| Assignment | What the assistant looked up first | What it could say | What still needed checking |
+| --- | --- | --- | --- |
+| [Healthcare director](healthcare-job-description.txt) | Roles and credentials, then Meridian’s work and Maria’s skills | Maria led security for a company handling protected health information for over two million patients. She led HITRUST and SOC 2 work. | Which HIPAA safeguards did she personally own? |
+| [Government programs director](government-contractor-job-description.txt) | The outline, then eligibility, location and travel constraints | Her record confirms U.S. citizenship and shows her former clearance became inactive in 2022. | Could she obtain or reactivate the required clearance? |
+
+Both assistants found the distinction between 12 direct reports and an 18-person function. Neither needed the Friday notes. For a question about how Maria developed her team, those same notes might be the best place to start.
 
 ## Continue Into The OCF Design Guide
 

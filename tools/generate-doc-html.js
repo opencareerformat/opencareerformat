@@ -721,7 +721,8 @@ function inline(value, sourceRel) {
   });
 
   text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
-    return `<a href="${escapeHtml(rewriteHref(href, sourceRel))}">${label}</a>`;
+    const download = label.startsWith("Download ") && href.endsWith(".ocf.json") ? " download" : "";
+    return `<a href="${escapeHtml(rewriteHref(href, sourceRel))}"${download}>${label}</a>`;
   });
 
   text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
