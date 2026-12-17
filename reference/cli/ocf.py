@@ -26,6 +26,9 @@ def dispatch(argv):
     if len(argv) == 2:
         return print_summary(Path(argv[1]))
 
+    if len(argv) >= 3 and argv[1] == "inspect":
+        return run_node(Path(__file__).with_name("inspect.js"), *argv[2:])
+
     if len(argv) == 3 and argv[1] == "summary":
         return print_summary(Path(argv[2]))
 
@@ -49,6 +52,7 @@ def print_usage():
             [
                 "Usage:",
                 "  python3 reference/cli/ocf.py <file.ocf.json>",
+                "  python3 reference/cli/ocf.py inspect <file.ocf.json> [-level 0..4] [-filter ID]",
                 "  python3 reference/cli/ocf.py summary <file.ocf.json>",
                 "  python3 reference/cli/ocf.py validate <file.ocf.json>",
                 "  python3 reference/cli/ocf.py --filter private <file.ocf.json>",
@@ -132,11 +136,15 @@ def print_summary(path):
 def run_validator(path):
     repo_root = Path(__file__).resolve().parents[2]
     validator = repo_root / "reference" / "validator" / "validate.js"
+    return run_node(validator, path)
+
+
+def run_node(script, *args):
     node = os.environ.get("NODE") or shutil.which("node")
     if not node:
         print("Node.js not found. Install Node.js or set NODE=/path/to/node.", file=sys.stderr)
         return 127
-    return subprocess.run([node, str(validator), str(path)]).returncode
+    return subprocess.run([node, str(script), *map(str, args)]).returncode
 
 
 def render_name(name):
@@ -152,11 +160,7 @@ def render_name(name):
 def print_private_filtered(path):
     repo_root = Path(__file__).resolve().parents[2]
     filter_script = repo_root / "reference" / "cli" / "filter-private.js"
-    node = os.environ.get("NODE") or shutil.which("node")
-    if not node:
-        print("Node.js not found. Install Node.js or set NODE=/path/to/node.", file=sys.stderr)
-        return 127
-    return subprocess.run([node, str(filter_script), str(path)]).returncode
+    return run_node(filter_script, path)
 
 
 if __name__ == "__main__":
