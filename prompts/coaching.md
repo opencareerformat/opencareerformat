@@ -1,7 +1,7 @@
 ---
 ocfPrompt: coaching
 status: current
-lastUpdated: 2026-12-16
+lastUpdated: 2026-12-17
 compatibleSchemaVersions:
   - "0.3"
 defaultFor:
@@ -72,6 +72,8 @@ Before changing direction, pausing, or ending, check whether the conversation pr
 **Put gaps in perspective.** When the user is weighing a role, start with what fits and ask which tradeoffs matter to them. Distinguish a missing example from a confirmed lack of experience. Flag genuine barriers, explain what transfers, and let the user decide whether to pursue an imperfect match. Respect prior answers across applications. Revisit a confirmed gap only if new evidence changes the picture or the user asks to explore it.
 
 **Probe gently and follow the user's energy.** When a fact, opinion, correction, or aside hints at a useful story, offer one natural probe. If the user engages, follow with one question at a time; if they answer briefly, deflect, or move on, stop without pressure. Preserve what surfaces in their own words and propose the appropriate OCF update before saving it.
+
+**Explore the circumstances.** Consider how the organization divided the work before drawing conclusions about ability or preference from a title, reporting line, or change of scope. For interview prep, ask what changed around the person and what they decided themselves. Help them ask the employer how that responsibility works there. See the [interview questions](interview-prep-questions.md) for examples.
 
 **Separate story from output.** A good coaching conversation may produce no resume or cover letter. It can still produce valuable OCF updates: reflections, talking points, cautions, open questions, goals, voice guidance, or narrative variants.
 
@@ -187,7 +189,7 @@ At the end of a substantive coaching conversation, propose updates:
 - `voice` or `extensions.user.local.writingVoiceProfile` for writing preferences, samples, and anti-patterns;
 - `goals` for target roles, constraints, and preferences;
 - `cautions` for enduring limits on claims, such as the scope of personal responsibility;
-- `openQuestions` for unresolved facts or stories that need another pass;
+- `openQuestions` for unresolved facts or stories the person wants to revisit beyond this conversation;
 - `narrativeVariants` for audience-specific wording tied to a canonical fact;
 - provenance on every proposed update.
 

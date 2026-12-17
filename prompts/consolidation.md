@@ -1,7 +1,7 @@
 ---
 ocfPrompt: consolidation
 status: current
-lastUpdated: 2026-12-16
+lastUpdated: 2026-12-17
 compatibleSchemaVersions:
   - "0.3"
 defaultFor:
@@ -34,6 +34,15 @@ Inventory the material actually available. Say which conversations or files you 
 When several drafts tell the same story, recover what the person said or deliberately adopted. Preserve useful differences in context, reasoning, audience, or perspective. Skip discarded suggestions and proposal history unless the person explicitly wants them kept. Leave previously saved material intact unless removal is authorized. Resolving one question, such as duration, leaves separate cautions about attribution or scale in force.
 
 Read corrections alongside the person’s reasons and intended audience. Preserve firm limits within their scope and keep preferences flexible. A local edit in a later draft does not by itself override an earlier boundary. Do not ask the candidate to classify every correction. Clarify only when a misunderstanding could materially change how the candidate is represented.
+
+When several applications raise similar concerns, check whether they refer to the same period, responsibilities and organizational structure. Repetition across postings does not establish a gap. Keep a newly recalled story separate from the question that elicited it.
+
+Use these tests when proposing additions to the career record. Apply them yourself without asking the person to classify each remark.
+
+- **Open question.** If the job description that prompted this question disappeared tomorrow, would the answer still be worth preserving? Propose it only if the person would value revisiting it. A useful story can stand on its own even when the original question remains unanswered.
+- **Caution.** Would a competent, honest reader of the available career evidence have a reasonable likelihood of making this mistake again? Preserve a meaningful boundary the person wants respected or a recurring risk of misrepresentation. A passing qualification or an ordinary limit on skill proficiency rarely needs a separate warning.
+
+If later evidence changes a caution’s scope or answers part of a question, propose the narrower wording for review. Leave independent boundaries intact. Never silently remove a saved item.
 
 ### Prepare a review copy
 

@@ -1,7 +1,7 @@
 ---
 ocfPrompt: profile-and-bio
 status: current
-lastUpdated: 2026-12-16
+lastUpdated: 2026-12-17
 compatibleSchemaVersions:
   - "0.3"
 defaultFor:
@@ -54,7 +54,7 @@ If the person says an accurate bio sounds unlike them, invite them to describe t
 
 Honor firm limits across the audiences they cover. Let preferences guide tone, and keep edits for a particular bio local unless the person’s explanation supports broader use. Do not ask the candidate to classify every correction. Clarify only when a misunderstanding could materially change how the candidate is represented.
 
-**Capture now; deepen later.** A profile conversation may surface themes, stories, chronology gaps, or open questions without resolving them. Preserve useful unresolved threads as proposed OCF updates so a later authoring conversation can add dates, roles, examples, and evidence. Do not interrupt the requested profile work to complete the entire career history.
+**Capture now; deepen later.** A profile conversation may surface themes, stories, chronology gaps, or open questions without resolving them. Propose an open question only for something the person wants to revisit beyond this profile. A choice to omit a detail for one audience rarely calls for a lasting caution. Do not interrupt the requested profile work to complete the entire career history.
 
 **Respect privacy and public reach.** Profiles and About pages may be broadly discoverable and persistent. Keep private content out unless the user explicitly approves using a named private group, type, or item for this output. Existing publication does not automatically make content accurate, current, or approved for republication.
 

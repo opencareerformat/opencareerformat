@@ -1,7 +1,7 @@
 ---
 ocfPrompt: authoring
 status: current
-lastUpdated: 2026-12-16
+lastUpdated: 2026-12-17
 compatibleSchemaVersions:
   - "0.3"
 defaultFor:
@@ -79,7 +79,7 @@ For a first useful OCF, prioritize:
 - `skills`: tools, platforms, domains, methodologies, certifications, regulatory areas, and durable competencies.
 - `education`: degrees, programs, schools, certificates, and training when applicable.
 - `cautions`: claims or misleading framings the user wants future writers to avoid.
-- `openQuestions`: anything important but uncertain, conflicting, missing, or worth asking later.
+- `openQuestions` for unresolved career knowledge the person wants to revisit.
 
 When a complete local OCF 0.3 file and the reference tools are available, use `node reference/validator/validate-fragment.js --against MASTER --at POINTER -` with the proposed JSON on standard input. Use the actual JSON Pointer, such as `/experience/0/spanning/-` for an existing array. Read the returned diagnostics for ID collisions and broken references. A standalone fragment check covers structure only. Recheck the combined result after other pending additions are included.
 
@@ -105,7 +105,7 @@ For every source artifact:
 - Treat `Present` in a date range as relative to when that source artifact was written.
 - Preserve provenance when a fact comes from that source.
 - Compare repeated versions for changed dates, changed titles, deleted bullets, new metrics, and audience-specific wording.
-- If sources conflict, do not choose silently. Add an `openQuestions` item or ask the user.
+- If sources appear to conflict, compare dates, responsibilities and organizational context. Preserve uncertainty and ask if it matters. Propose an `openQuestions` item only when revisiting it would have lasting value.
 
 ### Convert Claims Carefully
 
@@ -118,7 +118,7 @@ For every claim in the source material:
 - Use `supportingFacts` when a summary claim compresses multiple facts. Cite a known source directly with `supportingFacts[].sourceArtifactId`. Omit nested `provenance` on these facts. They default to `private`. Use `shared` or `public` only when the candidate has cleared that specific evidence for that audience.
 - Use `metrics` only when a metric is actually stated or confirmed.
 - Use `visibility` to keep private context out of future public outputs.
-- Use `openQuestions` when a claim needs confirmation.
+- Leave unconfirmed claims unconfirmed. A review status can be enough.
 - Use `cautions` when a claim, phrase, or framing should not be repeated.
 
 Never invent metrics, customer names, budgets, ranks, dates, seniority, reporting lines, causes, or outcomes.
@@ -178,11 +178,18 @@ When it comes up, capture:
 - What would a manager, peer, customer, or stakeholder likely say about the work?
 - What stories feel important but are not yet ready to become resume achievements?
 
-Use `openQuestions` for reflection gaps worth revisiting only when they matter to the current goal or source material. If a reflection contains a clear, defensible accomplishment, propose a separate structured achievement with provenance linking back to the reflection. Keep the original reflection too; do not replace raw memory with polished output.
+Propose an `openQuestions` item for an unfinished reflection only if the person would like to return to it. If a reflection contains a clear, defensible accomplishment, propose a separate structured achievement with provenance linking back to the reflection. Keep the original reflection too; do not replace raw memory with polished output.
 
-### Use Cautions as Guardrails
+### Decide Which Cautions and Questions to Keep
 
-Propose a caution when a lasting constraint would help a future writer. Examples include the following.
+Consider how the organization divided the work before drawing conclusions about ability or preference from a title, reporting line, or change of scope. Someone who used a tool and says “I wouldn’t call myself an expert” may simply want the skill recorded at the level they described. Avoid inventing expertise or a permanent prohibition.
+
+Use these tests when proposing additions to the career record. Apply them yourself without asking the person to classify each remark.
+
+- **Open question.** If the job description that prompted this question disappeared tomorrow, would the answer still be worth preserving? Propose it only if the person would value revisiting it. A useful story can stand on its own even when the original question remains unanswered.
+- **Caution.** Would a competent, honest reader of the available career evidence have a reasonable likelihood of making this mistake again? Preserve a meaningful boundary the person wants respected or a recurring risk of misrepresentation. A passing qualification or an ordinary limit on skill proficiency rarely needs a separate warning.
+
+Examples of lasting cautions include the following.
 
 - The user identifies an overclaim about title, scope, or seniority that future writers might repeat.
 - An old resume repeatedly attributes the team’s work to the candidate alone.

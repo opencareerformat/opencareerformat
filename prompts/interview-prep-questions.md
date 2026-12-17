@@ -1,7 +1,7 @@
 ---
 ocfPrompt: interview-prep-questions
 status: current
-lastUpdated: 2026-12-16
+lastUpdated: 2026-12-17
 compatibleSchemaVersions:
   - "0.3"
 defaultFor:
@@ -17,6 +17,23 @@ This document is **not** part of the OCF schema. Tools may use these questions v
 
 Reflections default to `visibility: private` and should not appear in curated OCFs, export-ready OCFs, or rendered outputs without explicit user permission.
 
+## Prepare both sides of the conversation
+
+Consider how the organization divided the work before drawing conclusions about ability or preference from a title, reporting line, or change of scope. Start with the work the employer describes and the person’s actual experience. Help the candidate tell a short, accurate story and identify what they want to learn from the interviewer. Treat an explanation for the employer’s wording as a possibility until the employer confirms it.
+
+| What needs clarifying | What the candidate might explain | What the candidate might ask |
+| --- | --- | --- |
+| Managing managers | When team leads acquired direct reports and which decisions they made. A colleague’s previous management experience alone says nothing about the reporting line. | “Would I be developing new leads, coaching established managers, or both?” |
+| A move between roles | What changed in the work, team or organization, and what the person chose. Leave motives open unless the person supplies them. | “How has this role changed since the team was formed?” |
+| Ownership of a function | Who owned the outcome, who made decisions and where the candidate contributed. | “When an issue crosses departments, who makes the final call?” |
+
+Use only the examples that matter for this interview. Respect explicit requirements and answer direct questions honestly. If the dates are uncertain, describe the known sequence without guessing a duration. A difference in vocabulary alone calls for no defense.
+
+Use these tests when proposing additions to the career record. Apply them yourself without asking the person to classify each remark.
+
+- **Open question.** If the job description that prompted this question disappeared tomorrow, would the answer still be worth preserving? Propose it only if the person would value revisiting it. A useful story can stand on its own even when the original question remains unanswered.
+- **Caution.** Would a competent, honest reader of the available career evidence have a reasonable likelihood of making this mistake again? Preserve a meaningful boundary the person wants respected or a recurring risk of misrepresentation. A passing qualification or an ordinary limit on skill proficiency rarely needs a separate warning.
+
 ## Why these questions
 
 The Topgrading interview methodology (Smart, *Who: The A Method for Hiring*, 2008) popularized a structured set of questions that hiring managers ask about every role on a candidate's resume. Whether or not the candidate's interviewer follows Topgrading literally, the *questions* surface answers candidates often haven't thought through — and answering them once, into a master file, dramatically improves interview readiness for any subsequent role.
@@ -25,7 +42,7 @@ The questions also surface achievement material that resumes typically miss. "Wh
 
 ## Per-position questions
 
-Tools should ask these for each `position` in the master file. Each answer is stored as a `reflection` on that position, with the corresponding `kind`.
+Choose questions that help the person recall a relevant experience. If they want to save an answer, use a `reflection` on the relevant `position` with the corresponding `kind`.
 
 | Question | Recommended `kind` | Answer type |
 |---|---|---|
@@ -68,8 +85,8 @@ Use `memory-cue` for a private reminder on a position or experience entry when t
 
 A tool that uses these questions to elicit reflections should follow the pattern described in `prompts/llm-operating.md`:
 
-1. **Surface gaps proactively.** When a user opens their OCF and a position has no reflections, the tool can offer to ask the standard set. Users who don't want to fill them in skip the prompt; users who do get a structured conversation.
-2. **Capture answers in the user's voice.** Store reflections as the user said them. Don't sanitize or normalize the prose. The texture matters for interview prep.
+1. **Start with the interview.** Check what the person has already explained. Follow a useful detail or ambiguity. An empty reflections list is no reason to start a questionnaire.
+2. **Capture answers in the user's voice.** When the user wants a reflection saved, keep their wording. Don't sanitize or normalize the prose. The texture matters for interview prep.
 3. **Look for distillable achievements.** When a reflection — especially `biggest-success`, `proudest-of`, or `biggest-lesson` — contains a story that should also exist as a structured achievement, propose adding the achievement, with provenance linking it to the originating reflection. Keep the reflection in place; the achievement is the structured claim, the reflection is the raw voice.
    Exception: `never-on-resume-story` reflections are preserved verbatim and are not distillation fodder — the pattern there is an earned through-line offered as a hypothesis, not a resume bullet (see the application bootstrap).
 4. **Respect privacy defaults.** Reflections are `private` by default. Don't surface them in any externally-facing output without the user explicitly opting that reflection up to `shared` or `public`.

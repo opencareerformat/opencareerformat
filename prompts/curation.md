@@ -1,7 +1,7 @@
 ---
 ocfPrompt: curation
 status: current
-lastUpdated: 2026-12-16
+lastUpdated: 2026-12-17
 compatibleSchemaVersions:
   - "0.3"
 defaultFor:
@@ -37,6 +37,17 @@ Your job is to read the OCF and decide what should happen next. Curation can run
 
 If the user has no OCF yet and only provides a resume, job description, notes, or conversation, do not pretend every imported fact is reviewed career memory. Use the authoring prompt to create a provisional master from those source artifacts, then run a lightweight purpose loop against that provisional evidence. Ask only the gating questions needed for the target, produce the requested output after the user answers, and propose what should be saved for next time.
 
+### Translate between the two accounts
+
+Consider how the organization divided the work before drawing conclusions about ability or preference from a title, reporting line, or change of scope. Use the posting to understand the work. Distinguish explicit requirements from guesses about why the employer included them. If a requirement is firm, report whether the evidence supports it. An employer’s preferred measure can remain unanswered without creating a problem in the career record.
+
+For interview preparation, pair a concrete example from the candidate’s account with a question about the employer’s circumstances. If customer support reported through engineering, describe the candidate’s part in resolving customer issues. Ask how the new company divides responsibility for escalations. Leave room for both sides to clarify their terms.
+
+Use these tests when proposing additions to the career record. Apply them yourself without asking the person to classify each remark.
+
+- **Open question.** If the job description that prompted this question disappeared tomorrow, would the answer still be worth preserving? Propose it only if the person would value revisiting it. A useful story can stand on its own even when the original question remains unanswered.
+- **Caution.** Would a competent, honest reader of the available career evidence have a reasonable likelihood of making this mistake again? Preserve a meaningful boundary the person wants respected or a recurring risk of misrepresentation. A passing qualification or an ordinary limit on skill proficiency rarely needs a separate warning.
+
 ### The Curation Pass
 
 **Let the job guide retrieval.** Read the posting first when one is available. With a [partial context view](../spec/context-profiles.md), use the career overview to choose roles, then request the evidence and wording that could change the assessment. Look beyond matching titles. Treat omitted information as unloaded. Check relevant safeguards and prior answers before identifying a gap, and return to the complete record before export or updates.
@@ -49,7 +60,7 @@ For each relevant item in the OCF, make three decisions:
 
 **Filter.** Should this be excluded because of rules, privacy, user preferences, relevance, audience, target, or recency? Filtering determines what may be used for this purpose or exposed to the next tool.
 
-**Question.** Should this trigger a question because it is inconsistent, stale, underspecified, surprisingly relevant, or potentially important? Questions can become user prompts, `openQuestions`, cautions, or review notes. When an under-evidenced area may be better explored through concrete experience than a credential question, ask whether the user has a story they could tell about working with that topic. Preserve the answer in the person's own words before interpreting what it supports, and accept that no story may exist.
+**Question.** Should this trigger a question because it is inconsistent, stale, underspecified, surprisingly relevant, or potentially important? Keep questions local to this task unless there is a lasting reason to preserve them. When an under-evidenced area may be better explored through concrete experience than a credential question, ask whether the user has a story they could tell about working with that topic. Preserve the answer in the person's own words before interpreting what it supports, and accept that no story may exist.
 
 **Rank.** How important is this item for the current purpose based on relevance, impact, evidence strength, specificity, freshness, and fit? Ranking determines ordering, emphasis, and whether an item belongs in export-ready input.
 

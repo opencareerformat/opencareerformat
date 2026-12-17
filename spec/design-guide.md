@@ -358,6 +358,14 @@ These fields are metadata for curation. They're not meaningful in the master fil
 
 **The purpose of curation is to make the strongest honest case for the candidate, using their own words and background context, not to eliminate every difference between the candidate and the job description.**
 
+> **A job description is a statement of an employer's requirements, preferences, assumptions, and vocabulary. By its nature, it leaves unexplained much of the background context that led to its wording. An OCF or a resume is a statement of a candidate's career history, which itself contains considerable unexplained background context. Interviews are intended, in part, to bring that context to light.**
+
+> **The responsibilities, titles, reporting relationships, and opportunities a person has had are shaped by the organizations in which they worked. Their presence or absence should not automatically be interpreted as evidence of the person's abilities, limitations, or preferences.**
+
+Suppose an employer wants someone who has managed managers. A candidate might have hired the first team leads as a department grew. The employer might need someone to coach experienced managers through a reorganization. A useful interview explores both situations. What decisions did those leads own? What will the managers in the new role need help with?
+
+The conversation might bring back a story about how the candidate decided when to add a lead. That story can be worth keeping even if the candidate never needs to count the months they spent managing managers again.
+
 Within a file, “canonical” identifies the underlying field that variants draw on. Its contents remain open to correction. Examples include titles, dates, organizations, achievements, metrics, skills, credentials, and source history. Variants store audience-specific wording for those same facts. Curation selects, filters, questions, ranks, reorders, and sometimes lightly rewrites for a target. Exporters turn the curated content into files: resumes, cover letters, profiles, interview packets, JSON Resume, LER-RS, Schema.org JSON-LD, or other target formats.
 
 This distinction is one of the design goals of the format. `position.title` is the actual title, rank, billet, or best-known official title; `titleVariants` are defensible display labels for specific audiences. `achievement.statement`, metrics, and skills are the canonical claim; `narrativeVariants` preserve alternate bullet phrasing. `dateRange` stores structured dates; an exporter decides how those dates appear in the target file. `visibility`, `importance`, and `audiences` are curation signals, not resume text.

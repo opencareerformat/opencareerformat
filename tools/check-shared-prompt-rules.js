@@ -12,7 +12,12 @@ const promptFiles = [
 ];
 
 const gapSequence = "Identify gaps independently from the available career evidence and the requirements of the current task. Then consult existing open questions to discover whether those gaps have already been recognized or explored. Do not allow unrelated open questions to expand the scope of the task.";
+const retentionTests = [
+  "If the job description that prompted this question disappeared tomorrow, would the answer still be worth preserving?",
+  "Would a competent, honest reader of the available career evidence have a reasonable likelihood of making this mistake again?",
+];
 const sharedRules = [
+  ...retentionTests,
   gapSequence,
   "Do not ask the candidate to classify every correction. Clarify only when a misunderstanding could materially change how the candidate is represented.",
   "Keep the wording and insight the candidate wants to reuse. Do not turn a rejected sentence into a lasting caution or voice rule by default.",
@@ -33,9 +38,14 @@ for (const file of promptFiles) {
   }
 }
 
-for (const file of ["prompts/application-bootstrap-experimental.md", "prompts/authoring.md"]) {
+for (const file of ["prompts/application-bootstrap-experimental.md", "prompts/authoring.md",
+  "prompts/interview-prep-questions.md", "prompts/consolidation.md"]) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
-  if (!text.includes(gapSequence)) failures.push(file + ": missing gap assessment sequence");
+  const rules = ["prompts/authoring.md", "prompts/application-bootstrap-experimental.md"].includes(file)
+    ? [gapSequence, ...retentionTests] : retentionTests;
+  for (const rule of rules) {
+    if (!text.includes(rule)) failures.push(file + ": missing shared rule: " + rule);
+  }
 }
 
 if (failures.length) {
@@ -43,4 +53,4 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log(`Shared rules aligned across ${promptFiles.length} prompts. Gap assessment sequence verified in five prompts.`);
+console.log(`Shared rules aligned across ${promptFiles.length} prompts. Gap assessment sequence verified in five prompts. Retention tests verified in seven prompts.`);
