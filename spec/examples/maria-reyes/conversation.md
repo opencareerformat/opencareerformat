@@ -345,7 +345,7 @@ Two years after Conversation Seven, Maria is still Director of Cybersecurity at 
 
 Maria chooses to save both notes privately in [revision 8](maria-reyes-revision-8.ocf.json). Her title and team size haven’t changed. The detail worth remembering is that the leads now ask her the same question she used to ask them.
 
-[Compare revisions 7 and 8](../../../reference/validator/README.md#portable-review-summary). You should find two new reflections under the same position, a version and date change, and ten missing achievement IDs filled in separately. The earlier wording stays intact.
+[Compare revisions 7 and 8](../../../reference/validator/README.md#portable-review-summary). You should find two new reflections under the same position, a version and date change, and ten missing achievement IDs filled in separately. The earlier wording stays intact. To browse the same account by employer and role ID, use [revision 9](maria-reyes-revision-9.ocf.json).
 
 ### Continue Inside Maria's OCF
 

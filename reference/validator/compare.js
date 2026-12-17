@@ -34,7 +34,9 @@ function render(report) {
   const value = v => v === undefined ? "(absent)" : JSON.stringify(v);
   section("Changes", report.changes.map(c =>
     c.kind + " " + c.path + ": " + value(c.before) + " -> " + value(c.after)));
-  if (report.metadata?.length) section("Metadata only: achievement IDs assigned",
+  if (report.metadata?.length) section(
+    report.metadata.every(item => !item.collection)
+      ? "Metadata only: achievement IDs assigned" : "Metadata only: item IDs assigned",
     report.metadata.map(item => item.path));
   section("Open questions (removal alone does not establish resolution)", report.questions);
   section("Cautions and review or visibility changes", report.controls);

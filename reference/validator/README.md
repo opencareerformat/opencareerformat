@@ -174,8 +174,11 @@ revisions belong together even if both pass.
 
 Within the same collection, unique local IDs identify items. `[#0]` denotes
 the first sibling without a usable unique ID. These siblings match by position
-among themselves. For an otherwise unchanged achievement at the same position,
-a newly supplied ID appears in `metadata` separately from changes. Reordering,
+among themselves. For an otherwise unchanged schema-indexed item at the same position,
+a newly supplied ID appears in `metadata` separately from changes. This includes
+nested additions, such as IDs on both an employer and its roles. Non-achievement
+entries also name their `collection`. This recognition does not expand automatic
+assignment beyond achievements. Reordering,
 simultaneous rewriting and ID assignment, or moving an item between parents
 can produce apparent edits or removal and addition. Report paths are for review,
 not executable patches.

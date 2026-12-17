@@ -604,6 +604,14 @@ Revision 7:
 
 Everything that remained valid in revision 6 stays available in revision 7, including the private reflection and talking point from Conversation Five. The accepted Conversation Seven changes add better canonical wording, attributed achievements, cautions, and source records. Readers can inspect [`revision 6`](maria-reyes-revision-6.ocf.json) and [`revision 7`](maria-reyes-revision-7.ocf.json) directly to verify the complete difference.
 
+## Two observations, then ID maintenance
+
+[Two Fridays, one year apart](conversation.md#two-fridays-one-year-apart) adds only two private reflections to Maria’s career history. Look up `mhs-friday-2027` and `mhs-friday-2028` in [revision 8](maria-reyes-revision-8.ocf.json). Both belong to the same director role.
+
+[Revision 9](maria-reyes-revision-9.ocf.json) is a separate maintenance example from the same day. It gives readable IDs to four employers, five positions, two education entries, four certifications, one service entry and one talk. All 74 records in the schema’s ID index now have IDs. The comparison with revision 8 shows 17 metadata additions and a version change. No earlier wording, IDs or references changed.
+
+Try the [inspection CLI](../../../reference/cli/README.md) with `-level 1 -filter meridian`, then `-level 2 -filter meridian-director`. Copy `mhs-friday-2028` into the level 3 filter to read just the later reflection.
+
 ## Continue Into The OCF Design Guide
 
 This page shows how Maria's conversations become structured OCF data. To understand the format's concepts, structure, and boundaries, continue into the [OCF Design Guide](../../design-guide.md).

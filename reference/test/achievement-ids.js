@@ -99,3 +99,31 @@ try {
 } finally {
   fs.rmSync(dir, { recursive: true, force: true });
 }
+
+// The teaching revision adds IDs to parents and children together. The
+// comparator recognizes maintenance without authorizing automatic new edits.
+const eight = require("../../spec/examples/maria-reyes/maria-reyes-revision-8.ocf.json");
+const nine = require("../../spec/examples/maria-reyes/maria-reyes-revision-9.ocf.json");
+const maintenance = compare(eight, nine);
+assert.deepEqual(documentErrors(nine), []);
+assert.equal(maintenance.summary.idMaintenance, 17);
+assert.deepEqual(maintenance.changes.map(c => c.path), ["/meta/version"]);
+assert.match(render(maintenance), /Metadata only: item IDs assigned \(17\)/);
+const ids = new Set();
+for (const { segments } of schemaIndex.idDefinitionPaths) {
+  let rows = [nine];
+  for (const segment of segments) {
+    rows = rows.flatMap(row => segment === "*" ? Object.values(row) :
+      Object.hasOwn(row, segment) ? [row[segment]] : []);
+  }
+  for (const row of rows) {
+    assert(row.id && !ids.has(row.id), segments.join("."));
+    ids.add(row.id);
+  }
+}
+assert.equal(ids.size, 74);
+const rewrite = structuredClone(nine);
+rewrite.experience[0].positions[0].title = "Different job";
+const uncertain = compare(eight, rewrite);
+assert(!uncertain.metadata.some(row => row.id === "meridian" || row.id === "meridian-director"));
+assert(uncertain.changes.some(row => row.after?.id === "meridian"));

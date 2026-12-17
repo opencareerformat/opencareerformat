@@ -61,26 +61,32 @@ function inspect(doc, { idPaths, index, documentErrors }, original = doc) {
   return { errors, references, controls, wording };
 }
 
-// Align only an observed ID addition to an otherwise unchanged achievement.
+// Align only an observed ID addition to an otherwise unchanged indexed record.
 // Never assign an ID to either input or guess across a simultaneous rewrite.
-function alignAchievementIds(before, after, { idPaths }, metadata) {
+function alignAddedIds(before, after, { idPaths }, metadata) {
   const aligned = structuredClone(before);
   function visit(old, next, pattern, path) {
     if (Array.isArray(old) && Array.isArray(next)) {
       const member = [...pattern, "*"];
-      if (["achievements", "spanning"].includes(pattern.at(-1)) && idPaths.has(quote(member))) {
+      // Try nested additions on a copy. Accept the entire branch only if
+      // stripping the new IDs would recover the exact original content.
+      if (idPaths.has(quote(member))) {
         const existing = new Set(old.map(item => item?.id));
         const incoming = entries(next, pattern, idPaths);
         for (const [i, item] of old.entries()) {
           if (!object(item) || Object.hasOwn(item, "id") || !incoming[i]) continue;
           const [label, candidate] = incoming[i];
           if (!label.startsWith("[id=") || !candidate.id || existing.has(candidate.id)) continue;
-          const { id, ...content } = candidate;
-          if (!equal(item, content)) continue;
-          item.id = id;
-          metadata.push({ path: path + label + "/id", id });
+          const trial = structuredClone(item);
+          trial.id = candidate.id;
+          const checkpoint = metadata.length;
+          const entry = { path: path + label + "/id", id: candidate.id };
+          if (!["achievements", "spanning"].includes(pattern.at(-1))) entry.collection = pattern.at(-1);
+          metadata.push(entry);
+          visit(trial, candidate, member, path + label);
+          if (equal(trial, candidate)) old[i] = trial;
+          else metadata.length = checkpoint;
         }
-        return;
       }
       const right = new Map(entries(next, pattern, idPaths));
       for (const [label, item] of entries(old, pattern, idPaths)) {
@@ -142,7 +148,7 @@ function category(pattern, kind) {
 function compareDocuments(before, after, context) {
   const { idPaths } = context;
   const metadata = [];
-  const aligned = alignAchievementIds(before, after, context, metadata);
+  const aligned = alignAddedIds(before, after, context, metadata);
   const base = inspect(aligned, context, before);
   const proposal = inspect(after, context);
   const changes = [];
