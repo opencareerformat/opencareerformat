@@ -86,6 +86,10 @@ Later conversations combine that OCF with a job description, goal, or question. 
 
 > **The LLM proposes; you explain what it got right and wrong. OCF remembers both your story and how you want it told.**
 
+> **The value of a career record is demonstrated by what a person can recover from it after the conversation that created it is gone.**
+
+Try opening the file in a new conversation. Can you tell what you decided, why it mattered to you then, and what you were still unsure about?
+
 ### Finding the Words You Want to Keep
 
 > **The purpose of offering language to a candidate is often to elicit better language from the candidate. Preserve the resulting insight, context, and expression. Intermediate drafts and rejected suggestions need not become part of the career record.**
@@ -258,7 +262,9 @@ OCF publishes a recommended question set and the canonical `kind` strings at [pr
 
 ### How reflections relate to achievements
 
-The relationship between the two layers is one-way: reflections can seed achievements, not the other way around. A conversation that elicits a `proudest-of` or `biggest-success` reflection often surfaces a story that deserves to exist as a structured achievement entry too — with statement, longform, metrics, and audiences. The recommended pattern is to *keep both*: the reflection preserves the user's voice and the raw memory; the achievement is the distilled, structured item used for outputs. The `provenance` on the achievement can reference the reflection it came from, so the lineage stays traceable.
+> **A career history admits multiple valid descriptions, interpretations, and levels of detail. OCF should preserve enough of the person's own words, evidence, and context for those relationships to be understood, without requiring every relationship to be explicitly modeled.**
+
+A conversation that elicits a `proudest-of` or `biggest-success` reflection often surfaces a story that deserves to exist as a structured achievement entry too — with statement, longform, metrics, and audiences. The recommended pattern is to *keep both*: the reflection preserves the user's voice and the raw memory; the achievement is the distilled, structured item used for outputs. The `provenance` on the achievement can reference the reflection it came from, so the lineage stays traceable.
 
 Look at the Meridian Director of Cybersecurity position in `spec/examples/maria-reyes/maria-reyes-revision-7.ocf.json` for the worked example. The position carries four reflections demonstrating the patterns: a numeric one (`boss-would-rate-1-10`), a prose one that seeded an existing achievement (`proudest-of`, with provenance linking to `mhs-ransomware-2024`), an undistilled one that's a candidate for future mining (`biggest-mistake` — the framing for a structured achievement isn't obvious yet, so it stays a reflection for now), and a verbatim story no resume would hold (`never-on-resume-story` — preserved in Maria's own words and deliberately left unpolished; see the [Maria Reyes conversation example](examples/maria-reyes/) for how it was elicited and how a confirmed through-line was saved from it). The position also has `teamSize` and `directReports` populated, since "how big was your team" is itself a standard interview question that wants a structured answer.
 
