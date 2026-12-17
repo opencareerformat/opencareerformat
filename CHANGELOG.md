@@ -8,6 +8,10 @@ OCF follows relaxed semver in the 0.x series — small breaking changes are docu
 
 ### Added
 
+- Added [Taking Stock of Your Career](spec/taking-stock.md) and a [milestone prompt](prompts/taking-stock.md) alongside [brief capture](prompts/capture.md) and [consolidation](prompts/consolidation.md). Updated guidance on preserving candidate wording, interpreting corrections and keeping disclosure decisions separate.
+- Extended [Maria’s example](spec/examples/maria-reyes/conversation.md#two-fridays-one-year-apart) with two private observations in the same role and a separate revision completing her item IDs.
+- Added [read-only inspection](reference/cli/README.md) by level and ID, plus [selective JSON views](reference/context/README.md) for roles, evidence and wording.
+- Added [portable review summaries](reference/validator/README.md#portable-review-summary) and separate reporting of ID maintenance. Authorized master revisions can fill missing achievement IDs without changing existing IDs or references.
 - Distributed the v0.3 semantic validator as a standalone CommonJS file and separated comparison from CLI and AJV setup. The [portable modules](reference/validator/README.md) accept version-matched inputs and run without installed packages.
 - Distinguished a proposed master revision from an external review child in [update guidance](spec/updating-an-ocf.md#review-copy-identity). The comparison report flags omissions and lineage concerns for review.
 

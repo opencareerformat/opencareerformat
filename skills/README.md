@@ -17,7 +17,7 @@ Skill installation differs by agent environment and may change as those products
 - [ChatGPT and Codex skills](https://developers.openai.com/codex/skills)
 - [Claude Code skills](https://docs.anthropic.com/en/docs/claude-code/skills)
 
-If your environment does not support reusable skills, use the [application bootstrap prompt](../prompts/application-bootstrap.md) directly. It requires no skill installation.
+Without reusable skills, choose a prompt directly. [Capture a moment](../prompts/capture.md), [take stock at a milestone](../prompts/taking-stock.md), or [start an application](../prompts/application-bootstrap.md).
 
 ## Core Skill
 

@@ -47,6 +47,7 @@ Use this routing table:
 | --- | --- |
 | User wants local folder organization, does not know where files should live, or is starting a job-search folder | Read and follow `references/local-setup.md`. |
 | User has resume/profile material plus a job description and wants help applying now | Use `prompts/application-bootstrap.md` (or https://opencareerformat.org/prompts/application-bootstrap.md); follow the bundled local setup reference first when local files or outputs matter. |
+| User wants to take stock at a quarterly or annual review, bonus decision, or change in responsibilities | Use `prompts/taking-stock.md` (or https://opencareerformat.org/prompts/taking-stock.md). Start with what changed since the previous milestone. Keep pay optional and private. |
 | User wants to remember a moment, decision, or unfinished story | Use `prompts/capture.md` (or https://opencareerformat.org/prompts/capture.md). Start with their words. A private note can stand alone until they choose to file it. |
 | User wants to reconcile accumulated conversations, drafts, or proposals with an existing OCF | Use `prompts/consolidation.md` (or https://opencareerformat.org/prompts/consolidation.md). |
 | User has old resumes, LinkedIn exports, notes, or pasted history and wants to build a master | Use `prompts/authoring.md` (or https://opencareerformat.org/prompts/authoring.md). |

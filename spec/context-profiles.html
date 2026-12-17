@@ -176,13 +176,13 @@
 </header>
 <main>
 <p class="doc-meta">Readable HTML version. <a href="./context-profiles.md">View the Markdown source</a>.</p>
-<h1>Selective Context Without Splitting the Master</h1>
+<h1 id="selective-context-without-splitting-the-master">Selective Context Without Splitting the Master</h1>
 
 <p>An OCF master is intentionally broader than any one resume, application, interview, or conversation. Over time it may contain years of roles, achievements, alternate wording, cautions, source records, and stories preserved in the person's own words. That completeness is useful, but a model rarely needs all of it at once.</p>
 
 <p>The first response should not be to split the person's career memory into competing partial masters. OCF is testing a smaller step: keep the complete saved master and create disposable context views containing what a tool or model needs to know at that time.</p>
 
-<h2>The Basic Pattern</h2>
+<h2 id="the-basic-pattern">The Basic Pattern</h2>
 
 <p>The pattern has four parts:</p>
 
@@ -206,7 +206,7 @@ disposable context view  ----------&gt; model or tool
 
 accepted, reviewed improvements ----------&gt; complete OCF master</code></pre>
 
-<h2>What &quot;Not Loaded&quot; Means</h2>
+<h2 id="what-not-loaded-means">What &quot;Not Loaded&quot; Means</h2>
 
 <p>A reduced view must not turn absence into a false claim.</p>
 
@@ -221,11 +221,11 @@ accepted, reviewed improvements ----------&gt; complete OCF master</code></pre>
 <li>a clear statement that the view is disposable and non-authoritative.</li>
 </ul>
 
-<h2>What The First Reference Proves</h2>
+<h2 id="what-the-first-reference-proves">What The First Reference Proves</h2>
 
 <p>The dependency-free <a href="../reference/context/ocf-context.js"><code>reference/context/ocf-context.js</code></a> script implements a deliberately conservative <code>career-summary</code> profile. It withholds achievement and variant <code>longform</code>, compensation sections, reflection text, and verbose source-artifact content while retaining the surrounding structures.</p>
 
-<p>Against the fictional Maria example, the profile records eight withheld fields, leaves the never-on-resume story discoverable by stable ID, and can retrieve the complete verbatim story from the master. The normalized payload becomes only about six percent smaller.</p>
+<p>Against Maria’s revision 7, the profile records 11 withheld paths and leaves the never-on-resume story discoverable by stable ID. The compact view is about five percent smaller than the compact master. The <a href="#two-questions-for-the-same-record">focused retrieval experiment</a> explores narrower requests.</p>
 
 <p>That modest reduction is acceptable for this first proof. The experiment is testing whether selective loading is understandable and safe before it tries to maximize compression. It demonstrates that:</p>
 
@@ -239,7 +239,7 @@ accepted, reviewed improvements ----------&gt; complete OCF master</code></pre>
 
 <p>It does <strong>not</strong> yet prove that <code>career-summary</code> is the right profile, that the reduction is large enough for every master, or that long-form stories are the only material worth deferring.</p>
 
-<h2>Why Start Conservatively</h2>
+<h2 id="why-start-conservatively">Why Start Conservatively</h2>
 
 <p>Aggressive reduction designed in the abstract would risk removing the exact nuance that makes OCF useful. A job application, career review, interview-preparation session, and public-profile update may each need different combinations of facts, cautions, voice, variants, and stories.</p>
 
@@ -256,7 +256,7 @@ accepted, reviewed improvements ----------&gt; complete OCF master</code></pre>
 
 <p>The current profile is therefore a probe, not an optimization target.</p>
 
-<h2>Local Configuration, Not Career State</h2>
+<h2 id="local-configuration-not-career-state">Local Configuration, Not Career State</h2>
 
 <p>A context profile describes how a particular local tool loads a file. It does not describe the person's career and does not belong in the OCF schema.</p>
 
@@ -272,13 +272,13 @@ accepted, reviewed improvements ----------&gt; complete OCF master</code></pre>
 
 <p>Other developers should be able to write a different profile generator without asking permission or depending on an OCF-hosted runtime.</p>
 
-<h2>Context Reduction Is Not Privacy Filtering</h2>
+<h2 id="context-reduction-is-not-privacy-filtering">Context Reduction Is Not Privacy Filtering</h2>
 
 <p>Reducing model context does not make a file safe to share. A context view may still contain private contact details, sensitive dates, cautions, internal stories, or identifying combinations of facts.</p>
 
 <p>Visibility filtering, target-specific curation, model/provider trust, and user approval remain separate decisions. A tool must not advertise a context profile as anonymization or as permission to send the resulting view to a hosted model.</p>
 
-<h2>Try The Reference</h2>
+<h2 id="try-the-reference">Try The Reference</h2>
 
 <p>Create an editable local profile:</p>
 
@@ -299,7 +299,17 @@ accepted, reviewed improvements ----------&gt; complete OCF master</code></pre>
 
 <p>The profile shape and context envelope are reference-tool conventions. They are intentionally outside the OCF schema and may change as the experiment produces evidence.</p>
 
-<h2>Two Questions for the Same Record</h2>
+<h2 id="browse-by-id">Browse by ID</h2>
+
+<p>For a quick human-readable outline of <a href="examples/maria-reyes/maria-reyes-revision-9.ocf.json">revision 9</a>, run the <a href="../reference/cli/README.md#inspect-one-level-at-a-time">inspection command</a>. Copy the ID inside brackets into the next filter. With the same IDs, <code>focus</code> returns selected JSON and safeguards.</p>
+
+<pre><code class="language-bash">master=spec/examples/maria-reyes/maria-reyes-revision-9.ocf.json
+node reference/cli/inspect.js &quot;$master&quot; -level 0
+node reference/cli/inspect.js &quot;$master&quot; -level 1 -filter meridian
+node reference/cli/inspect.js &quot;$master&quot; -level 2 -filter meridian-director
+node reference/context/ocf-context.js focus &quot;$master&quot; 3 mhs-friday-2027 mhs-friday-2028</code></pre>
+
+<h2 id="two-questions-for-the-same-record">Two Questions for the Same Record</h2>
 
 <p>Read the job description before selecting records. The <a href="../reference/context/README.md#browse-a-role-without-loading-every-story">focus command</a> lets a model or person choose what to load. Here are two hand-selected paths through <a href="examples/maria-reyes/maria-reyes-revision-8.ocf.json">Maria’s revision 8</a>. Neither needs her private annual check-ins.</p>
 

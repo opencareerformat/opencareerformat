@@ -20,6 +20,8 @@ The candidate is the authority. The OCF is the record they have chosen to preser
 
 Follow [Maria Reyes through repeated conversations](spec/examples/maria-reyes/conversation.md) that create, reuse, and improve the same career-memory file. Continue [Inside Maria's OCF](spec/examples/maria-reyes/inside-the-ocf.md) to inspect the resulting JSON, then read the [OCF Design Guide](spec/design-guide.md) and [OCF Schema Field Guide](spec/schema-field-guide.md).
 
+[Browse Maria’s record by ID](reference/cli/README.md#inspect-one-level-at-a-time) or [compare two revisions](reference/validator/README.md#portable-review-summary). For model-assisted retrieval, see [two questions for the same record](spec/context-profiles.md#two-questions-for-the-same-record).
+
 This repository contains the schema, prompts, skills, mappings, examples, and reference implementations behind OCF.
 
 OCF is currently at **v0.3** and should be treated as pre-1.0 beta. The current schema URL is <https://opencareerformat.org/schema.json>; this alias may change as feedback comes in. Tools that need stability should pin to a versioned schema URL such as <https://opencareerformat.org/v0.3/schema.json>. Breaking changes may occur before 1.0 and will be documented in the changelog.
@@ -118,7 +120,7 @@ Or from the repo root:
 node reference/validator/validate.js
 ```
 
-Validation checks structure only. OCF files often contain private career data; prefer local validation over third-party validators.
+The reference validator checks structure and, for v0.3, semantic integrity such as ID uniqueness and references. The person decides whether the account is accurate. Prefer local validation for private career data.
 
 ## License
 

@@ -45,7 +45,7 @@ For that reason, a context envelope should retain:
 
 The dependency-free [`reference/context/ocf-context.js`](../reference/context/ocf-context.js) script implements a deliberately conservative `career-summary` profile. It withholds achievement and variant `longform`, compensation sections, reflection text, and verbose source-artifact content while retaining the surrounding structures.
 
-Against the fictional Maria example, the profile records eight withheld fields, leaves the never-on-resume story discoverable by stable ID, and can retrieve the complete verbatim story from the master. The normalized payload becomes only about six percent smaller.
+Against Maria’s revision 7, the profile records 11 withheld paths and leaves the never-on-resume story discoverable by stable ID. The compact view is about five percent smaller than the compact master. The [focused retrieval experiment](#two-questions-for-the-same-record) explores narrower requests.
 
 That modest reduction is acceptable for this first proof. The experiment is testing whether selective loading is understandable and safe before it tries to maximize compression. It demonstrates that:
 
@@ -118,6 +118,18 @@ node reference/context/ocf-context.js get \
 ```
 
 The profile shape and context envelope are reference-tool conventions. They are intentionally outside the OCF schema and may change as the experiment produces evidence.
+
+## Browse by ID
+
+For a quick human-readable outline of [revision 9](examples/maria-reyes/maria-reyes-revision-9.ocf.json), run the [inspection command](../reference/cli/README.md#inspect-one-level-at-a-time). Copy the ID inside brackets into the next filter. With the same IDs, `focus` returns selected JSON and safeguards.
+
+```bash
+master=spec/examples/maria-reyes/maria-reyes-revision-9.ocf.json
+node reference/cli/inspect.js "$master" -level 0
+node reference/cli/inspect.js "$master" -level 1 -filter meridian
+node reference/cli/inspect.js "$master" -level 2 -filter meridian-director
+node reference/context/ocf-context.js focus "$master" 3 mhs-friday-2027 mhs-friday-2028
+```
 
 ## Two Questions for the Same Record
 

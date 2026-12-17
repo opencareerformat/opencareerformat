@@ -10,7 +10,7 @@ OCF provides the structure for what is learned; it does not prescribe a single i
 > The conversations below are easiest to follow in the [rendered HTML version](index.html).
 <!-- markdown-only:end -->
 
-## How Maria's OCF Grew
+## How Maria Built Her OCF
 
 1. **[Conversation One](#conversation-one-maria-creates-her-first-ocf) — 2026-05-20: create the first OCF.** Maria brings a conventional resume and a healthcare cybersecurity job description. She wants help with the application, not a long intake project. The assistant produces a gap read, works only from supported claims, saves unanswered questions, and creates a useful [`OCF revision 1`](maria-reyes-revision-1.ocf.json) from the same session.
 2. **Conversation Two — 2026-05-21: recover the story behind a bullet.** A CISO-track review expands Maria's short ransomware bullet into a structured achievement with context, metrics, private reflections, and language for different audiences.

@@ -19,6 +19,7 @@ const docs = [
   },
   {
     source: "spec/context-profiles.md",
+    layout: "anchored",
     title: "Selective Context Without Splitting the Master",
     description: "How local OCF context profiles can reduce model context while preserving the complete saved master.",
   },
