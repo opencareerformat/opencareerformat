@@ -160,6 +160,8 @@ OCF is a file format, not a platform. The master file is yours.
 
 OCF defines the format of a career-memory file, but local skills and tools may organize supporting material around it: source documents, backups, generated outputs, and optional workflow settings. Those files remain under the user's control and are not required to interpret an ordinary OCF file.
 
+> **Each level should provide enough information for the reader to decide whether to retrieve the next level. The reader determines how much detail is necessary for the task at hand.**
+
 A local tool may also create a reduced context view for a particular task. That view should clearly identify itself as incomplete and point back to the complete OCF; it should not put placeholders such as "see master file" into ordinary career fields. Apply approved edits to the complete file so omitted material survives. See [Selective Context Without Splitting the Master](context-profiles.md) for the reference pattern.
 
 ## How to Keep OCF Useful

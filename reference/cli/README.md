@@ -67,8 +67,17 @@ saved IDs. Only sections with content appear.
 ```bash
 node reference/cli/inspect.js "$master" -level 1 -filter @skills
 node reference/cli/inspect.js "$master" -level 1 -filter @cautions
+node reference/cli/inspect.js "$master" -level 2 -filter @cautions.e
+node reference/cli/inspect.js "$master" -level 1 -filter @questions
+node reference/cli/inspect.js "$master" -level 2 -filter @questions.b
 node reference/cli/inspect.js "$master" -level 3 -filter mhs-friday-2028
 ```
+
+For cautions and questions, level 1 shows the claim or question and any review
+status. Choose which details matter. Copy a selector such as `@cautions.e` into
+the level 2 filter for the reason or context, review notes and any saved ID.
+A known item ID also works. Selectors follow list order and can change across
+revisions. Using the whole section at level 2 expands every entry.
 
 Levels control how much of the record is printed, regardless of visibility.
 The script reads the entire local file. These views are not an access control.

@@ -74,3 +74,32 @@ assert.match(view(0), /@eligibility.*select with -filter at level 1/);
 assert.match(view(2, "meridian-director"), /mhs-friday-2028.*select with -filter at level 3/);
 assert.match(view(1, "@eligibility"), /complete at level 1/);
 assert.equal(view(1, "@eligibility"), view(3, "@eligibility"));
+
+// The list supports discovery. Only the selected entry supplies its explanation.
+const choices = outline({
+  schemaVersion: "0.3",
+  cautions: [
+    { id: "scope", claim: "Company-wide ownership", reason: "Only one division.", reviewNote: "Keep the qualifier." },
+    { claim: "National launch", reason: "Regional pilot." },
+  ],
+  openQuestions: Array.from({ length: 27 }, (_, i) => ({
+    question: "Which cohort " + i + "?", context: "Background " + i,
+    ...(i === 0 ? { reviewStatus: "superseded", supersededById: "later" } : {}),
+    ...(i === 26 ? { id: "later" } : {}),
+  })),
+});
+const select = (level, filter) => inspect(choices, ["-level", level, "-filter", filter]).text;
+assert.match(select("1", "@cautions"), /@cautions.a.*Company-wide ownership/);
+assert.doesNotMatch(select("1", "@cautions"), /division|pilot|qualifier/);
+assert.equal(select("2", "@cautions.a"), select("2", "scope"));
+assert.match(select("2", "scope"), /Only one division[\s\S]*Keep the qualifier/);
+assert.doesNotMatch(select("2", "scope"), /National launch|Regional pilot/);
+assert.match(select("2", "@cautions.b"), /Regional pilot/);
+assert.match(select("1", "@questions"), /superseded/);
+assert.match(select("1", "@questions"), /@questions.aa.*cohort 26/);
+assert.doesNotMatch(select("1", "@questions"), /Background/);
+assert.equal(select("2", "@questions.aa"), select("2", "later"));
+assert.match(select("2", "@questions.aa"), /Background 26/);
+assert.doesNotMatch(select("2", "@questions.aa"), /Background 0/);
+assert.match(select("2", "@questions"), /Background 0[\s\S]*Background 26/);
+assert.throws(() => select("2", "@questions.zz"));

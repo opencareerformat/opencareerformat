@@ -106,10 +106,20 @@ function sections(doc) {
     ...(person.clearances || []).map(c => row(dated([c.name || c.level, c.issuedBy, c.status,
       c.polygraph && "polygraph: " + c.polygraph].filter(Boolean).join(" — "), c), c, [], "private")),
   ]);
-  add("cautions", "Cautions", (doc.cautions || []).map(c =>
-    row(["Avoid: " + c.claim, c.reason].filter(Boolean).join(" — "), c, [], "private")));
-  add("questions", "Open questions", (doc.openQuestions || []).map(q =>
-    row([q.question, q.context].filter(Boolean).join(" — "), q, [], "private")));
+  function list(handle, title, items, heading, detail) {
+    add(handle, title, (items || []).map((item, i) => {
+      const extra = [detail(item), item.reviewNote, item.supersededById && "Superseded by " + item.supersededById]
+        .filter(Boolean).map(value => row(value, {}));
+      const { reviewStatus, supersededById } = item;
+      return {
+        ...row(heading(item), item, extra, "private"),
+        preview: row(heading(item), { reviewStatus, supersededById }).text,
+        selector: "@" + handle + "." + letter(i),
+      };
+    }));
+  }
+  list("cautions", "Cautions", doc.cautions, c => "Avoid: " + c.claim, c => c.reason);
+  list("questions", "Open questions", doc.openQuestions, q => q.question, q => q.context);
   return result;
 }
 
@@ -151,7 +161,7 @@ function inspect(tree, args, previous = []) {
   function locate(rows, parent) {
     rows.forEach((entry, i) => {
       const current = [...parent, letter(i)];
-      if (entry.id === filter) matches.push(current);
+      if (entry.id === filter || entry.selector === filter) matches.push(current);
       locate(entry.children, current);
     });
   }
@@ -172,13 +182,19 @@ function inspect(tree, args, previous = []) {
       throw new Error("no match for filter " + path.join("."));
     }
     if (!rows.length) lines.push(indent + "(no entries at this level)");
-    rows.forEach(({ text, children, selectOnly }, i) => {
+    rows.forEach(({ text, children, selectOnly, preview, selector }, i) => {
       const key = letter(i);
       if (chosen && chosen !== key) return;
+      if (preview !== undefined && depth === level) {
+        lines.push(indent + selector + " - " + preview);
+        return;
+      }
       lines.push(indent + (chosen ? "" : key + " - ") + text);
       if (selectOnly && children.length) {
-        const hint = chosen ? "complete at level " : "select with -filter at level ";
-        lines[lines.length - 1] += " (" + hint + (depth + 1) + ")";
+        const hint = children[0].selector
+          ? "level 1 list, level 2 details by selector or ID"
+          : (chosen ? "complete at level " : "select with -filter at level ") + (depth + 1);
+        lines[lines.length - 1] += " (" + hint + ")";
       }
       if (selectOnly && !chosen) return;
       if (depth < level && (children.length || depth < path.length)) {

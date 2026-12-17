@@ -83,6 +83,8 @@ For a first useful OCF, prioritize:
 
 When a complete local OCF 0.3 file and the reference tools are available, use `node reference/validator/validate-fragment.js --against MASTER --at POINTER -` with the proposed JSON on standard input. Use the actual JSON Pointer, such as `/experience/0/spanning/-` for an existing array. Read the returned diagnostics for ID collisions and broken references. A standalone fragment check covers structure only. Recheck the combined result after other pending additions are included.
 
+Read the claim or question on its own. Can someone tell when the explanation would matter? For example, “Counting everyone on the incident call as direct reports” gives a reader more to go on than “Team size.” Keep the person’s explanation in `reason` or `context`. Leave clear entries as they are.
+
 Give new cautions and open questions stable, unique IDs when possible. v0.3 permits both to omit IDs unless referenced. Check for an existing item first and keep its ID when revising the wording.
 
 Do not try to fill every field in the full schema. A small accurate OCF is better than a large speculative one.

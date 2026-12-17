@@ -43,7 +43,7 @@ If the user has no OCF yet and only provides a resume, job description, notes, o
 
 **Identify gaps independently from the available career evidence and the requirements of the current task. Then consult existing open questions to discover whether those gaps have already been recognized or explored. Do not allow unrelated open questions to expand the scope of the task.**
 
-Check relevant cautions and prior answers during the assessment. If a material gap remains, retrieve `openQuestions` separately (with `inspect`, use `-level 1 -filter @questions`). If the complete file is already in context, set those questions aside until this step. Check for a matching question before asking the person or creating a duplicate. A match alone is no reason to ask again.
+Check relevant cautions and prior answers during the assessment. If a material gap remains, retrieve `openQuestions` separately (with `inspect`, use `-level 1 -filter @questions`). If the complete file is already in context, set those questions aside until this step. Use the claim or question to decide whether to read more. For example, `-level 2 -filter @questions.b` opens the context for the second question in that revision. Check for a matching question before asking the person or creating a duplicate. A match alone is no reason to ask again.
 
 For each relevant item in the OCF, make three decisions:
 
