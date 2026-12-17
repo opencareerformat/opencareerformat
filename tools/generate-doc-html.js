@@ -13,6 +13,11 @@ const docs = [
     layout: "design-guide",
   },
   {
+    source: "spec/taking-stock.md",
+    title: "Taking Stock of Your Career",
+    description: "Keep a private record of your responsibilities, reviews, pay, and perspective at milestones using OCF v0.3.",
+  },
+  {
     source: "spec/context-profiles.md",
     title: "Selective Context Without Splitting the Master",
     description: "How local OCF context profiles can reduce model context while preserving the complete saved master.",

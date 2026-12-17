@@ -13,6 +13,7 @@ The candidate is the authority. The OCF is the record they have chosen to preser
 ## Use OCF
 
 - **Put your career history into OCF:** start at [opencareerformat.org](https://opencareerformat.org/). Environments that support skills can use the [OCF Start skill](skills/ocf-start/SKILL.md); ordinary chat windows can use the [application bootstrap prompt](prompts/application-bootstrap.md).
+- **[Take stock of your career](spec/taking-stock.md)** at a quarterly or annual review, or use the [milestone prompt](prompts/taking-stock.md) to record what changed.
 - **Integrate OCF into your product:** start with the [current schema](schema.json), [semantic integrity contract](spec/semantic-integrity.md), [OCF Schema Field Guide](spec/schema-field-guide.md), [implementer quick reference](spec/implementer-quick-reference.md), and [reference implementations](reference/README.md).
 
 ## See OCF Used
@@ -33,6 +34,7 @@ This repository deliberately separates three different kinds of artifact:
 spec/             # THE OPEN SCHEMA — what gets versioned, cited, and adopted.
   schema.json     # The JSON Schema definition for OCF files.
   design-guide.md # Concepts, structure, boundaries, and design rationale.
+  taking-stock.md # A guide to recording career milestones privately.
   schema-field-guide.md # Detailed field conventions, examples, and pitfalls.
   implementer-quick-reference.md # Compact field tiers and tool behavior guidance.
   semantic-integrity.json # Machine-readable whole-document ID/reference classifications.
@@ -51,6 +53,7 @@ prompts/          # OPTIONAL OPERATING GUIDANCE — LLM/coach/curator prompts th
   application-bootstrap-experimental.md # Incubating application workflow changes, not canonical guidance.
   authoring.md    # Prompt for creating or updating a master OCF or proposed update set.
   capture.md      # Prompt for preserving a moment or unfinished thought while it is fresh.
+  taking-stock.md # Prompt for quarterly, annual, and other milestone reviews.
   coaching.md     # Prompt for discovering story, voice, goals, boundaries, and reflection.
   consolidation.md # Reconcile accumulated conversations and drafts with a saved master.
   curation.md     # Prompt for target-specific filtering, questioning, ranking, and improvement.

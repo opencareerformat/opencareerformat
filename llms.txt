@@ -41,6 +41,8 @@ Published documentation, prompts, skills, examples, and guidance use the latest 
 - OCF Career-Ops export skill package: https://opencareerformat.org/skills/ocf-export-career-ops/SKILL.md
 - Application bootstrap prompt: https://opencareerformat.org/prompts/application-bootstrap.md
 - Language bootstrap gateways: https://opencareerformat.org/prompts/application-bootstrap.es.md, https://opencareerformat.org/prompts/application-bootstrap.fr.md, https://opencareerformat.org/prompts/application-bootstrap.de.md, https://opencareerformat.org/prompts/application-bootstrap.pt.md, https://opencareerformat.org/prompts/application-bootstrap.ja.md
+- Taking Stock of Your Career guide: https://opencareerformat.org/spec/taking-stock.md
+- Record a private quarterly, annual, or other milestone review: https://opencareerformat.org/prompts/taking-stock.md
 - Capture a brief private career memory: https://opencareerformat.org/prompts/capture.md
 - Periodic consolidation prompt: https://opencareerformat.org/prompts/consolidation.md
 - Authoring prompt: https://opencareerformat.org/prompts/authoring.md

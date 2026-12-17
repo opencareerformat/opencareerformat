@@ -118,6 +118,16 @@ A few words after a customer meeting might be enough. “I was worried we were s
 
 The [capture prompt](../prompts/capture.md) helps you keep that thought in your own words as a private reflection. You can add what happened next when you know it. You may never need to turn it into an achievement.
 
+### Taking Stock at a Milestone
+
+> **Preserve what was true at the time, including the ordinary details of a person's responsibilities, circumstances, and perspective. What seems unremarkable today may become important evidence of growth, change, or experience years later.**
+
+You might have the same title and three direct reports at two successive reviews. In June you handled every escalation. By December your team handled them. A few lines about an ordinary week at each point can preserve that change.
+
+> **Where practical, preserve original observations and measurements, including their dates, units, and context. Future readers can derive comparisons and interpretations that the person recording them may have had no reason to anticipate.**
+
+Keeping the target bonus, actual payout, and annual salary lets you work out later what percentage of each you earned. See [Taking Stock of Your Career](taking-stock.md) and the [milestone prompt](../prompts/taking-stock.md) for a private quarterly, midyear, or annual review using OCF v0.3.
+
 ### Career History and Discovering What Comes Next
 
 OCF puts structure around career information that a resume usually expresses only through formatting. As the record grows, it can hold a deeper account of your career than any single resume: what you did, how you did it, what you learned, and the context behind the claims. Applying for opportunities develops a different, complementary view: what you want next.
