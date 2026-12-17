@@ -28,10 +28,10 @@ python3 reference/cli/ocf.py inspect "$master" -level 3 -filter mhs-friday-2028
 
 | Level | Adds to the outline |
 | --- | --- |
-| 0 (default) | Schools, employers, certifications, service organizations and speaking events |
+| 0 (default) | Schools, employers, certifications, service organizations, speaking events and available sections |
 | 1 | Programs, roles, tenure-wide groupings, credential details and talk titles |
-| 2 | Achievement statements and dated reflection labels |
-| 3 | Metrics, supporting facts, scope, reflection text and variant labels |
+| 2 | Achievement statements, dated reflection labels, role summaries, team size, direct reports and tools |
+| 3 | Metrics, supporting facts, scope, individually selected reflection text and variant labels |
 | 4 | Selected wording, long accounts and supporting detail |
 
 Omitting the filter includes all branches through that depth. A filter keeps
@@ -49,9 +49,39 @@ inspect -level 2 -filter a
 quit
 ```
 
-This is a private browsing aid. A deeper level may print sensitive material.
-The outline omits other sections, including compensation, contacts and global
-cautions. Never infer export permission or a missing qualification from it.
+### Select a section or a single reflection
+
+The outline lists available sections with an `@` prefix. Copy the handle into
+`-filter` at level 1 or higher. Handles are local shortcuts, separate from
+saved IDs. Only sections with content appear.
+
+| Filter | Contents |
+| --- | --- |
+| `@overview` | Headline and career summary |
+| `@skills` | Skills, proficiency and competency descriptions |
+| `@goals` | Role and location preferences, motivations and constraints |
+| `@eligibility` | Work authorization and clearance records |
+| `@cautions` | Claims to avoid and reasons |
+| `@questions` | Open questions and their context |
+
+```bash
+node reference/cli/inspect.js "$master" -level 1 -filter @skills
+node reference/cli/inspect.js "$master" -level 1 -filter @cautions
+node reference/cli/inspect.js "$master" -level 3 -filter mhs-friday-2028
+```
+
+Levels control how much of the record is printed, regardless of visibility.
+The script reads the entire local file. These views are not an access control.
+A “complete at level” hint means that a deeper request for the same branch
+will not reveal additional details in this outline.
+
+Broad requests show section names and reflection labels only, even at level 4.
+Select a reflection by its ID or letter path at level 3 or higher to read it.
+Use the relevant sections before concluding that evidence is missing.
+
+This is a private browsing aid. Any level may print sensitive material.
+The outline omits some sections, including compensation and contacts.
+Never infer export permission or a missing qualification from it.
 For machine-readable views with cautions and open questions use
 [focus](../context/README.md#browse-a-role-without-loading-every-story).
 

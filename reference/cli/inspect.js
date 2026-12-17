@@ -3,7 +3,7 @@
 
 const fs = require("node:fs");
 const readline = require("node:readline");
-const usage = "Usage: inspect <file.ocf.json> [-level 0..4] [-filter ID|c.a] | inspect <file.ocf.json> --interactive";
+const usage = "Usage: inspect <file.ocf.json> [-level 0..4] [-filter ID|@section|c.a] | inspect <file.ocf.json> --interactive";
 
 // Letters are local to the current list. They never enter the OCF.
 function letter(i) {
@@ -50,25 +50,80 @@ function bullet(item) {
 }
 
 function reflections(item) {
-  return (item.reflections || []).map(r => row([r.kind, date(r.date)].filter(Boolean).join(" — "),
-    r, [r.text, r.value].filter(v => v != null).map(v => row(String(v), {})), "private"));
+  return (item.reflections || []).map(r => ({
+    ...row([r.kind, date(r.date)].filter(Boolean).join(" — "), r,
+      [r.text, r.value].filter(v => v != null).map(v => row(String(v), {})), "private"),
+    selectOnly: true,
+  }));
+}
+
+function dated(label, item) {
+  const range = [date(item.dateRange?.start), date(item.dateRange?.end)].filter(Boolean).join("–");
+  return range ? label + " (" + range + ")" : label;
+}
+
+function competency(c) {
+  return row([c.label, c.description, c.skills?.join(", ")].filter(Boolean).join(" — "), c);
+}
+
+function roleDetails(p) {
+  const scope = [];
+  if (p.teamSize != null) scope.push("Team size: " + p.teamSize);
+  if (p.directReports != null) scope.push("Direct reports: " + p.directReports);
+  return [
+    ...(p.summary ? [row(p.summary, {})] : []),
+    ...(scope.length ? [row(scope.join(", "), {})] : []),
+    ...(p.techStack?.length ? [row("Tools: " + p.techStack.join(", "), {})] : []),
+    ...(p.competencies || []).map(competency),
+  ];
+}
+
+// Section handles are local shortcuts, never identifiers written to a file.
+// Show their names in broad views and load their contents only on selection.
+function sections(doc) {
+  const result = [];
+  function add(handle, title, children, item = {}, fallback = "") {
+    if (!children.length) return;
+    result.push({ ...row(title, { ...item, id: "@" + handle }, children, fallback), selectOnly: true });
+  }
+  const person = doc.person || {};
+  const goals = doc.goals || {};
+  add("overview", "Career overview", [person.headline, person.summary].filter(Boolean).map(v => row(v, {})));
+  add("skills", "Skills and competencies", [
+    ...(doc.skills || []).map(s => row(dated([s.name, s.proficiency, s.current === false && "past"]
+      .filter(Boolean).join(" — "), s), s)),
+    ...(doc.competencies || []).map(competency),
+  ]);
+  add("goals", "Goals, locations and constraints", [
+    ...(goals.summary ? [row(goals.summary, {})] : []),
+    ...(goals.roles || []).map(r => row([r.title, r.preference, r.notes].filter(Boolean).join(" — "), {})),
+    ...(goals.locations || []).map(l => row([l.value, l.preference].filter(Boolean).join(" — "), {})),
+    ...(goals.constraints || []).map(c => row("Constraint: " + c, {})),
+    ...(goals.motivations || []).map(m => row("Motivation: " + m, {})),
+  ], goals, "private");
+  add("eligibility", "Work authorization and clearances", [
+    ...(person.workAuthorization || []).map(w => row([w.country, w.status, w.renderAs].filter(Boolean).join(" — "), w, [], "private")),
+    ...(person.clearances || []).map(c => row(dated([c.name || c.level, c.issuedBy, c.status,
+      c.polygraph && "polygraph: " + c.polygraph].filter(Boolean).join(" — "), c), c, [], "private")),
+  ]);
+  add("cautions", "Cautions", (doc.cautions || []).map(c =>
+    row(["Avoid: " + c.claim, c.reason].filter(Boolean).join(" — "), c, [], "private")));
+  add("questions", "Open questions", (doc.openQuestions || []).map(q =>
+    row([q.question, q.context].filter(Boolean).join(" — "), q, [], "private")));
+  return result;
 }
 
 function outline(doc) {
   if (doc?.schemaVersion !== "0.3") throw new Error("inspect requires an OCF 0.3 file");
   const name = item => item.institution || item.name ||
     doc.organizations?.[item.organizationRef]?.name || item.organizationRef;
-  const dated = (label, item) => {
-    const range = [date(item.dateRange?.start), date(item.dateRange?.end)].filter(Boolean).join("–");
-    return range ? label + " (" + range + ")" : label;
-  };
   const schools = (doc.education || []).map(e => {
     const program = [e.degree, e.field].filter(Boolean).join(" — ") || e.kind || "Study";
     return row(name(e) || "School", e, [row(dated(program, e), {}, (e.achievements || []).map(bullet))]);
   });
   const employers = (doc.experience || []).map(e => {
     const roles = (e.positions || []).map(p => row(dated(p.title, p), p,
-      [...(p.achievements || []).map(bullet), ...reflections(p)]));
+      [...(p.achievements || []).map(bullet), ...reflections(p), ...roleDetails(p)]));
     const shared = [...(e.spanning || []).map(bullet), ...reflections(e)];
     if (shared.length) roles.push(row("Across this tenure", {}, shared));
     return row(name(e) || e.kind || "Experience", e, roles);
@@ -78,7 +133,7 @@ function outline(doc) {
   const service = (doc.service || []).map(s => row(s.organization, s,
     [row(dated(s.role || "Service", s), {}, (s.achievements || []).map(bullet))]));
   const talks = (doc.speaking || []).map(t => row(t.event || "Speaking", t, [row(t.title, {})]));
-  return [...schools, ...employers, ...certificates, ...service, ...talks];
+  return [...schools, ...employers, ...certificates, ...service, ...talks, ...sections(doc)];
 }
 
 function inspect(tree, args, previous = []) {
@@ -117,11 +172,18 @@ function inspect(tree, args, previous = []) {
       throw new Error("no match for filter " + path.join("."));
     }
     if (!rows.length) lines.push(indent + "(no entries at this level)");
-    rows.forEach(({ text, children }, i) => {
+    rows.forEach(({ text, children, selectOnly }, i) => {
       const key = letter(i);
       if (chosen && chosen !== key) return;
       lines.push(indent + (chosen ? "" : key + " - ") + text);
-      if (depth < level && (children.length || depth < path.length)) print(children, depth + 1);
+      if (selectOnly && children.length) {
+        const hint = chosen ? "complete at level " : "select with -filter at level ";
+        lines[lines.length - 1] += " (" + hint + (depth + 1) + ")";
+      }
+      if (selectOnly && !chosen) return;
+      if (depth < level && (children.length || depth < path.length)) {
+        print(children, depth + 1);
+      }
     });
   }
   print(tree, 0);

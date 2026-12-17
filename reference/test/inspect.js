@@ -38,3 +38,39 @@ const wrapper = spawnSync("python3", [path.resolve(__dirname, "../cli/ocf.py"), 
 assert.equal(wrapper.status, 0, wrapper.stderr);
 assert.equal(wrapper.stdout, view(1, "army") + "\n");
 assert.equal(fs.readFileSync(file, "utf8"), original);
+
+// Broad views advertise deeper branches without loading their contents.
+const sectionNames = ["overview", "skills", "goals", "eligibility", "cautions", "questions"];
+for (const name of sectionNames) assert(view(0).includes("[@" + name + "]"));
+for (let level = 0; level <= 4; level++) {
+  assert.doesNotMatch(view(level), /Every Friday|I stopped rewriting|parking garage|US — citizen|DISA STIG/);
+  assert.doesNotMatch(view(level, "meridian"), /Every Friday|I stopped rewriting|parking garage/);
+}
+assert.doesNotMatch(view(1, "meridian"), /SOC 2 Type II|Direct reports:|Splunk/);
+assert.match(view(2, "meridian-director"), /PHI for 2M\+ patients.*SOC 2 Type II/);
+assert.match(view(2, "meridian-director"), /Team size: 18, Direct reports: 12/);
+assert.match(view(2, "meridian-director"), /Splunk, CrowdStrike Falcon, AWS Security Hub, Terraform/);
+assert.match(view(1, "@overview"), /Ten years in dedicated cybersecurity/);
+assert.match(view(1, "@skills"), /DISA STIG/);
+assert.match(view(1, "@skills"), /NIST 800-53/);
+assert.match(view(1, "@goals"), /No travel above 25%/);
+assert.match(view(1, "@eligibility"), /US — citizen/);
+assert.match(view(1, "@eligibility"), /inactive.*2012–2022/);
+assert.match(view(1, "@questions"), /SOC buildout/);
+assert.match(view(1, "@cautions"), /flag officers/);
+assert.doesNotMatch(view(4, "@skills"), /citizen|No travel above|Every Friday/);
+assert.doesNotMatch(view(2, "mhs-friday-2027"), /Every Friday/);
+assert.equal(view(3, "c.a.l"), view(3, "mhs-friday-2027"));
+const sparse = outline({ schemaVersion: "0.3", experience: [{ name: "One", positions: [{
+  title: "Lead", directReports: 0, reflections: [{ kind: "rating", value: 7, visibility: "public" },
+    { kind: "note", text: "Other account" }],
+}] }] });
+assert.doesNotMatch(inspect(sparse, ["-level", "4"]).text, /@skills|Other account| - 7/);
+assert.match(inspect(sparse, ["-level", "2"]).text, /Direct reports: 0/);
+assert.match(inspect(sparse, ["-level", "3", "-filter", "a.a.a"]).text, / - 7/);
+assert.doesNotMatch(inspect(sparse, ["-level", "4", "-filter", "a.a.a"]).text, /Other account/);
+
+assert.match(view(0), /@eligibility.*select with -filter at level 1/);
+assert.match(view(2, "meridian-director"), /mhs-friday-2028.*select with -filter at level 3/);
+assert.match(view(1, "@eligibility"), /complete at level 1/);
+assert.equal(view(1, "@eligibility"), view(3, "@eligibility"));
