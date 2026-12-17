@@ -20,6 +20,8 @@ OCF provides the structure for what is learned; it does not prescribe a single i
 6. **Conversation Six — 2026-06-11: recover the path behind the endpoint.** Maria fills in how she progressed from PV2 to Staff Sergeant and clarifies when she moved into cyber operations and leadership. Her OCF can now emphasize team scope for civilian audiences or retain rank and military specialty where government contractors expect them. The accumulated career-memory file at this point is [`OCF revision 6`](maria-reyes-revision-6.ocf.json).
 7. **[Conversation Seven](#conversation-seven-maria-considers-a-government-contractor-role) — 2026-07-14: reuse and improve the memory.** A government-contractor role first receives a resume-only gap read. Maria then supplies revision 6, which reveals much more relevant evidence and several claims that need correction. She clarifies her cybersecurity timeline, management scope, FedRAMP responsibility, executive briefings, and clearance wording. The accepted result is [`OCF revision 7`](maria-reyes-revision-7.ocf.json).
 
+[Two Fridays, one year apart](#two-fridays-one-year-apart) follows Maria in the same role through 2028.
+
 The full versions of Conversations One, Five, and Seven follow on this page. Revision 1 shows where Maria's OCF started; revisions 6 and 7 show the accumulated accepted results. Conversations Two, Three, Four, and Six, and revisions 2 through 5, are summarized rather than reproduced.
 
 ## Conversation One: Maria Creates Her First OCF
@@ -326,6 +328,24 @@ Files used in the conversation:
 > Those changes make the application stronger because they make responsibility clearer, not because they make the claims larger. The resume can now use the relevant, approved subset. The same OCF file also becomes more reliable for the next conversation.
 >
 > I saved the accepted changes in the complete [`OCF revision 7`](maria-reyes-revision-7.ocf.json).
+
+## Two Fridays, one year apart
+
+Two years after Conversation Seven, Maria is still Director of Cybersecurity at Meridian. These fictional [annual check-ins](../../taking-stock.md) follow just one part of the job.
+
+**July 14, 2027**
+
+> **Maria:** Every Friday I rewrite the shift leads’ incident summaries before they go to the CISO. It’s usually the same thing. They tell me what happened, but I still have to ask, “What do you need me to decide?”
+
+**July 14, 2028**
+
+> **Assistant:** Last July you were rewriting the shift leads’ summaries on Fridays. What happens now?
+
+> **Maria:** I stopped rewriting those Friday summaries. The leads put the decision they need right at the top now. Last week I was the one who got a note back asking what I wanted them to do.
+
+Maria chooses to save both notes privately in [revision 8](maria-reyes-revision-8.ocf.json). Her title and team size haven’t changed. The detail worth remembering is that the leads now ask her the same question she used to ask them.
+
+[Compare revisions 7 and 8](../../../reference/validator/README.md#portable-review-summary). You should find two new reflections under the same position, a version and date change, and ten missing achievement IDs filled in separately. The earlier wording stays intact.
 
 ### Continue Inside Maria's OCF
 

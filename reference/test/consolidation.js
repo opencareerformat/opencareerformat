@@ -144,3 +144,21 @@ assert.equal(summary.groups.variants.length, 1);
 assert.equal(summary.groups.removedEvidence.length, 1);
 assert.equal(summary.groups.cautions.length, 1);
 assert.deepEqual(Object.values(summary.groups).flat().sort(), [0, 1, 2]);
+
+// A new tool must recover both private accounts without changing the old role.
+const seven = require("../../spec/examples/maria-reyes/maria-reyes-revision-7.ocf.json");
+const eight = require("../../spec/examples/maria-reyes/maria-reyes-revision-8.ocf.json");
+const milestones = compare(seven, eight);
+assert.deepEqual(milestones.startingErrors, []);
+assert.deepEqual(milestones.introduced, []);
+assert.equal(milestones.summary.idMaintenance, 10);
+assert.equal(milestones.changes.length, 4);
+assert.deepEqual(milestones.summary.groups.identity.map(i => milestones.changes[i].path), ["/meta/version"]);
+assert.deepEqual(milestones.summary.groups.other.map(i => milestones.changes[i].path), ["/meta/lastModified"]);
+assert.deepEqual(milestones.summary.groups.addedEvidence.map(i => {
+  const { path, after } = milestones.changes[i];
+  assert(path.startsWith("/experience[#0]/positions[#0]/reflections["));
+  assert.equal(after.visibility, "private");
+  assert.equal(after.kind, "taking-stock");
+  return after.date.year;
+}), [2027, 2028]);

@@ -32,5 +32,6 @@ The conversation is easier to read in the [rendered web version](https://opencar
 | [`maria-reyes-revision-1.ocf.json`](maria-reyes-revision-1.ocf.json) | A teaching reconstruction of the provisional OCF created in Conversation One. |
 | [`maria-reyes-revision-6.ocf.json`](maria-reyes-revision-6.ocf.json) | Maria's accumulated OCF before Conversation Seven. |
 | [`maria-reyes-revision-7.ocf.json`](maria-reyes-revision-7.ocf.json) | The complete OCF after the accepted corrections and additions from Conversation Seven. |
+| [`maria-reyes-revision-8.ocf.json`](maria-reyes-revision-8.ocf.json) | Two fictional annual observations in the same role, plus achievement ID maintenance. |
 
 The set is pinned to OCF 0.3 so the conversations and JSON remain a stable teaching example. The complete revision files are included so readers can inspect the claims and verify the differences directly.
