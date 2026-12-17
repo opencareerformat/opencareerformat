@@ -8,7 +8,7 @@ This directory contains small proof-of-concept tools around OCF:
 - `renderers/` invoke optional local presentation engines after an export handoff has been reviewed.
 - `validator/` validates OCF JSON against `spec/schema.json`.
 - `cli/` provides a minimal Python helper for summary output, validation delegation, and private-item filtering.
-- `context/` builds disposable context views from local profiles and retrieves full items by stable ID.
+- [`context/`](context/README.md) builds disposable views, retrieves full items by stable ID and browses selected records at five levels of detail.
 - `ollama/` demonstrates a local-only LLM workflow using Ollama.
 - `schema-index.json` is a generated, version-specific lookup used by reference visibility filtering and semantic checks.
 - `lib/visibility.js` demonstrates schema-aware visibility resolution and filtering.
@@ -43,7 +43,7 @@ These tools are intentionally bare bones. They prove the concept and make the da
 |---|---|---|---|
 | `validator/` | Full-schema structure check | Validates OCF JSON against the full current schema and checks local IDs and references. | Checks file integrity only; does not judge whether claims are true, well-curated, or appropriate to export. |
 | `cli/ocf.py` | Minimal proof of concept | Prints key fields, delegates validation to the reference validator, and emits a schema-aware private-filtered JSON document with fresh derived metadata. | Not a full editor; private filtering is not anonymization, does not interpret unknown extension payloads, and does not judge whether remaining content is safe to share. It excludes extension namespaces without explicit valid visibility and reports only the encountered count on stderr so stdout remains valid JSON. |
-| `context/ocf-context.js` | Context-loading proof of concept | Builds a non-authoritative context envelope, records withheld paths, and retrieves a complete item by local stable ID. | Context reduction is not privacy filtering; the profile format is local reference configuration, not OCF schema. |
+| `context/ocf-context.js` | Context-loading proof of concept | Builds profile views with omission lists, retrieves a full item by ID, or focuses on selected roles, evidence and wording. | Context reduction is not privacy filtering; the profile format is local reference configuration, not OCF schema. |
 | `importers/resume-text-to-ocf.js` | Skeleton proof of concept | Turns a very regular plain-text resume into a current-schema provisional OCF master with provenance and a review question. | Not a robust resume parser; does not handle PDFs, tables, complex layouts, conflict detection, or follow-up questions. |
 | `curators/job-description.js` | Skeleton proof of concept | Scores a master OCF against target text, filters visibility, and writes a curated working file; currently smoke-tested against the current examples. | Keyword scoring only; no real judgment, no user interview, no nuanced fit analysis. |
 | `curators/review-for-export.js` | Interactive local checkpoint | Asks explicit terminal questions, resolves selection and wording variants, and validates a new export-ready child. | Terminal-oriented and deterministic; it does not generate nuanced follow-up questions or automatically apply factual answers to canonical fields. |

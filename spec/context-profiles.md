@@ -118,3 +118,16 @@ node reference/context/ocf-context.js get \
 ```
 
 The profile shape and context envelope are reference-tool conventions. They are intentionally outside the OCF schema and may change as the experiment produces evidence.
+
+## Two Questions for the Same Record
+
+Read the job description before selecting records. The [focus command](../reference/context/README.md#browse-a-role-without-loading-every-story) lets a model or person choose what to load. Here are two hand-selected paths through [Maria’s revision 8](examples/maria-reyes/maria-reyes-revision-8.ocf.json). Neither needs her private annual check-ins.
+
+| Task | Requests after the level 0 overview | What to verify |
+| --- | --- | --- |
+| [Healthcare director](examples/maria-reyes/healthcare-job-description.txt) — How did Maria protect patient care during an incident? | Levels 1 and 2 for Meridian’s director position, level 3 for `mhs-ransomware-2024`, level 4 for `mhs-ransomware-healthcare-security` | Check the recovery time and patient impact against the evidence. Leave the private interview variant unloaded. |
+| [Government programs](examples/maria-reyes/government-contractor-job-description.txt) — What federal work did she lead? | Levels 1 and 2 for Meridian and the Army cyber position together, then level 3 for `mhs-fedramp-security-operations-workstream` and `army-cyber-leadership` together | Keep Army leadership separate from civilian responsibility. The GRC director owned the authorization program. Maria led the security-operations workstream. |
+
+The overview used 7,572 bytes. The healthcare path totaled 41,579 bytes and the government path 32,923 bytes, including repeated safeguards. The complete compact master used 51,976 bytes. These are UTF-8 JSON sizes excluding trailing newlines, measured with the original filename. They measure data returned, not tokens, answer quality, or the cost of reading the local file. Repeated calls can exceed the cost of loading the whole record.
+
+For a different question, “How did Maria’s leadership change without a new title?”, use the Meridian position at level 2 and request the two `taking-stock` reflections at level 3. Can a reader explain what changed on Fridays without inferring a promotion? Do not treat a story missing from a partial view as a gap in her experience.

@@ -39,6 +39,8 @@ If the user has no OCF yet and only provides a resume, job description, notes, o
 
 ### The Curation Pass
 
+**Let the job guide retrieval.** Read the posting first when one is available. With a [partial context view](../spec/context-profiles.md), use the career overview to choose roles, then request the evidence and wording that could change the assessment. Look beyond matching titles. Treat omitted information as unloaded. Check relevant safeguards and prior answers before identifying a gap, and return to the complete record before export or updates.
+
 For each relevant item in the OCF, make three decisions:
 
 **Filter.** Should this be excluded because of rules, privacy, user preferences, relevance, audience, target, or recency? Filtering determines what may be used for this purpose or exposed to the next tool.

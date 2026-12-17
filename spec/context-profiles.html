@@ -298,6 +298,22 @@ accepted, reviewed improvements ----------&gt; complete OCF master</code></pre>
   ITEM_ID</code></pre>
 
 <p>The profile shape and context envelope are reference-tool conventions. They are intentionally outside the OCF schema and may change as the experiment produces evidence.</p>
+
+<h2>Two Questions for the Same Record</h2>
+
+<p>Read the job description before selecting records. The <a href="../reference/context/README.md#browse-a-role-without-loading-every-story">focus command</a> lets a model or person choose what to load. Here are two hand-selected paths through <a href="examples/maria-reyes/maria-reyes-revision-8.ocf.json">Maria’s revision 8</a>. Neither needs her private annual check-ins.</p>
+
+<table>
+<thead><tr><th>Task</th><th>Requests after the level 0 overview</th><th>What to verify</th></tr></thead>
+<tbody>
+<tr><td><a href="examples/maria-reyes/healthcare-job-description.txt">Healthcare director</a> — How did Maria protect patient care during an incident?</td><td>Levels 1 and 2 for Meridian’s director position, level 3 for <code>mhs-ransomware-2024</code>, level 4 for <code>mhs-ransomware-healthcare-security</code></td><td>Check the recovery time and patient impact against the evidence. Leave the private interview variant unloaded.</td></tr>
+<tr><td><a href="examples/maria-reyes/government-contractor-job-description.txt">Government programs</a> — What federal work did she lead?</td><td>Levels 1 and 2 for Meridian and the Army cyber position together, then level 3 for <code>mhs-fedramp-security-operations-workstream</code> and <code>army-cyber-leadership</code> together</td><td>Keep Army leadership separate from civilian responsibility. The GRC director owned the authorization program. Maria led the security-operations workstream.</td></tr>
+</tbody>
+</table>
+
+<p>The overview used 7,572 bytes. The healthcare path totaled 41,579 bytes and the government path 32,923 bytes, including repeated safeguards. The complete compact master used 51,976 bytes. These are UTF-8 JSON sizes excluding trailing newlines, measured with the original filename. They measure data returned, not tokens, answer quality, or the cost of reading the local file. Repeated calls can exceed the cost of loading the whole record.</p>
+
+<p>For a different question, “How did Maria’s leadership change without a new title?”, use the Meridian position at level 2 and request the two <code>taking-stock</code> reflections at level 3. Can a reader explain what changed on Fridays without inferring a promotion? Do not treat a story missing from a partial view as a gap in her experience.</p>
 </main>
 <footer class="source-link">
   <p>This page is generated from <a href="./context-profiles.md"><code>spec/context-profiles.md</code></a>.</p>

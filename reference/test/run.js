@@ -38,6 +38,7 @@ testFilterExtensionWarning();
 testStandaloneValidator();
 testPythonCli();
 testContextProfile();
+require("./focus");
 require("./consolidation");
 require("./achievement-ids");
 require("./portable");

@@ -14,6 +14,7 @@ function main(args) {
   try {
     if (command === "init") return initProfile(rest);
     if (command === "build") return buildView(rest);
+    if (command === "focus") return focusView(rest);
     if (command === "get") return getItem(rest);
     usage();
     process.exitCode = 2;
@@ -28,6 +29,7 @@ function usage() {
     "Usage:",
     "  node reference/context/ocf-context.js init [profile.json]",
     "  node reference/context/ocf-context.js build <master.ocf.json> [profile.json] [view.json]",
+    "  node reference/context/ocf-context.js focus <master.ocf.json> <0-4> [id-or-pointer ...]",
     "  node reference/context/ocf-context.js get <master.ocf.json> <item-id> [item.json]",
   ].join("\n"));
 }
@@ -57,13 +59,7 @@ function buildView(args) {
       format: "ocf-context-view",
       contextVersion: "1",
       profile: profile.name,
-      source: {
-        file: path.basename(masterPath),
-        schemaVersion: master.schemaVersion || null,
-        metaId: master.meta?.id || null,
-        version: master.meta?.version || null,
-        lastModified: master.meta?.lastModified || null,
-      },
+      source: sourceInfo(masterPath, master),
       authoritative: false,
       notice: "Disposable context view. Missing content may be not loaded; apply accepted changes to the complete source master.",
       omitted,
@@ -73,31 +69,55 @@ function buildView(args) {
   outputPath ? writeJsonFile(outputPath, view) : writeJson(view);
 }
 
-function getItem(args) {
-  if (args.length < 2 || args.length > 3) return invalidUsage();
-  const [masterPath, itemId, outputPath] = args;
+function sourceInfo(masterPath, master) {
+  return {
+    file: path.basename(masterPath),
+    schemaVersion: master.schemaVersion || null,
+    metaId: master.meta?.id || null,
+    version: master.meta?.version || null,
+    lastModified: master.meta?.lastModified || null,
+  };
+}
+
+function focusView([masterPath, depth, ...selectors]) {
+  if (!masterPath || !/^[0-4]$/.test(depth) || (depth === "0") !== (selectors.length === 0)) return invalidUsage();
   const master = readJson(masterPath);
+  const level = Number(depth);
+  const view = require("./focus").focus(master, level, selectors, id => uniqueItem(master, id).pointer);
+  writeJson({
+    context: {
+      format: "ocf-context-focus", contextVersion: "1", source: sourceInfo(masterPath, master),
+      level, authoritative: false,
+      notice: "Private, partial view. Unlisted content is not loaded. Check the complete source before export or edits.",
+    },
+    ...view,
+  });
+}
+
+function uniqueItem(master, itemId) {
   const matches = [];
   findById(master, [], "$", itemId, matches);
   if (matches.length === 0) throw new Error(`item id not found: ${itemId}`);
   if (matches.length > 1) throw new Error(`item id is not unique: ${itemId}`);
 
+  return matches[0];
+}
+
+function getItem(args) {
+  if (args.length < 2 || args.length > 3) return invalidUsage();
+  const [masterPath, itemId, outputPath] = args;
+  const master = readJson(masterPath);
+  const match = uniqueItem(master, itemId);
   const result = {
     context: {
       format: "ocf-context-item",
       contextVersion: "1",
-      source: {
-        file: path.basename(masterPath),
-        schemaVersion: master.schemaVersion || null,
-        metaId: master.meta?.id || null,
-        version: master.meta?.version || null,
-        lastModified: master.meta?.lastModified || null,
-      },
-      path: matches[0].path,
+      source: sourceInfo(masterPath, master),
+      path: match.path,
       authoritative: false,
       notice: "Full item retrieved from the source master for temporary context. Apply accepted changes to the complete source master.",
     },
-    item: matches[0].item,
+    item: match.item,
   };
   outputPath ? writeJsonFile(outputPath, result) : writeJson(result);
 }
@@ -136,17 +156,17 @@ function describeOmission(itemPath, reason, parent, value) {
   return omission;
 }
 
-function findById(value, segments, jsonPath, itemId, matches) {
+function findById(value, segments, jsonPath, itemId, matches, pointer = "") {
   if (Array.isArray(value)) {
-    value.forEach((item, index) => findById(item, [...segments, "*"], `${jsonPath}[${index}]`, itemId, matches));
+    value.forEach((item, index) => findById(item, [...segments, "*"], `${jsonPath}[${index}]`, itemId, matches, pointer + "/" + index));
     return;
   }
   if (!isObject(value)) return;
   if (idDefinitionPaths.has(segments.join(".")) && value.id === itemId) {
-    matches.push({ path: jsonPath, item: value });
+    matches.push({ path: jsonPath, pointer, item: value });
   }
   for (const [key, child] of Object.entries(value)) {
-    findById(child, [...segments, key], `${jsonPath}.${key}`, itemId, matches);
+    findById(child, [...segments, key], `${jsonPath}.${key}`, itemId, matches, pointer + "/" + key.replaceAll("~", "~0").replaceAll("/", "~1"));
   }
 }
 
