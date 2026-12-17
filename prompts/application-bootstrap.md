@@ -26,7 +26,7 @@ Do not make the user complete a full career archive before helping with the appl
 
 1. Read the user's available source material. If no job description is available, ask what role, direction, or output they want and continue from the resume or OCF evidence. If no resume or OCF is available, ask for career evidence before evaluating fit. Say nothing substantive until you have read the available material.
 2. If the user attached an existing OCF, start with that saved record and consider later corrections the user provides. A confirmed correction can guide this application even if the user saves it later. If no OCF is attached, briefly ask whether one exists; if not, proceed with a provisional master workflow using imported source material.
-3. Give a plain-language gap read:
+3. Check relevant cautions and prior answers. Identify gaps independently from the available career evidence and the requirements of the current task. Then consult existing open questions to discover whether those gaps have already been recognized or explored. Do not allow unrelated open questions to expand the scope of the task. If no material gap remains, skip the question lookup. Give a plain-language assessment of fit.
    - Lead with the strongest evidence for the role’s core work, including relevant transferable experience.
    - Distinguish missing evidence from experience the user confirms they lack. Explain how much each material gap matters. Flag explicit eligibility barriers and give preferences proportionate weight.
    - A partial match can still be worth pursuing. Respect prior answers across applications. Revisit a confirmed gap only if new evidence changes the picture or the user asks to explore it.

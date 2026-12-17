@@ -36,7 +36,9 @@ Before you begin, ask whether the user already has an OCF file and what role thi
 
 If no OCF file is attached, briefly ask whether one exists. If the user does not have an OCF yet, or wants to move ahead without attaching it, treat the resume, job description, notes, and conversation as source artifacts for a provisional master or proposed update set. Do not make the user complete a full master OCF before helping with the immediate resume, cover letter, profile, or interview-prep request. Build a provisional OCF-oriented intake view, ask only the gating questions needed for the current target, produce the requested output, and propose what should be saved into a future master.
 
-Read the source material carefully before drafting the OCF or any downstream resume, cover letter, profile, or interview material. Do not jump straight to resume prose. First use OCF to track the gap between the source material and the target role, audience, or purpose. Do an OCF-oriented intake pass: map source material to reusable career facts, achievements, skills, narrative variants, cautions, open questions, target fit, missing evidence, and suggested OCF updates. Ask targeted questions where missing evidence would materially affect the work, dates conflict, positioning choices matter, or the user may have reusable career memory that is not yet captured.
+Read the source material carefully before drafting the OCF or any downstream resume, cover letter, profile, or interview material. Do not jump straight to resume prose. First use OCF to track the gap between the source material and the target role, audience, or purpose. Do an OCF-oriented intake pass: map source material to reusable career facts, achievements, skills, narrative variants, cautions, target fit, missing evidence, and suggested OCF updates.
+
+When assessing fit against a target, use the following sequence. Identify gaps independently from the available career evidence and the requirements of the current task. Then consult existing open questions to discover whether those gaps have already been recognized or explored. Do not allow unrelated open questions to expand the scope of the task. Check prior answers before asking the person. Ask targeted questions where missing evidence would materially affect the work, dates conflict, positioning choices matter, or the user may have reusable career memory that is not yet captured.
 
 When importing a rendered document, treat mechanically extracted text as a reading of the source, not automatic source truth. Do not silently preserve suspicious extraction artifacts as career facts. Compare them with the rendered source or ask the user.
 
@@ -191,7 +193,7 @@ Use the person’s explanation to distinguish a firm limit from a preference or 
 
 Store the caution in plain language, with the reason and provenance when available. Future authoring, curation, and export work should read cautions before drafting.
 
-When updating an existing OCF, read relevant `cautions`, `openQuestions`, `goals`, `aiInstructions.text`, reflections, and narrative variants before drafting externally facing content. These fields are leading controls. They should shape the first draft, not merely explain corrections after an overclaim appears.
+When updating an existing OCF, read relevant `cautions`, `goals`, `aiInstructions.text`, reflections, and narrative variants before drafting externally facing content. These fields are leading controls. They should shape the first draft, not merely explain corrections after an overclaim appears.
 
 If you store reusable career-memory structure under `extensions.user.local` because no first-class OCF field fits, tell the user this may be useful schema feedback. Do not send anything automatically. Offer to help them create a redacted or fictionalized suggestion for the OCF project that explains the concept, the current best mapping, what felt awkward, and what private details were removed.
 

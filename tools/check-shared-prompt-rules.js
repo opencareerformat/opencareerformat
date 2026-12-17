@@ -11,7 +11,9 @@ const promptFiles = [
   "prompts/llm-operating.md",
 ];
 
+const gapSequence = "Identify gaps independently from the available career evidence and the requirements of the current task. Then consult existing open questions to discover whether those gaps have already been recognized or explored. Do not allow unrelated open questions to expand the scope of the task.";
 const sharedRules = [
+  gapSequence,
   "Do not ask the candidate to classify every correction. Clarify only when a misunderstanding could materially change how the candidate is represented.",
   "Keep the wording and insight the candidate wants to reuse. Do not turn a rejected sentence into a lasting caution or voice rule by default.",
   "Respect prior answers across applications. Revisit a confirmed gap only if new evidence changes the picture or the user asks to explore it.",
@@ -31,9 +33,14 @@ for (const file of promptFiles) {
   }
 }
 
+for (const file of ["prompts/application-bootstrap-experimental.md", "prompts/authoring.md"]) {
+  const text = fs.readFileSync(path.join(root, file), "utf8");
+  if (!text.includes(gapSequence)) failures.push(file + ": missing gap assessment sequence");
+}
+
 if (failures.length) {
   console.error(failures.join("\n"));
   process.exit(1);
 }
 
-console.log(`Shared prompt rules are aligned across ${promptFiles.length} prompts.`);
+console.log(`Shared rules aligned across ${promptFiles.length} prompts. Gap assessment sequence verified in five prompts.`);

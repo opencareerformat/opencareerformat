@@ -77,7 +77,7 @@ will not reveal additional details in this outline.
 
 Broad requests show section names and reflection labels only, even at level 4.
 Select a reflection by its ID or letter path at level 3 or higher to read it.
-Use the relevant sections before concluding that evidence is missing.
+For a target role, check relevant evidence and cautions first. Use `@questions` as a separate lookup for gaps you have already identified.
 
 This is a private browsing aid. Any level may print sensitive material.
 The outline omits some sections, including compensation and contacts.
