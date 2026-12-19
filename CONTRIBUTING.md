@@ -6,7 +6,7 @@ Thank you for considering a contribution. OCF is a small, opinionated spec maint
 
 A few things are worth checking before opening anything:
 
-1. **Read the [What OCF Does Not Do](https://opencareerformat.org/spec/design-guide.html#what-ocf-does-not-do) section of the Design Guide.** OCF deliberately doesn't specify how content is elicited, how it's rendered, how it's scored against job descriptions, or how institutional truth is verified and adjudicated. Proposals that try to extend the spec into those areas will generally be declined with a pointer back to this section.
+1. **Read the [Design Guide](spec/design-guide.md) and [Design Posture](#design-posture).** OCF defines how people preserve and exchange career information. Interview technique, rendering, scoring and independent verification belong to the tools and institutions that perform them.
 
 2. **Check the [CHANGELOG](CHANGELOG.md).** A surprising number of "this should be added" ideas have already been considered. If something is marked as deferred to a future version, the issue or discussion that led to that decision is usually linked.
 

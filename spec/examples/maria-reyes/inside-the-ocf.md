@@ -202,6 +202,29 @@ Separately, the top-level `cautions` collection records a correction from an ove
 
 Those are not three separate stories. They are three reusable consequences of one clarified story: what skills it demonstrates, how to tell it to different audiences, and what not to claim.
 
+### What Maria wanted to remember
+
+The achievement records the 41 hours it took the team to restore critical systems. Maria’s private reflection takes her back to the meeting before anyone knew how the recovery would turn out. What mattered to her was being able to explain her recommendation and commit to a timeline.
+
+<!-- canonical-subset: spec/examples/maria-reyes/maria-reyes-revision-7.ocf.json#/experience/0/positions/0/reflections/1 -->
+```json
+{
+  "kind": "proudest-of",
+  "text": "The ransomware response. Most of my proudest moments in this role were team accomplishments, but the moment that taught me the most about leadership was sitting in the executive conference room on a Friday night, walking the CEO and CFO through why I thought paying the ransom would fail. I had to make the technical case in language they could verify, commit to a timeline, and own the outcome. The team did the recovery work; my contribution was the analysis and the commitment. Looking back, I'm proudest that I did the forensic work myself instead of delegating it — leadership wouldn't have accepted a derivative argument.",
+  "visibility": "private",
+  "provenance": {
+    "source": "interview-derived",
+    "date": "2026-05-21",
+    "sessionTopic": "Topgrading-style reflection elicitation",
+    "note": "This reflection seeded the mhs-ransomware-2024 achievement entry. The raw voice is preserved here; the structured achievement is in achievements. Future conversations can probe further (e.g. 'what would you have done if backups had failed') without re-eliciting the core memory.",
+    "seededAchievement": "mhs-ransomware-2024"
+  },
+  "id": "meridian-health-systems-director-of-cybersecurity-proudest-of-reflection"
+}
+```
+
+The reflection points to `mhs-ransomware-2024` through `provenance.seededAchievement`. Maria can share the outcome and keep her personal account private.
+
 ## Timeline Recovered Behind A Final Title
 
 The same intake pattern applies to timelines, not just events. Maria's resume lists her rank exactly once, the way veterans often write resumes:

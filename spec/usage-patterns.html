@@ -140,6 +140,103 @@
     color: var(--muted);
     padding-left: 1rem;
   }
+  .ocf-loop {
+    margin: 1.5rem 0;
+  }
+  .loop-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .loop-phase {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .loop-phase h3 {
+    border-top: 0;
+    margin: 0 0 0.75rem;
+    padding: 0 0 0.5rem;
+    border-bottom: 3px solid currentColor;
+    font-size: 1rem;
+  }
+  .loop-phase.first h3 { color: #c2410c; }
+  .loop-phase.later h3 { color: #1d4ed8; }
+  .loop-node {
+    min-height: 84px;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .loop-node strong {
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+  .loop-node small {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .loop-node.result { border-width: 2px; }
+  .loop-phase.first .loop-node.result { border-color: #ea580c; }
+  .loop-phase.later .loop-node.result { border-color: #2563eb; }
+  .loop-arrow {
+    height: 28px;
+    color: var(--muted);
+    font-size: 1.25rem;
+    line-height: 28px;
+    text-align: center;
+  }
+  .loop-bridge {
+    align-self: center;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+  }
+  .loop-bridge .desktop-arrow {
+    display: block;
+    color: var(--accent);
+    font-size: 2rem;
+    line-height: 1;
+  }
+  .loop-bridge .mobile-arrow { display: none; }
+  .loop-return {
+    margin-top: 0.75rem;
+    padding: 0.65rem 0.75rem;
+    background: var(--accent-light);
+    color: #1e3a8a;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-align: center;
+  }
+  .ocf-loop figcaption {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    text-align: center;
+  }
+  @media (max-width: 600px) {
+    .loop-grid { grid-template-columns: 1fr; }
+    .loop-bridge {
+      padding: 0.75rem 0;
+      font-size: 0.85rem;
+    }
+    .loop-bridge .desktop-arrow { display: none; }
+    .loop-bridge .mobile-arrow {
+      display: block;
+      color: var(--accent);
+      font-size: 1.75rem;
+      line-height: 1;
+    }
+    .loop-phase.later h3 { margin-top: 0; }
+  }
   table {
     width: 100%;
     border-collapse: collapse;
@@ -176,7 +273,7 @@
 </header>
 <main>
 <p class="doc-meta">Readable HTML version. <a href="./usage-patterns.md">View the Markdown source</a>.</p>
-<h1>OCF Usage Patterns</h1>
+<h1 id="ocf-usage-patterns">OCF Usage Patterns</h1>
 
 <p>OCF is a schema. A candidate-owned master is one important usage pattern, not the only one.</p>
 
@@ -196,11 +293,11 @@
 
 <p>OCF does not define a first-class <code>meta.controller</code> field. The controller is usually contextual: the file location, application workspace, account, or workflow tells you who controls it. If a tool needs to persist controller-specific metadata inside the file, use a vendor namespace under <code>extensions</code> rather than treating the subject as the controller.</p>
 
-<h2>Reviewing a proposed change</h2>
+<h2 id="reviewing-a-proposed-change">Reviewing a proposed change</h2>
 
 <p>A complete working copy of the candidate's own revision keeps the master's identity. A separate contribution prepared under another tool's control gets its own identity and points back to its parent. Resolve the <a href="./updating-an-ocf.html#review-copy-identity">review copy's role and lineage</a> before interpreting differences or adopting changes.</p>
 
-<h2>Candidate-Owned Master</h2>
+<h2 id="candidate-owned-master">Candidate-Owned Master</h2>
 
 <p>For changes to an existing master, follow <a href="./updating-an-ocf.html">Propose and apply an OCF update</a>. It explains proposal review, revision identifiers, and application to the complete current file.</p>
 
@@ -208,13 +305,47 @@
 
 <p>Because the candidate-owned master is controlled by the person, it is the right place for long-term accumulation and high-candor material. It should not be handed out by default. Curated or export-ready files are the normal shareable layer.</p>
 
+<p>The file can carry what you chose to preserve into a new conversation with a different tool. You can use it to prepare for an interview and leave it unchanged, or bring back a story you want to remember.</p>
+
+<figure class="ocf-loop" aria-labelledby="ocf-loop-caption">
+  <div class="loop-grid">
+    <section class="loop-phase first" aria-labelledby="first-conversation-title">
+      <h3 id="first-conversation-title">First conversation: build your career memory</h3>
+      <div class="loop-node"><strong>What you bring</strong>Old resumes, cover letters, notes, and conversations</div>
+      <div class="loop-arrow" aria-hidden="true">↓</div>
+      <div class="loop-node"><strong>Your conversation with an LLM</strong><small>Guided by the OCF schema, skills, and prompts</small></div>
+      <div class="loop-arrow" aria-hidden="true">↓</div>
+      <div class="loop-node"><strong>You review every word</strong></div>
+      <div class="loop-arrow" aria-hidden="true">↓</div>
+      <div class="loop-node result"><strong>Your OCF file</strong>Reusable career memory you own</div>
+    </section>
+    <div class="loop-bridge" aria-label="Use the OCF file in a later conversation">
+      <span class="desktop-arrow" aria-hidden="true">→</span>
+      <span class="mobile-arrow" aria-hidden="true">↓</span>
+      Next time
+    </div>
+    <section class="loop-phase later" aria-labelledby="later-conversations-title">
+      <h3 id="later-conversations-title">Later conversations: use and improve it</h3>
+      <div class="loop-node"><strong>What you bring</strong>Your OCF file plus a job description or goal</div>
+      <div class="loop-arrow" aria-hidden="true">↓</div>
+      <div class="loop-node"><strong>Your conversation with an LLM</strong><small>Guided by the OCF schema, skills, and prompts</small></div>
+      <div class="loop-arrow" aria-hidden="true">↓</div>
+      <div class="loop-node"><strong>You review every word</strong></div>
+      <div class="loop-arrow" aria-hidden="true">↓</div>
+      <div class="loop-node result"><strong>Your targeted output</strong>Resume, cover letter, profile, interview material, or another view</div>
+      <div class="loop-return">↺ Approved updates improve the same OCF file</div>
+    </section>
+  </div>
+  <figcaption id="ocf-loop-caption">Tools change and improve. Your OCF file carries your reviewed career memory between them, and each conversation can make it more useful.</figcaption>
+</figure>
+
 <p>Common filenames:</p>
 
 <ul>
 <li><code>{person}.master.ocf.json</code> (for example, <code>maria-reyes.master.ocf.json</code>)</li>
 </ul>
 
-<h2>Imported or Converted First Pass</h2>
+<h2 id="imported-or-converted-first-pass">Imported or Converted First Pass</h2>
 
 <p>An imported or converted first pass is a provisional file built from resumes, LinkedIn exports, notes, photos, transcripts, or conversations. It is useful because it gives the user a starting point, but imported content is not automatically trusted career memory.</p>
 
@@ -245,7 +376,7 @@
 <li><code>imports/linkedin-export-2026-05-24.ocf.json</code></li>
 </ul>
 
-<h2>Candidate-Curated and Export-Ready Files</h2>
+<h2 id="candidate-curated-and-export-ready-files">Candidate-Curated and Export-Ready Files</h2>
 
 <p>A <code>candidate-curated</code> or <code>export-ready</code> OCF is a reduced working set prepared from a broader file for a specific audience, role, purpose, or downstream exporter.</p>
 
@@ -314,7 +445,7 @@
 <li><code>exports/acme-ciso-json-resume-2026-05-24.json</code></li>
 </ul>
 
-<h2>Third-Party Working OCF</h2>
+<h2 id="third-party-working-ocf">Third-Party Working OCF</h2>
 
 <p>A <code>third-party-working</code> OCF is an OCF-shaped working file created by a recruiter, headhunter, coach, agency, employer, or tool about a person. The top-level <code>person</code> is still the subject, but the third party may control the file and may add workflow-specific review notes, intake details, or status metadata. The subject may never actually see this file, even though it is about them.</p>
 
@@ -324,7 +455,7 @@
 
 <p>If content from a third-party working OCF flows back toward the candidate-owned master, it should arrive as proposed updates for the person to accept, edit, or reject. It should not silently overwrite the candidate's master.</p>
 
-<h2>Movement Between Roles</h2>
+<h2 id="movement-between-roles">Movement Between Roles</h2>
 
 <p>Match the contents of an OCF file to the role the file is playing:</p>
 
@@ -340,7 +471,7 @@
 
 <p>The principle is simple: OCF files can move through many workflows, but the candidate-owned master remains special because it is controlled by the person whose career it describes.</p>
 
-<h2>Local File Convention</h2>
+<h2 id="local-file-convention">Local File Convention</h2>
 
 <p>OCF does not require a particular folder layout, but local-agent workflows benefit from a boring convention. The local setup guidance bundled with <a href="../skills/ocf-start/SKILL.md"><code>ocf-start</code></a> recommends:</p>
 
@@ -357,7 +488,7 @@
 
 <p>This is not schema. It is a local file-management pattern: keep the private master and backups separate from source evidence and from per-application outputs. If a machine should remember the user's preferred workspace, <code>~/.ocf-home</code> may contain a single absolute path to that folder, but tools should ask before creating, changing, or using it.</p>
 
-<h2>Local Companion Configuration</h2>
+<h2 id="local-companion-configuration">Local Companion Configuration</h2>
 
 <p>OCF being a file format does not require every local operating preference to live inside the career record. A user may keep a separate, local, human-readable configuration file beside the master for preferences such as folder locations, default context profiles, or which expensive sections a local tool normally withholds from an LLM until needed.</p>
 

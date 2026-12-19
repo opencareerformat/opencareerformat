@@ -25,6 +25,7 @@ const docs = [
   },
   {
     source: "spec/usage-patterns.md",
+    layout: "anchored",
     title: "OCF Usage Patterns",
     description: "File-role and workflow patterns for Open Career Format.",
   },
@@ -157,8 +158,9 @@ function renderPage(doc, outputRel, markdown) {
     /<!-- markdown-only:start -->[\s\S]*?<!-- markdown-only:end -->\s*/g,
     "",
   ).replace(/^<!--\s*canonical-subset:.*?-->\s*$/gm, "");
+  const hasOcfLoop = renderedMarkdown.includes("<!-- OCF_LOOP -->");
   const content = markdownToHtml(renderedMarkdown, doc.source, doc.layout)
-    .replace("<p>&lt;!-- OCF_LOOP --&gt;</p>", doc.layout === "design-guide" ? renderOcfLoop() : "");
+    .replace("<p>&lt;!-- OCF_LOOP --&gt;</p>", hasOcfLoop ? renderOcfLoop() : "");
   const conversationStyles = doc.layout === "conversation" ? `  .layout-conversation {
     background: #ffffff;
     max-width: 920px;
@@ -216,7 +218,7 @@ function renderPage(doc, outputRel, markdown) {
     margin-top: 0;
   }
 ` : "";
-  const designGuideStyles = doc.layout === "design-guide" ? `  .ocf-loop {
+  const loopStyles = hasOcfLoop ? `  .ocf-loop {
     margin: 1.5rem 0;
   }
   .loop-grid {
@@ -461,7 +463,7 @@ ${JSON.stringify(
     color: var(--muted);
     padding-left: 1rem;
   }
-${conversationStyles}${designGuideStyles}  table {
+${conversationStyles}${loopStyles}  table {
     width: 100%;
     border-collapse: collapse;
     display: block;

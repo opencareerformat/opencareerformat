@@ -140,103 +140,6 @@
     color: var(--muted);
     padding-left: 1rem;
   }
-  .ocf-loop {
-    margin: 1.5rem 0;
-  }
-  .loop-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr);
-    align-items: stretch;
-  }
-  .loop-phase {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-  .loop-phase h3 {
-    border-top: 0;
-    margin: 0 0 0.75rem;
-    padding: 0 0 0.5rem;
-    border-bottom: 3px solid currentColor;
-    font-size: 1rem;
-  }
-  .loop-phase.first h3 { color: #c2410c; }
-  .loop-phase.later h3 { color: #1d4ed8; }
-  .loop-node {
-    min-height: 84px;
-    padding: 0.75rem;
-    border: 1px solid var(--border);
-    background: var(--card-bg);
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .loop-node strong {
-    display: block;
-    margin-bottom: 0.2rem;
-  }
-  .loop-node small {
-    display: block;
-    margin-top: 0.35rem;
-    color: var(--muted);
-    line-height: 1.4;
-  }
-  .loop-node.result { border-width: 2px; }
-  .loop-phase.first .loop-node.result { border-color: #ea580c; }
-  .loop-phase.later .loop-node.result { border-color: #2563eb; }
-  .loop-arrow {
-    height: 28px;
-    color: var(--muted);
-    font-size: 1.25rem;
-    line-height: 28px;
-    text-align: center;
-  }
-  .loop-bridge {
-    align-self: center;
-    color: var(--muted);
-    font-size: 0.78rem;
-    font-weight: 700;
-    line-height: 1.25;
-    text-align: center;
-  }
-  .loop-bridge .desktop-arrow {
-    display: block;
-    color: var(--accent);
-    font-size: 2rem;
-    line-height: 1;
-  }
-  .loop-bridge .mobile-arrow { display: none; }
-  .loop-return {
-    margin-top: 0.75rem;
-    padding: 0.65rem 0.75rem;
-    background: var(--accent-light);
-    color: #1e3a8a;
-    font-size: 0.9rem;
-    font-weight: 700;
-    text-align: center;
-  }
-  .ocf-loop figcaption {
-    color: var(--muted);
-    font-size: 0.85rem;
-    margin-top: 0.5rem;
-    text-align: center;
-  }
-  @media (max-width: 600px) {
-    .loop-grid { grid-template-columns: 1fr; }
-    .loop-bridge {
-      padding: 0.75rem 0;
-      font-size: 0.85rem;
-    }
-    .loop-bridge .desktop-arrow { display: none; }
-    .loop-bridge .mobile-arrow {
-      display: block;
-      color: var(--accent);
-      font-size: 1.75rem;
-      line-height: 1;
-    }
-    .loop-phase.later h3 { margin-top: 0; }
-  }
   table {
     width: 100%;
     border-collapse: collapse;
@@ -423,37 +326,7 @@
 
 <p>Proposed updates may accumulate for deliberate batch review. Creating a new master means selecting and reconciling what deserves to be carried forward, not applying every proposal. Preserve the useful conclusions with their scope and context; leave the surrounding exploration available without requiring it all to become OCF data.</p>
 
-<figure class="ocf-loop" aria-labelledby="ocf-loop-caption">
-  <div class="loop-grid">
-    <section class="loop-phase first" aria-labelledby="first-conversation-title">
-      <h3 id="first-conversation-title">First conversation: build your career memory</h3>
-      <div class="loop-node"><strong>What you bring</strong>Old resumes, cover letters, notes, and conversations</div>
-      <div class="loop-arrow" aria-hidden="true">↓</div>
-      <div class="loop-node"><strong>Your conversation with an LLM</strong><small>Guided by the OCF schema, skills, and prompts</small></div>
-      <div class="loop-arrow" aria-hidden="true">↓</div>
-      <div class="loop-node"><strong>You review every word</strong></div>
-      <div class="loop-arrow" aria-hidden="true">↓</div>
-      <div class="loop-node result"><strong>Your OCF file</strong>Reusable career memory you own</div>
-    </section>
-    <div class="loop-bridge" aria-label="Use the OCF file in a later conversation">
-      <span class="desktop-arrow" aria-hidden="true">→</span>
-      <span class="mobile-arrow" aria-hidden="true">↓</span>
-      Next time
-    </div>
-    <section class="loop-phase later" aria-labelledby="later-conversations-title">
-      <h3 id="later-conversations-title">Later conversations: use and improve it</h3>
-      <div class="loop-node"><strong>What you bring</strong>Your OCF file plus a job description or goal</div>
-      <div class="loop-arrow" aria-hidden="true">↓</div>
-      <div class="loop-node"><strong>Your conversation with an LLM</strong><small>Guided by the OCF schema, skills, and prompts</small></div>
-      <div class="loop-arrow" aria-hidden="true">↓</div>
-      <div class="loop-node"><strong>You review every word</strong></div>
-      <div class="loop-arrow" aria-hidden="true">↓</div>
-      <div class="loop-node result"><strong>Your targeted output</strong>Resume, cover letter, profile, interview material, or another view</div>
-      <div class="loop-return">↺ Approved updates improve the same OCF file</div>
-    </section>
-  </div>
-  <figcaption id="ocf-loop-caption">Tools change and improve. Your OCF file carries your reviewed career memory between them, and each conversation can make it more useful.</figcaption>
-</figure>
+<p>See <a href="./usage-patterns.html#candidate-owned-master">how the same file carries over from one conversation to the next</a>.</p>
 
 <h2 id="privacy-visibility-and-control">Privacy, Visibility, and Control</h2>
 
@@ -539,21 +412,7 @@
 
 <p>Reflections default to <code>visibility: private</code> because they are sensitive personal content — they include things you would never put on a resume and don't want a recruiter to read. They can be opted up to <code>shared</code> on a per-reflection basis when the user wants to share specific reflections with a coach or trusted recipient, but the default keeps them out of export-ready outputs.</p>
 
-<p><strong>Reflection shape</strong></p>
-
-<pre><code class="language-json">{
-  &quot;kind&quot;: &quot;proudest-of&quot;,
-  &quot;text&quot;: &quot;The ransomware response. Most of my proudest moments in this role were team accomplishments, but the moment that taught me the most about leadership was sitting in the executive conference room on a Friday night, walking the CEO and CFO through why I thought paying the ransom would fail. I had to make the technical case in language they could verify, commit to a timeline, and own the outcome. The team did the recovery work; my contribution was the analysis and the commitment. Looking back, I'm proudest that I did the forensic work myself instead of delegating it — leadership wouldn't have accepted a derivative argument.&quot;,
-  &quot;visibility&quot;: &quot;private&quot;,
-  &quot;provenance&quot;: {
-    &quot;source&quot;: &quot;interview-derived&quot;,
-    &quot;date&quot;: &quot;2026-05-21&quot;,
-    &quot;sessionTopic&quot;: &quot;Topgrading-style reflection elicitation&quot;,
-    &quot;note&quot;: &quot;This reflection seeded the mhs-ransomware-2024 achievement entry. The raw voice is preserved here; the structured achievement is in achievements. Future conversations can probe further (e.g. 'what would you have done if backups had failed') without re-eliciting the core memory.&quot;,
-    &quot;seededAchievement&quot;: &quot;mhs-ransomware-2024&quot;
-  },
-  &quot;id&quot;: &quot;meridian-health-systems-director-of-cybersecurity-proudest-of-reflection&quot;
-}</code></pre>
+<p>See <a href="./examples/maria-reyes/inside-the-ocf.html#what-maria-wanted-to-remember">Maria’s private reflection on the ransomware response</a> alongside the achievement it helped her describe.</p>
 
 <p>OCF publishes a recommended question set and the canonical <code>kind</code> strings at <a href="../prompts/interview-prep-questions.md">prompts/interview-prep-questions.md</a>. Tools may use that question set verbatim, adapt it, or add new kinds; the format imposes no fixed list, but the published canonical kinds keep reflections portable across tools.</p>
 

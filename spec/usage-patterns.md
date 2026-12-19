@@ -28,6 +28,10 @@ A `candidate-master` OCF is the person's private, durable career memory. It may 
 
 Because the candidate-owned master is controlled by the person, it is the right place for long-term accumulation and high-candor material. It should not be handed out by default. Curated or export-ready files are the normal shareable layer.
 
+The file can carry what you chose to preserve into a new conversation with a different tool. You can use it to prepare for an interview and leave it unchanged, or bring back a story you want to remember.
+
+<!-- OCF_LOOP -->
+
 Common filenames:
 
 - `{person}.master.ocf.json` (for example, `maria-reyes.master.ocf.json`)

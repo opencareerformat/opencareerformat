@@ -144,7 +144,7 @@ The connection runs both ways: career history informs the search, and the search
 
 Proposed updates may accumulate for deliberate batch review. Creating a new master means selecting and reconciling what deserves to be carried forward, not applying every proposal. Preserve the useful conclusions with their scope and context; leave the surrounding exploration available without requiring it all to become OCF data.
 
-<!-- OCF_LOOP -->
+See [how the same file carries over from one conversation to the next](usage-patterns.md#candidate-owned-master).
 
 ## Privacy, Visibility, and Control
 
@@ -239,26 +239,7 @@ OCF keeps this intentionally lightweight. In a long career, "worked for" can mea
 
 Reflections default to `visibility: private` because they are sensitive personal content — they include things you would never put on a resume and don't want a recruiter to read. They can be opted up to `shared` on a per-reflection basis when the user wants to share specific reflections with a coach or trusted recipient, but the default keeps them out of export-ready outputs.
 
-**Reflection shape**
-
-<!-- canonical-subset: spec/examples/maria-reyes/maria-reyes-revision-7.ocf.json#/experience/0/positions/0/reflections/1 -->
-```json
-{
-  "kind": "proudest-of",
-  "text": "The ransomware response. Most of my proudest moments in this role were team accomplishments, but the moment that taught me the most about leadership was sitting in the executive conference room on a Friday night, walking the CEO and CFO through why I thought paying the ransom would fail. I had to make the technical case in language they could verify, commit to a timeline, and own the outcome. The team did the recovery work; my contribution was the analysis and the commitment. Looking back, I'm proudest that I did the forensic work myself instead of delegating it — leadership wouldn't have accepted a derivative argument.",
-  "visibility": "private",
-  "provenance": {
-    "source": "interview-derived",
-    "date": "2026-05-21",
-    "sessionTopic": "Topgrading-style reflection elicitation",
-    "note": "This reflection seeded the mhs-ransomware-2024 achievement entry. The raw voice is preserved here; the structured achievement is in achievements. Future conversations can probe further (e.g. 'what would you have done if backups had failed') without re-eliciting the core memory.",
-    "seededAchievement": "mhs-ransomware-2024"
-  },
-  "id": "meridian-health-systems-director-of-cybersecurity-proudest-of-reflection"
-}
-```
-
-
+See [Maria’s private reflection on the ransomware response](examples/maria-reyes/inside-the-ocf.md#what-maria-wanted-to-remember) alongside the achievement it helped her describe.
 
 OCF publishes a recommended question set and the canonical `kind` strings at [prompts/interview-prep-questions.md](../prompts/interview-prep-questions.md). Tools may use that question set verbatim, adapt it, or add new kinds; the format imposes no fixed list, but the published canonical kinds keep reflections portable across tools.
 
