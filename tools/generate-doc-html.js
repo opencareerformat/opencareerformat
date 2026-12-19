@@ -13,6 +13,11 @@ const docs = [
     layout: "design-guide",
   },
   {
+    source: "spec/building-your-first-resume.md",
+    title: "Building Your First Resume",
+    description: "Discover experience from school or work and follow a nurse from her first conversation to a resume and a private OCF v0.3 file.",
+  },
+  {
     source: "spec/taking-stock.md",
     title: "Taking Stock of Your Career",
     description: "Keep a private record of your responsibilities, reviews, pay, and perspective at milestones using OCF v0.3.",

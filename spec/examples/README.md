@@ -2,6 +2,10 @@
 
 These examples show different parts of Open Career Format. Each OCF JSON file declares the schema version it uses and should be validated against that version.
 
+## Elena Park’s first resume since graduation
+
+[Follow Elena’s conversation and read her resume](../building-your-first-resume.md), then [open her OCF v0.3 file](elena-park.ocf.json). Two years in one nursing role give her a way to describe growth. Her private account and an earlier campus job stay in her file.
+
 ## Maria Reyes: A Complete Teaching Example
 
 Start with **[Maria Reyes: OCF in Practice](maria-reyes/conversation.md)**.

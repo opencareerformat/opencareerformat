@@ -4,6 +4,12 @@ Notable changes to the Open Career Format specification, guidance, and reference
 
 OCF follows relaxed semver in the 0.x series — small breaking changes are documented here but possible between minor versions. From v1.0 onward, minor versions are additive only.
 
+## 2026-12-19
+
+### Added
+
+- Added [Building Your First Resume](spec/building-your-first-resume.md), a [companion prompt](prompts/building-your-first-resume.md) and a [fictional nurse’s OCF v0.3 file](spec/examples/elena-park.ocf.json) showing growth in one role without using patient information.
+
 ## 2026-12-16
 
 ### Added

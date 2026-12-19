@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Building Your First Resume — Open Career Format</title>
+<meta name="description" content="Discover experience from school or work and follow a nurse from her first conversation to a resume and a private OCF v0.3 file.">
+<link rel="canonical" href="https://opencareerformat.org/spec/building-your-first-resume.html">
+<link rel="icon" type="image/png" href="./assets/ocf-logo.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Building Your First Resume">
+<meta property="og:description" content="Discover experience from school or work and follow a nurse from her first conversation to a resume and a private OCF v0.3 file.">
+<meta property="og:url" content="https://opencareerformat.org/spec/building-your-first-resume.html">
+<meta property="og:image" content="https://opencareerformat.org/spec/assets/ocf-logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Building Your First Resume">
+<meta name="twitter:description" content="Discover experience from school or work and follow a nurse from her first conversation to a resume and a private OCF v0.3 file.">
+<meta name="twitter:image" content="https://opencareerformat.org/spec/assets/ocf-logo.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Building Your First Resume",
+  "name": "Building Your First Resume",
+  "url": "https://opencareerformat.org/spec/building-your-first-resume.html",
+  "description": "Discover experience from school or work and follow a nurse from her first conversation to a resume and a private OCF v0.3 file.",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://opencareerformat.org/#website",
+    "name": "Open Career Format",
+    "url": "https://opencareerformat.org/"
+  },
+  "about": {
+    "@type": "CreativeWork",
+    "@id": "https://opencareerformat.org/#spec",
+    "name": "Open Career Format",
+    "alternateName": "OCF",
+    "url": "https://opencareerformat.org/"
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+}
+</script>
+<style>
+  :root {
+    --bg: #fafaf9;
+    --fg: #1c1917;
+    --muted: #57534e;
+    --accent: #2563eb;
+    --accent-light: #dbeafe;
+    --border: #d6d3d1;
+    --code-bg: #f5f5f4;
+    --card-bg: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.7;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 5rem;
+  }
+  .site-header {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 2rem;
+  }
+  .site-header img {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+  }
+  .site-header a {
+    color: var(--fg);
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .doc-meta {
+    color: var(--muted);
+    font-size: 0.94rem;
+    margin-bottom: 2rem;
+  }
+  h1 {
+    font-size: 2.05rem;
+    line-height: 1.2;
+    margin: 0 0 0.75rem;
+  }
+  h2 {
+    font-size: 1.45rem;
+    line-height: 1.25;
+    margin: 2.25rem 0 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 1.1rem;
+    margin: 1.5rem 0 0.5rem;
+  }
+  h4 {
+    font-size: 1rem;
+    margin: 1.25rem 0 0.5rem;
+  }
+  p, ul, ol, table, pre, blockquote {
+    margin: 0 0 1rem;
+  }
+  ul, ol {
+    padding-left: 1.4rem;
+  }
+  li + li {
+    margin-top: 0.25rem;
+  }
+  a {
+    color: var(--accent);
+  }
+  code {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.1rem 0.25rem;
+    font-size: 0.92em;
+  }
+  pre {
+    overflow-x: auto;
+    background: #1c1917;
+    color: #fafaf9;
+    border-radius: 8px;
+    padding: 1rem;
+  }
+  pre code {
+    background: transparent;
+    border: 0;
+    color: inherit;
+    padding: 0;
+  }
+  blockquote {
+    border-left: 4px solid var(--accent-light);
+    color: var(--muted);
+    padding-left: 1rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.55rem 0.7rem;
+    vertical-align: top;
+    text-align: left;
+  }
+  th {
+    background: var(--card-bg);
+  }
+  hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 2rem 0;
+  }
+  .source-link {
+    border-top: 1px solid var(--border);
+    margin-top: 3rem;
+    padding-top: 1rem;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a href=".."><img src="./assets/ocf-logo.png" alt="Open Career Format logo"></a>
+  <a href="..">Open Career Format</a>
+</header>
+<main>
+<p class="doc-meta">Readable HTML version. <a href="./building-your-first-resume.md">View the Markdown source</a>.</p>
+<h1>Building Your First Resume</h1>
+
+<p>“I’ve been a nurse for two years. The last time I wrote a resume I was still in school. My job title hasn’t changed. What am I supposed to put on it?”</p>
+
+<p>Try answering a different question. <strong>What do people ask you for help with today that you needed help with when you started?</strong></p>
+
+<p>Your answer could be the first line of your new resume. The longer explanation is worth keeping, too. Open Career Format (OCF) lets you keep the details in your own words in a file you can use again when you change jobs, prepare for an interview or sit down for a review.</p>
+
+<h2>Start with the work you know</h2>
+
+<p>Give an AI assistant the <a href="../prompts/building-your-first-resume.md">Building Your First Resume prompt</a> and tell it what kind of work interests you. If you have a job posting, you can share it. If you’re still figuring that out, try describing something you’d like to do more often. You can also work through these questions on your own or with a coach.</p>
+
+<p><strong>Keep confidential information out of the conversation from the start.</strong> In healthcare, talk about your responsibilities and how you work. Leave out patient stories, charts, screenshots and handoff notes, even with names removed. <a href="https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html">Other details can identify someone</a>. Follow your workplace’s privacy rules. Anyone who gets your full OCF can read its private notes.</p>
+
+<h3>If you’ve just graduated</h3>
+
+<p>Think of a project, part-time job or volunteer commitment you could explain to a friend. What part did other people count on you to do?</p>
+
+<blockquote><p>Our class did a survey for the campus food pantry. I had a Saturday job at the grocery store, so I knew we were missing everyone who worked weekends. I got the pantry’s permission to leave paper copies at the checkout desk and put them out on Saturday. I entered those responses and combined them with the online ones.</p></blockquote>
+
+<p>If you’re applying for a research assistant role, you might put this under <strong>Class projects</strong>.</p>
+
+<ul>
+<li>Added a paper option to a campus food pantry survey to reach weekend workers and combined paper and online responses for the class team.</li>
+</ul>
+
+<p>The grocery job might deserve its own entry. It also explains why you spotted a problem with the survey. Keep that connection for the interview.</p>
+
+<h2>A nurse writes her first resume since graduation</h2>
+
+<p>Elena Park is fictional. She wants a day shift on another medical-surgical unit. She has no particular posting in mind. Here’s how she and her assistant get from one job title to a resume.</p>
+
+<p><strong>Assistant:</strong> Thinking about the routine on your unit, what do newer nurses ask you about?</p>
+
+<p><strong>Elena:</strong> How to give report. When I started, I’d go through my whole shift in order. By the time I got to what was still up in the air, the other nurse was halfway out the door.</p>
+
+<p><strong>Assistant:</strong> How do you do it now?</p>
+
+<p><strong>Elena:</strong> I start with what the next nurse needs to follow up on. Then I go back and fill in the rest. When someone floats over from another unit, I walk them through how we do report here and where to find supplies.</p>
+
+<p><strong>Assistant:</strong> Would “Orient new nurses to the unit” sound right?</p>
+
+<p><strong>Elena:</strong> That sounds like I’m a preceptor. I’m not. These are experienced nurses. They just don’t know our floor.</p>
+
+<p><strong>Assistant:</strong> How would you put it?</p>
+
+<p><strong>Elena:</strong> I help nurses from other units get their bearings when they cover a shift on our floor.</p>
+
+<p>For the resume, Elena drops the “I” to match the other bullets and keeps the rest of her sentence. Elena also wants to keep her earlier explanation. It reminds her how she learned to decide what matters at a shift change.</p>
+
+<h3>Finding the rest of the page</h3>
+
+<p><strong>Assistant:</strong> Apart from report, what takes up a typical shift?</p>
+
+<p><strong>Elena:</strong> I do assessments, give medications and coordinate with physical therapy and case management on discharges. I go over the instructions with people before they leave. I ask them to walk me through what they’ll do when they get home.</p>
+
+<p><strong>Assistant:</strong> Which of those would you like to do more of on days?</p>
+
+<p><strong>Elena:</strong> Discharge teaching. I’d put that first. I also used to work evenings at the campus library. Do I still need that?</p>
+
+<p>The assistant drafts the page with nursing experience first. Elena leaves the library job off this version. She wants to remember that she used to show new student workers how to close the desk, so she keeps that detail in her OCF.</p>
+
+<p>Elena confirms her employment and degree dates, her location, the exact license and its current status, and the contact address she wants to use. She reviews the wording below and agrees to keep the longer account privately.</p>
+
+<h2>Elena’s resume</h2>
+
+<p><strong>Elena Park, RN</strong> · Portland, Oregon · elena.park@example.com</p>
+
+<h3>Experience</h3>
+
+<p><strong>Registered Nurse, Medical-Surgical Unit</strong> · Alder Crossing Hospital · December 2024–present</p>
+
+<ul>
+<li>Teach patients about discharge instructions and ask them to explain how they’ll follow the plan at home.</li>
+<li>Coordinate discharge planning with physical therapy and case management.</li>
+<li>Perform nursing assessments and administer medications on a medical-surgical unit.</li>
+<li>Begin each shift handoff with the items the incoming nurse needs to follow up on.</li>
+<li>Help nurses from other units get their bearings when they cover a shift on our floor.</li>
+</ul>
+
+<h3>License</h3>
+
+<p>Registered Nurse · Oregon · Active</p>
+
+<h3>Education</h3>
+
+<p>Bachelor of Science in Nursing · West Alder College · June 2024</p>
+
+<h2>What Elena keeps for next time</h2>
+
+<p><a href="examples/elena-park.ocf.json">Open Elena’s complete OCF v0.3 file</a>. You’ll find the resume wording alongside her explanation of how she gives report. The file also preserves her own words about helping visiting nurses and the library experience she left off the page.</p>
+
+<p>Suppose a year from now Elena is considering a job that involves teaching new staff. A useful opening question might be “You’ve helped nurses find their way around the floor and shown student workers how to close the desk. How do you tell when someone’s ready to do it on their own?”</p>
+
+<p>She can start there even if she’s working with a different assistant. She chooses which parts of her file to share.</p>
+
+<p>When you review your own draft, read it aloud. If a line sounds accurate but you’d never say it that way, try explaining it again. Keep the version that sounds like you. Ask for the finished resume and your OCF as separate files. Send the resume with your application and keep your OCF for yourself.</p>
+</main>
+<footer class="source-link">
+  <p>This page is generated from <a href="./building-your-first-resume.md"><code>spec/building-your-first-resume.md</code></a>.</p>
+</footer>
+</body>
+</html>

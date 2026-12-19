@@ -1,0 +1,192 @@
+{
+  "$schema": "https://opencareerformat.org/v0.3/schema.json",
+  "schemaVersion": "0.3",
+  "meta": {
+    "fileRole": "candidate-master",
+    "lastModified": "2026-12-19"
+  },
+  "person": {
+    "name": {
+      "renderAs": "Elena Park"
+    },
+    "contacts": [
+      {
+        "kind": "email",
+        "value": "elena.park@example.com",
+        "visibility": "shared"
+      }
+    ],
+    "locations": [
+      {
+        "renderAs": "Portland, Oregon",
+        "visibility": "shared"
+      }
+    ]
+  },
+  "experience": [
+    {
+      "id": "alder-crossing",
+      "kind": "employment",
+      "name": "Alder Crossing Hospital",
+      "positions": [
+        {
+          "id": "med-surg",
+          "title": "Registered Nurse, Medical-Surgical Unit",
+          "dateRange": {
+            "start": {
+              "year": 2024,
+              "month": 12
+            },
+            "end": {
+              "present": true
+            }
+          },
+          "achievements": [
+            {
+              "id": "rn-teaching",
+              "statement": "Teach patients about discharge instructions and ask them to explain how they’ll follow the plan at home.",
+              "kind": "responsibility",
+              "visibility": "shared",
+              "reviewStatus": "user-confirmed",
+              "provenance": {
+                "source": "curated"
+              }
+            },
+            {
+              "id": "rn-planning",
+              "statement": "Coordinate discharge planning with physical therapy and case management.",
+              "kind": "responsibility",
+              "visibility": "shared",
+              "reviewStatus": "user-confirmed",
+              "provenance": {
+                "source": "curated"
+              }
+            },
+            {
+              "id": "rn-assessments",
+              "statement": "Perform nursing assessments and administer medications on a medical-surgical unit.",
+              "kind": "responsibility",
+              "visibility": "shared",
+              "reviewStatus": "user-confirmed",
+              "provenance": {
+                "source": "curated"
+              }
+            },
+            {
+              "id": "rn-handoff",
+              "statement": "Begin each shift handoff with the items the incoming nurse needs to follow up on.",
+              "kind": "responsibility",
+              "visibility": "shared",
+              "reviewStatus": "user-confirmed",
+              "provenance": {
+                "source": "curated"
+              }
+            },
+            {
+              "id": "rn-float",
+              "statement": "I help nurses from other units get their bearings when they cover a shift on our floor.",
+              "kind": "responsibility",
+              "visibility": "shared",
+              "reviewStatus": "user-confirmed",
+              "provenance": {
+                "source": "authored",
+                "note": "Elena’s own words."
+              },
+              "narrativeVariants": [
+                {
+                  "id": "rn-float-resume",
+                  "label": "Resume",
+                  "statement": "Help nurses from other units get their bearings when they cover a shift on our floor.",
+                  "visibility": "shared",
+                  "reviewStatus": "user-confirmed",
+                  "provenance": {
+                    "source": "curated"
+                  }
+                }
+              ]
+            }
+          ],
+          "reflections": [
+            {
+              "id": "report-then-and-now",
+              "kind": "reflection",
+              "text": "When I started, I’d go through my whole shift in order. By the time I got to what was still up in the air, the other nurse was halfway out the door.\n\nI start with what the next nurse needs to follow up on. Then I go back and fill in the rest.",
+              "date": {
+                "year": 2026,
+                "month": 12,
+                "day": 19
+              },
+              "visibility": "private",
+              "provenance": {
+                "source": "authored",
+                "note": "Two excerpts from Elena’s answers about giving report."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "college-library",
+      "kind": "employment",
+      "name": "West Alder College Library",
+      "visibility": "private",
+      "positions": [
+        {
+          "id": "evening-desk",
+          "title": "Student Library Assistant",
+          "dateRange": {
+            "start": {
+              "year": 2022,
+              "month": 9
+            },
+            "end": {
+              "year": 2024,
+              "month": 6
+            }
+          },
+          "visibility": "private",
+          "achievements": [
+            {
+              "id": "desk-closing",
+              "statement": "Showed new student workers how to close the library desk at the end of the evening shift.",
+              "kind": "responsibility",
+              "visibility": "private",
+              "reviewStatus": "user-confirmed",
+              "provenance": {
+                "source": "interview-derived"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "bsn",
+      "institution": "West Alder College",
+      "degree": "Bachelor of Science in Nursing",
+      "status": "completed",
+      "dateRange": {
+        "start": {
+          "year": 2020,
+          "month": 9
+        },
+        "end": {
+          "year": 2024,
+          "month": 6
+        }
+      }
+    }
+  ],
+  "certifications": [
+    {
+      "id": "oregon-rn",
+      "type": "license",
+      "name": "Registered Nurse",
+      "jurisdiction": "Oregon",
+      "status": "active"
+    }
+  ]
+}

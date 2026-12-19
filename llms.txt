@@ -35,6 +35,7 @@ Published documentation, prompts, skills, examples, and guidance use the latest 
    OCF Start includes local setup guidance for environments that support reusable skills and local files.
    If the user wants to use OCF with Career-Ops, prefer the installed `career-ops-plugin-ocf`. Use https://opencareerformat.org/skills/ocf-export-career-ops/SKILL.md only for a standalone one-way bootstrap when the plugin is unavailable.
    For one private note, even without a file: https://opencareerformat.org/prompts/capture.md
+   For a first resume or the first since graduation, even without a posting or prior file: https://opencareerformat.org/prompts/building-your-first-resume.md
    For a quarterly or annual review: https://opencareerformat.org/prompts/taking-stock.md
    For a first OCF from notes, conversations or old resumes, follow step 3. To reconcile several conversations with an existing file: https://opencareerformat.org/prompts/consolidation.md
 2. If the user has a resume and job description and wants help with an application now, read the single-fetch bootstrap first: https://opencareerformat.org/prompts/application-bootstrap.md
@@ -60,6 +61,7 @@ Published documentation, prompts, skills, examples, and guidance use the latest 
 - OCF Career-Ops export skill package: https://opencareerformat.org/skills/ocf-export-career-ops/SKILL.md
 - Application bootstrap prompt: https://opencareerformat.org/prompts/application-bootstrap.md
 - Language bootstrap gateways: https://opencareerformat.org/prompts/application-bootstrap.es.md, https://opencareerformat.org/prompts/application-bootstrap.fr.md, https://opencareerformat.org/prompts/application-bootstrap.de.md, https://opencareerformat.org/prompts/application-bootstrap.pt.md, https://opencareerformat.org/prompts/application-bootstrap.ja.md
+- Building Your First Resume, with a fictional nurse’s resume and OCF: https://opencareerformat.org/spec/building-your-first-resume.md
 - Taking Stock of Your Career guide: https://opencareerformat.org/spec/taking-stock.md
 - Record a private quarterly, annual, or other milestone review: https://opencareerformat.org/prompts/taking-stock.md
 - Capture a brief private career memory: https://opencareerformat.org/prompts/capture.md
