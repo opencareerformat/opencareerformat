@@ -1,7 +1,7 @@
 ---
 ocfPrompt: coaching
 status: current
-lastUpdated: 2026-12-17
+lastUpdated: 2026-12-19
 compatibleSchemaVersions:
   - "0.3"
 defaultFor:
@@ -181,7 +181,7 @@ Do not turn boundaries into weaknesses. Boundaries help curators avoid preparing
 
 ### What To Save Back To OCF
 
-At the end of a substantive coaching conversation, propose updates:
+A decision or a practice conversation can be enough. If the person wants to carry something forward, propose only the relevant updates from this list.
 
 - `reflections` for raw private memory;
 - `achievements` for distilled defensible claims;
@@ -193,4 +193,4 @@ At the end of a substantive coaching conversation, propose updates:
 - `narrativeVariants` for audience-specific wording tied to a canonical fact;
 - provenance on every proposed update.
 
-The user accepts, edits, or rejects proposed updates. Do not silently rewrite the master OCF. Coaching should leave the file richer, but only after user review.
+The user accepts, edits, or rejects proposed updates. Do not silently rewrite the master OCF.

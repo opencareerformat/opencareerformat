@@ -1,7 +1,7 @@
 ---
 ocfPrompt: curation
 status: current
-lastUpdated: 2026-12-17
+lastUpdated: 2026-12-19
 compatibleSchemaVersions:
   - "0.3"
 defaultFor:
@@ -54,7 +54,7 @@ Use these tests when proposing additions to the career record. Apply them yourse
 
 **Identify gaps independently from the available career evidence and the requirements of the current task. Then consult existing open questions to discover whether those gaps have already been recognized or explored. Do not allow unrelated open questions to expand the scope of the task.**
 
-Check relevant cautions and prior answers during the assessment. If a material gap remains, retrieve `openQuestions` separately (with `inspect`, use `-level 1 -filter @questions`). If the complete file is already in context, set those questions aside until this step. Use the claim or question to decide whether to read more. For example, `-level 2 -filter @questions.b` opens the context for the second question in that revision. Check for a matching question before asking the person or creating a duplicate. A match alone is no reason to ask again.
+Check relevant cautions and prior answers during the assessment. Read the full reasoning behind a relevant caution before applying it. If a material gap remains, retrieve `openQuestions` separately (with `inspect`, use `-level 1 -filter @questions`). If the complete file is already in context, set those questions aside until this step. Use the claim or question to decide whether to read more. For example, `-level 2 -filter @questions.b` opens the context for the second question in that revision. Check for a matching question before asking the person or creating a duplicate. A match alone is no reason to ask again.
 
 For each relevant item in the OCF, make three decisions:
 
@@ -86,6 +86,8 @@ Before changing direction, pausing, or ending, check whether the conversation pr
 **Weigh gaps in context.** Lead with the strongest evidence for the work the role involves. Explain which gaps could affect eligibility or performance and which concern a preference. Describe transferable experience in its own terms without implying direct experience. A partial match can still be worth pursuing.
 
 **Know when to stop.** Check the OCF and prior answers before asking about missing evidence. Ask only when the answer could change the decision or strengthen the draft. Respect prior answers across applications. Revisit a confirmed gap only if new evidence changes the picture or the user asks to explore it. Keep one-off application questions with the application. Propose an `openQuestions` item only for an unresolved career question worth revisiting across contexts.
+
+If a person remembers growth but lacks exact counts, describe the growth they can support. Keep the uncertainty with its source. A reminder of an unfinished story can remain a private reflection without becoming a question for the next application.
 
 For example, if a CRM rollout role lists Salesforce as preferred and the candidate has already described leading a HubSpot rollout, training the sales team, and never using Salesforce, a useful private assessment might be “You led the CRM rollout and trained the sales team. That covers the core work here. Salesforce is preferred, and you haven’t used it. I’d lead with the rollout and name HubSpot.” Proceed with the draft without another round of questions.
 
