@@ -36,7 +36,7 @@ This repository deliberately separates three different kinds of artifact:
 ```
 spec/             # THE OPEN SCHEMA — what gets versioned, cited, and adopted.
   schema.json     # The JSON Schema definition for OCF files.
-  design-guide.md # Concepts, structure, boundaries, and design rationale.
+  design-guide.md # Five principles for preserving your career history.
   building-your-first-resume.md # First resume guide and worked nursing example.
   taking-stock.md # A guide to recording career milestones privately.
   schema-field-guide.md # Detailed field conventions, examples, and pitfalls.
@@ -91,7 +91,7 @@ The split is intentional. Anyone who wants to use OCF can read `spec/` and ignor
 
 ## Project Boundaries
 
-OCF is a candidate-owned career-memory format. It defines what can be preserved and exchanged while leaving interviewing, matching, rendering, and application workflow to tools built around it. The [OCF Design Guide](spec/design-guide.md) explains the design and non-goals; [usage patterns](spec/usage-patterns.md) define master, curated, export-ready, and third-party file roles.
+OCF is a candidate-owned career-memory format. It defines what can be preserved and exchanged while leaving interviewing, matching, rendering, and application workflow to tools built around it. The [OCF Design Guide](spec/design-guide.md) explains why these choices matter. The [usage patterns](spec/usage-patterns.md) define master, curated, export-ready, and third-party file roles.
 
 Validation checks structure, not truth or shareability. A valid OCF can still contain false, stale, or private material. The person remains responsible for reviewing every word and deciding what leaves their private file; see [SECURITY.md](SECURITY.md) and the guide's caveats before sharing anything.
 

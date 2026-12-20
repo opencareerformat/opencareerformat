@@ -9,7 +9,7 @@ const docs = [
   {
     source: "spec/design-guide.md",
     title: "OCF Design Guide",
-    description: "The concepts, structure, boundaries, and design rationale behind Open Career Format.",
+    description: "Five principles for preserving your career history in your own words and taking it with you across tools.",
     layout: "design-guide",
   },
   {
