@@ -176,19 +176,19 @@
 </header>
 <main>
 <p class="doc-meta">Readable HTML version. <a href="./implementer-quick-reference.md">View the Markdown source</a>.</p>
-<h1>OCF Implementer Quick Reference</h1>
+<h1 id="ocf-implementer-quick-reference">OCF Implementer Quick Reference</h1>
 
 <p>This is the compact tool-builder view of Open Career Format. Read <code>design-guide.md</code> for intent, <code>schema-field-guide.md</code> for field-level examples, and <code>usage-patterns.md</code> for file roles and workflow patterns.</p>
 
 <p>OCF is an open schema for preserving career memory, curating it for a purpose, and exporting it into other formats. A partial, honest OCF is better than a complete-looking file full of invented certainty.</p>
 
-<h2>Prompts and Skills</h2>
+<h2 id="prompts-and-skills">Prompts and Skills</h2>
 
 <p>Prompts and skills are operating guidance, not schema. Prompts work anywhere a user can paste text. Skills package the same guidance for local agents that can route workflows and manage files: where the master lives, where backups go, where sources are stored, and where each application's outputs belong.</p>
 
 <p>The schema remains the validation contract. If skill or prompt advice conflicts with <code>schema.json</code>, the schema wins for file structure.</p>
 
-<h2>Field Tiers</h2>
+<h2 id="field-tiers">Field Tiers</h2>
 
 <table>
 <thead><tr><th>Tier</th><th>Sections and fields</th><th>Implementer expectation</th></tr></thead>
@@ -202,7 +202,7 @@
 </tbody>
 </table>
 
-<h2>Frequently Missed v0.3 Fields</h2>
+<h2 id="frequently-missed-v0-3-fields">Frequently Missed v0.3 Fields</h2>
 
 <table>
 <thead><tr><th>When recording</th><th>Field</th><th>Tool behavior</th></tr></thead>
@@ -217,7 +217,7 @@
 
 <p>See the <a href="./schema-field-guide.html#tenure-wide-achievements-and-supporting-facts">worked example in the field guide</a>.</p>
 
-<h2>v0.3 Lineage Names</h2>
+<h2 id="v0-3-lineage-names">v0.3 Lineage Names</h2>
 
 <p>OCF v0.3 replaces the old &quot;derived file&quot; vocabulary with parent/lineage names:</p>
 
@@ -233,7 +233,7 @@
 
 <p>Do not confuse these with provenance values such as <code>interview-derived</code>. That phrase describes how an item was elicited from an interview or conversation and is still useful.</p>
 
-<h2>File Roles</h2>
+<h2 id="file-roles">File Roles</h2>
 
 <table>
 <thead><tr><th><code>meta.fileRole</code></th><th>Use when</th><th>Important behavior</th></tr></thead>
@@ -248,7 +248,7 @@
 
 <p>If <code>meta.fileRole</code> is absent or unknown, treat the file as unclassified and untrusted until the controlling user identifies its role. Do not infer <code>candidate-master</code> from a filename, location, or apparently complete contents.</p>
 
-<h2>Trust Boundaries</h2>
+<h2 id="trust-boundaries">Trust Boundaries</h2>
 
 <p>OCF files are portable. Treat a file you received from another party as untrusted input unless the subject or controlling user has explicitly accepted it as their own working file.</p>
 
@@ -262,7 +262,9 @@
 <li>Government identity numbers, account secrets, passwords, API keys, and similar secrets do not belong in any OCF field, including <code>provenance</code>, <code>extensions</code>, notes, source artifacts, and other open text.</li>
 </ul>
 
-<h2>Minimal Tool Behavior</h2>
+<p>A person may approve wording for an application while keeping it out of a hosted drafting session. A tool can leave an opaque marker such as <code>[[PRIVATE-ITEM-01]]</code> in the draft, insert the approved text locally and check the final layout. Keep even the category out of the marker when it could reveal sensitive information. Flag unresolved markers before export and have the person review the finished document. This only applies to material the person is authorized to use.</p>
+
+<h2 id="minimal-tool-behavior">Minimal Tool Behavior</h2>
 
 <p>Importers should:</p>
 
@@ -312,7 +314,7 @@
 <li>When applying accepted updates to a candidate-owned master, preserve <code>meta.id</code>, refresh <code>meta.version</code> and <code>meta.lastModified</code> if the tool manages those fields, preserve IDs/provenance/extensions/unknown fields, and validate when possible. OCF does not require a particular external versioning system.</li>
 </ul>
 
-<h2>Local Validation</h2>
+<h2 id="local-validation">Local Validation</h2>
 
 <p>OCF includes a local reference validator in <code>reference/validator/</code>. Prefer local validation because OCF files often contain private career data.</p>
 
@@ -328,13 +330,13 @@
 
 <p>Validation checks structure only. It does not verify whether claims are true, whether private content is safe to share, or whether a file is appropriate for a specific export or recipient.</p>
 
-<h2>Large Masters And Selective Context</h2>
+<h2 id="large-masters-and-selective-context">Large Masters And Selective Context</h2>
 
 <p>The saved master can be too large for one model interaction. Tools may use a local, human-readable context profile to build a disposable reduced view, but they must make omitted content observable as <strong>not loaded</strong>, retain stable IDs and source-master identity, and apply accepted updates to the complete master.</p>
 
 <p>The dependency-free <code>reference/context/ocf-context.js</code> script demonstrates a compact context envelope and retrieval of one complete item by file-local ID. Its profile shape is reference-tool configuration rather than OCF schema. Context reduction does not enforce privacy; apply visibility filtering and curation separately when needed. See <a href="./context-profiles.html">Selective Context Without Splitting the Master</a> for the design rationale and the questions the first conservative profile is intended to test.</p>
 
-<h2>Naming Conventions</h2>
+<h2 id="naming-conventions">Naming Conventions</h2>
 
 <p>OCF does not force filenames. Human-readable names make workflows easier to inspect.</p>
 
@@ -350,7 +352,7 @@
 
 <p>Use directory structure if it helps: <code>imports/</code>, <code>curated/</code>, <code>exports/</code>, <code>archive/</code>.</p>
 
-<h2>Resolving Visibility Defaults</h2>
+<h2 id="resolving-visibility-defaults">Resolving Visibility Defaults</h2>
 
 <p>OCF does not have one universal default for omitted <code>visibility</code>. Defaults are defined at the item's exact schema location. Most ordinary career material defaults to <code>shared</code>, while sensitive material such as cautions, reflections, credential identifiers, metrics, and supporting evidence may default to <code>private</code>.</p>
 
@@ -364,7 +366,7 @@
 
 <p>After visibility filtering, prune references and registries that no longer have a retained source or target. In particular, an organization entry referenced only by a removed experience must not survive in the output. Public-facing exporters must request <code>public</code> for visibility-bearing content; <code>shared</code> is appropriate for controlled recipients, not public publication. Required structure and fields with no item-level visibility, such as the rendered name or headline, still require purpose-specific curation and user review.</p>
 
-<h2>Compatibility Rules</h2>
+<h2 id="compatibility-rules">Compatibility Rules</h2>
 
 <ul>
 <li>The reference validator uses JSON Schema 2020-12 with pinned <code>ajv</code> and <code>ajv-formats</code> dependencies, AJV strict mode disabled, and local versioned schema copies. Other validators may treat <code>format</code> keywords differently; the <code>$schema</code> URL identifies the schema and does not require a network fetch when the validator has the matching local copy.</li>

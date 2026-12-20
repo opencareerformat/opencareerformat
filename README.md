@@ -45,7 +45,7 @@ spec/             # THE OPEN SCHEMA — what gets versioned, cited, and adopted.
   semantic-integrity.md # Implementer rules for IDs, references, lineage, and cycles.
   usage-patterns.md # File roles: candidate-owned master, curated/export-ready files, third-party working files, etc.
   v0.3-planning.md # Decision record for the v0.3 schema.
-  v0.4-planning.md # Early, non-normative planning notes for possible future work.
+  v0.4-planning.md # Career preservation priorities, evidence from v0.3 and open schema questions.
   examples/       # Canonical example OCF files.
 
 schema.json       # Current schema alias, suitable for new files and tools that want "latest".

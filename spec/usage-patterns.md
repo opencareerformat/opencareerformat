@@ -175,6 +175,12 @@ career/
 
 This is not schema. It is a local file-management pattern: keep the private master and backups separate from source evidence and from per-application outputs. If a machine should remember the user's preferred workspace, `~/.ocf-home` may contain a single absolute path to that folder, but tools should ask before creating, changing, or using it.
 
+## Application materials
+
+Keep the posting, research, decisions and submitted documents with the opportunity. If useful, record which file revision, item IDs, wording variants and prior resume informed it. Keep a draft distinct from what was sent. A later correction to the career record should leave the submission intact.
+
+A curation tool can save a reusable resume plan as an ordered selection of items and variants by ID. Check for missing or superseded items and review current wording, attribution and visibility before reuse. Choosing a different emphasis for one application need not change the plan. Declining one job need not establish a lasting career preference. The candidate decides which lessons to carry forward.
+
 ## Local Companion Configuration
 
 OCF being a file format does not require every local operating preference to live inside the career record. A user may keep a separate, local, human-readable configuration file beside the master for preferences such as folder locations, default context profiles, or which expensive sections a local tool normally withholds from an LLM until needed.

@@ -17,6 +17,12 @@ These files are prose specifications, not code. They describe expected behavior 
 | [Career-Ops file mapping](career-ops.md) | OCF curated/export-ready file <-> Career-Ops User Layer files | Field-level mapping notes for creating Career-Ops files from OCF and reviewing possible updates back into OCF. |
 | [OCF and Career-Ops integration](career-ops-integration.md) | Integration overview | Explain the project boundary, simple export skill, Maria example, and deeper curator/exporter possibilities. |
 
+## Occupational alignments
+
+Research question for exporters and matching tools. Can one position be mapped to several occupations while preserving how the person engaged with each? For example, a compliance professional overseeing a foreign-exchange desk could have deep market knowledge without ever trading. An unqualified match to a trader occupation would misrepresent that experience.
+
+Keep the literal title and any formally assigned `position.occupationalCode` intact. Treat inferred O*NET or ESCO matches as interpretations. When testing a mapping, retain the framework version, code or URI, supporting evidence, reviewer decision and whether the person performed, led, supported or oversaw the work. Keep target-job classifications with the opportunity. Occupation codes do not identify individual skills. No alignment format is standardized here.
+
 ## General Principles
 
 - Export from an export-ready OCF file by default, not from the master.

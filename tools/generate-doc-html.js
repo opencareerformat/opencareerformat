@@ -42,6 +42,7 @@ const docs = [
   },
   {
     source: "spec/implementer-quick-reference.md",
+    layout: "anchored",
     title: "OCF Implementer Quick Reference",
     description: "A compact tool-builder view of Open Career Format.",
   },
@@ -75,10 +76,11 @@ const docs = [
     source: "spec/v0.4-planning.md",
     layout: "anchored",
     title: "OCF v0.4 Planning Notes",
-    description: "Early parking-lot notes for larger Open Career Format concepts deferred beyond v0.3.",
+    description: "Four career preservation priorities, lessons from OCF v0.3, and tests for proposed schema changes.",
   },
   {
     source: "mappings/README.md",
+    layout: "anchored",
     output: "mappings/index.html",
     title: "OCF Format Mappings",
     description: "Mappings between Open Career Format and related career, resume, and profile formats.",

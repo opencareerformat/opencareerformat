@@ -71,6 +71,8 @@ OCF files are portable. Treat a file you received from another party as untruste
 - `third-party-working` files controlled by a party other than the person they describe may carry consent, access, retention, and data-protection responsibilities depending on the jurisdiction. Those responsibilities belong to the party controlling the file.
 - Government identity numbers, account secrets, passwords, API keys, and similar secrets do not belong in any OCF field, including `provenance`, `extensions`, notes, source artifacts, and other open text.
 
+A person may approve wording for an application while keeping it out of a hosted drafting session. A tool can leave an opaque marker such as `[[PRIVATE-ITEM-01]]` in the draft, insert the approved text locally and check the final layout. Keep even the category out of the marker when it could reveal sensitive information. Flag unresolved markers before export and have the person review the finished document. This only applies to material the person is authorized to use.
+
 ## Minimal Tool Behavior
 
 Importers should:

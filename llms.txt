@@ -79,7 +79,7 @@ Published documentation, prompts, skills, examples, and guidance use the latest 
 - Maria Reyes conversation example: https://opencareerformat.org/spec/examples/maria-reyes/
 - Inside Maria's OCF: https://opencareerformat.org/spec/examples/maria-reyes/inside-the-ocf.md
 - v0.3 decision record: https://opencareerformat.org/spec/v0.3-planning.md
-- v0.4 early planning notes: https://opencareerformat.org/spec/v0.4-planning.md
+- v0.4 priorities and open questions (non-normative): https://opencareerformat.org/spec/v0.4-planning.md
 - Review and apply updates: https://opencareerformat.org/spec/updating-an-ocf.md
 - Local inspection by ID: https://github.com/opencareerformat/opencareerformat/tree/main/reference/cli
 - Local validator: https://github.com/opencareerformat/opencareerformat/tree/main/reference/validator

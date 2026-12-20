@@ -2,7 +2,7 @@
 
 Use this workflow when a conversation, document, or downstream tool produces changes for an existing OCF master. Propose the specific changes, review them with the person, and apply the accepted changes to the complete current master.
 
-OCF v0.3 defines complete documents. It does not define an update-file schema or a standard patch envelope. The OCF schema tells you what the resulting document may contain; it does not specify how to package incremental operations. This page is workflow guidance. [Provider-neutral patch sets](v0.4-planning.md#provider-neutral-patch-sets) remain a future consideration.
+OCF v0.3 defines complete documents. It does not define an update-file schema or a standard patch envelope. The OCF schema tells you what the resulting document may contain; it does not specify how to package incremental operations. This page is workflow guidance. Tools can [experiment with different proposal formats](#tool-experiments) while exchanging complete OCF documents.
 
 ## Consolidating Several Conversations
 
@@ -17,6 +17,12 @@ For example, a candidate describes a training program in one conversation. A lat
 - If the typical size is still unknown, keep that uncertainty visible. Repetition across drafts adds no independent evidence.
 
 Present the proposed result for review. The candidate can correct the record without approving every earlier draft or deciding every open question.
+
+## Tool experiments
+
+Compare two ways of preparing the same revision. Start once with explicit proposals and once with the last saved file, notes and conversations. Can the person review the same substantive changes in both cases? Use the training example above to check that correcting the attendance figure leaves earlier submissions alone.
+
+Tools that record proposals can test stable proposal IDs, prerequisites and expected prior values. Try a missing prerequisite, a cycle, a repeated proposal and an intervening edit. Preserve unrelated changes and surface genuine conflicts before writing. Show which decisions remain open even after the person accepts the revision. Proposal syntax, replay and recovery belong to the tool.
 
 ## Identify The Starting File
 

@@ -176,13 +176,13 @@
 </header>
 <main>
 <p class="doc-meta">Readable HTML version. <a href="./README.md">View the Markdown source</a>.</p>
-<h1>OCF Mappings</h1>
+<h1 id="ocf-mappings">OCF Mappings</h1>
 
 <p>This directory documents how Open Career Format maps to and from neighboring career-data formats and systems.</p>
 
 <p>These files are prose specifications, not code. They describe expected behavior for importers and exporters so independent tools can make similar decisions without sharing an implementation.</p>
 
-<h2>Available Mappings</h2>
+<h2 id="available-mappings">Available Mappings</h2>
 
 <table>
 <thead><tr><th>Mapping</th><th>Direction</th><th>Purpose</th></tr></thead>
@@ -198,7 +198,13 @@
 </tbody>
 </table>
 
-<h2>General Principles</h2>
+<h2 id="occupational-alignments">Occupational alignments</h2>
+
+<p>Research question for exporters and matching tools. Can one position be mapped to several occupations while preserving how the person engaged with each? For example, a compliance professional overseeing a foreign-exchange desk could have deep market knowledge without ever trading. An unqualified match to a trader occupation would misrepresent that experience.</p>
+
+<p>Keep the literal title and any formally assigned <code>position.occupationalCode</code> intact. Treat inferred O*NET or ESCO matches as interpretations. When testing a mapping, retain the framework version, code or URI, supporting evidence, reviewer decision and whether the person performed, led, supported or oversaw the work. Keep target-job classifications with the opportunity. Occupation codes do not identify individual skills. No alignment format is standardized here.</p>
+
+<h2 id="general-principles">General Principles</h2>
 
 <ul>
 <li>Export from an export-ready OCF file by default, not from the master.</li>

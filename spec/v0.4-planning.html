@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OCF v0.4 Planning Notes — Open Career Format</title>
-<meta name="description" content="Early parking-lot notes for larger Open Career Format concepts deferred beyond v0.3.">
+<meta name="description" content="Four career preservation priorities, lessons from OCF v0.3, and tests for proposed schema changes.">
 <link rel="canonical" href="https://opencareerformat.org/spec/v0.4-planning.html">
 <link rel="icon" type="image/png" href="./assets/ocf-logo.png">
 <meta property="og:type" content="article">
 <meta property="og:title" content="OCF v0.4 Planning Notes">
-<meta property="og:description" content="Early parking-lot notes for larger Open Career Format concepts deferred beyond v0.3.">
+<meta property="og:description" content="Four career preservation priorities, lessons from OCF v0.3, and tests for proposed schema changes.">
 <meta property="og:url" content="https://opencareerformat.org/spec/v0.4-planning.html">
 <meta property="og:image" content="https://opencareerformat.org/spec/assets/ocf-logo.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="OCF v0.4 Planning Notes">
-<meta name="twitter:description" content="Early parking-lot notes for larger Open Career Format concepts deferred beyond v0.3.">
+<meta name="twitter:description" content="Four career preservation priorities, lessons from OCF v0.3, and tests for proposed schema changes.">
 <meta name="twitter:image" content="https://opencareerformat.org/spec/assets/ocf-logo.png">
 <script type="application/ld+json">
 {
@@ -23,7 +23,7 @@
   "headline": "OCF v0.4 Planning Notes",
   "name": "OCF v0.4 Planning Notes",
   "url": "https://opencareerformat.org/spec/v0.4-planning.html",
-  "description": "Early parking-lot notes for larger Open Career Format concepts deferred beyond v0.3.",
+  "description": "Four career preservation priorities, lessons from OCF v0.3, and tests for proposed schema changes.",
   "inLanguage": "en",
   "isPartOf": {
     "@type": "WebSite",
@@ -178,192 +178,48 @@
 <p class="doc-meta">Readable HTML version. <a href="./v0.4-planning.md">View the Markdown source</a>.</p>
 <h1 id="ocf-v0-4-planning-notes">OCF v0.4 Planning Notes</h1>
 
-<blockquote><p><strong>OCF should preserve what a person wants to carry forward about their career, independently of the tools, models, and conversations that helped them discover it.</strong></p></blockquote>
+<blockquote><p><strong>The test of success is whether someone can carry their career memory forward even if they never apply for another job.</strong></p></blockquote>
 
-<p>The candidate decides what to keep. OCF should make that material useful to a future reader who has never seen the original conversations. Models and applications can explore the record with the candidate and manage their own conversational continuity.</p>
+<p>Imagine opening your OCF five years from now. You have the file, but the conversations that helped you write it are gone. Can you remember what you were trying to do, explain your part in it and recognize your own words? Could a different tool help you pick up the story?</p>
 
-<p>These are design questions for v0.4. No new field or convention here changes the published v0.3 schema. Start with a real preservation problem, try the existing format, and identify what an independent reader loses before adding structure.</p>
+<p>OCF should preserve what a person wants to carry forward about their career, independently of the tools, models, and conversations that helped them discover it. These notes describe questions for a future version. They make no changes to the published v0.3 schema.</p>
+
+<h2 id="what-career-knowledge-are-we-trying-to-preserve">What career knowledge are we trying to preserve?</h2>
 
 <ul>
 <li><a href="#a-memory-capture-and-enrichment">A. Memory capture and enrichment</a></li>
 <li><a href="#b-relationships-between-career-memories">B. Relationships between career memories</a></li>
 <li><a href="#c-preservation-of-original-expression">C. Preservation of original expression</a></li>
 <li><a href="#d-evolution-of-facts-expression-and-perspective">D. Evolution of facts, expression and perspective</a></li>
-<li><a href="#candidate-corrections-from-v0-3-use">Schema maintenance</a></li>
-<li><a href="#reference-workflows-and-implementation-evidence">Reference workflows and implementation evidence</a></li>
-<li><a href="#deferred-or-separate-work">Deferred or separate work</a></li>
 </ul>
+
+<p>The <a href="#what-have-we-learned-from-v0-3">experience with v0.3</a> suggests <a href="#where-might-v0-3-lose-information">specific tests for a schema change</a>. Keep <a href="#schema-maintenance">schema maintenance</a> separate from those decisions.</p>
 
 <h2 id="a-memory-capture-and-enrichment">A. Memory capture and enrichment</h2>
 
-<p>What would help someone recall a moment years later? A single sentence may preserve a decision, an expectation, or a doubt long before anyone knows the outcome. The <a href="../prompts/capture.md">capture prompt</a> already uses private v0.3 reflections to keep those words and the date they were recorded.</p>
+<p>An old resume can remind you of work you stopped mentioning. A question about an ordinary shift can uncover a responsibility you never thought to mention. A note written today can remind you years later why you made a decision.</p>
 
-<p>Try capturing “We almost postponed the rollout. I was worried the customer's objection had nothing to do with the software.” Return years later with an explanation of what the customer needed. Can you recover both accounts, distinguish the event date from the dates of recollection, and tell what was still uncertain? An unfinished thought can remain useful indefinitely.</p>
+<p>Which details bring the memory back? Keep the words the person finds useful, including what they thought at the time, even if they never learned the outcome. Distinguish when something happened from when they wrote about it.</p>
 
-<p>Test memories that fit a position, a whole tenure, several employers, or no known position yet. Where a role is unknown, allow a private note to wait for consolidation. Avoid inventing a job or forcing an achievement to give a story a home.</p>
-
-<p>Try a conversation that ends with a useful decision and no change to the file. Then try one that leaves a memory cue, such as “First time I got through a customer call without jumping in.” Can you find the cue years later without a tool treating it as unfinished work?</p>
-
-<h3 id="candidate-direction-durable-question-lifecycle">Candidate Direction: Durable Question Lifecycle</h3>
-
-<p>Keep uncertainty with the relevant memory. If someone remembers a team doubling but cannot recall the headcount, can another tool preserve the growth and leave the counts unknown? Propose a question only when the person would value returning to it. Preserve an answer or boundary when the candidate wants it remembered. For example, “I supported the security team but never owned compliance” may warrant a caution. A refusal to discuss a departure conveys a boundary and says nothing about what happened.</p>
-
-<p>Try v0.3 question IDs, context, review notes and cautions first. Defer renaming <code>openQuestions</code> or recording a full history of attempts, reminders and deferrals. A tool can manage when to ask again. Keep the review status of a claim distinct from whether someone answered a question.</p>
+<p>A reminder to yourself, a lead worth exploring and a question about the accuracy of a claim serve different purposes. A conversation can also end with a useful decision and nothing the person wants to save. A gap in a particular job application is a poor reason on its own to create a permanent question.</p>
 
 <h2 id="b-relationships-between-career-memories">B. Relationships between career memories</h2>
 
-<p>Can a reader tell which story, evidence, and personal contribution support a claim? Test one incident that supports several achievements and a lesson first learned at one employer and used at another. Follow the links in both directions without copying the source story into every item.</p>
+<p>One incident may support several claims. A lesson learned at one employer may explain a decision at another. A correction may affect several descriptions of the same work. Can someone follow those connections in either direction and still tell who did what?</p>
 
-<p>Use the v0.3 IDs and references that already connect sources, supporting facts, talking points, and positioning variants. Try a position-wide fact, a reflection about a particular achievement, and a supporting fact with several sources. Record where the existing relationships lose scope or attribution. Check that removing private context from an export protects the underlying material and leaves the visible claim understandable.</p>
+<p>Consider a question about how long someone managed managers. An answer about duration leaves the number of direct reports, the size of the wider organization and responsibility for designing it open. Preserve each distinction the person cares about. A tool should be able to revisit one without discarding safeguards about the others.</p>
 
-<h3 id="explicit-subjects-for-questions">Explicit Subjects For Questions</h3>
+<h3 id="overlapping-roles">Overlapping roles</h3>
 
-<p>A question about team size may concern a position. Its answer might yield a corrected achievement and a caution. Those are different relationships. Test whether explicit subject and result references improve on prose context, including when a target is later superseded. Allow questions without a known subject.</p>
-
-<p>Test a correction that settles only one aspect of a claim. Confirming five years of managing managers settles duration. It says nothing about the number of direct reports or who designed the organization. Can another tool identify which question was answered and keep the independent cautions about scale and attribution intact?</p>
-
-<h3 id="candidate-direction-career-tracks">Candidate Direction: Career Tracks</h3>
-
-<p>Likely incubating namespace: <code>extensions.user.local.careerTracks</code>.</p>
-
-<p>Problem: a person may have several overlapping career tracks that are all real, useful, and audience-dependent. These are not always separate jobs or separate timelines. They may be different lenses over the same career evidence.</p>
-
-<p>Examples:</p>
-
-<ul>
-<li>working at a school, teaching at the same school, and studying there during overlapping dates;</li>
-<li>Army rank progression and MOS or duty assignment;</li>
-<li>clinical practice, academic medicine, and research;</li>
-<li>founder/operator work alongside advisory or board work;</li>
-<li>W-2 employment alongside consulting or a small business;</li>
-<li>artist or performer work alongside teaching, production, or administration;</li>
-<li>internal company level progression alongside actual role or scope changes.</li>
-</ul>
-
-<p>These are not aberrations. OCF should not assume one clean career timeline, and tools should not collapse overlapping roles into one vague experience just because they share an institution or date range.</p>
-
-<p>Likely direction: tracks are top-level views over the whole OCF, not fields under <code>person</code> and not separate master files. A track may cite positions, achievements, education, certifications, memberships, governance, service, reflections, cautions, talking points, and source artifacts.</p>
-
-<p>Incubating shape:</p>
-
-<pre><code class="language-json">{
-  &quot;extensions&quot;: {
-    &quot;user.local&quot;: {
-      &quot;careerTracks&quot;: [
-        {
-          &quot;id&quot;: &quot;school-operations-track&quot;,
-          &quot;label&quot;: &quot;School operations&quot;,
-          &quot;description&quot;: &quot;Employment and operational work at the school.&quot;,
-          &quot;itemIds&quot;: [&quot;school-staff-role&quot;, &quot;student-support-achievement&quot;],
-          &quot;audiences&quot;: [&quot;school-operations&quot;, &quot;education-administration&quot;],
-          &quot;notes&quot;: &quot;Use when positioning the staff/operations side of the overlapping school history.&quot;
-        },
-        {
-          &quot;id&quot;: &quot;teaching-track&quot;,
-          &quot;label&quot;: &quot;Teaching and instruction&quot;,
-          &quot;description&quot;: &quot;Teaching, curriculum, and student-facing instructional work.&quot;,
-          &quot;itemIds&quot;: [&quot;adjunct-teaching-role&quot;, &quot;curriculum-design-achievement&quot;],
-          &quot;audiences&quot;: [&quot;teaching&quot;, &quot;instructional-design&quot;],
-          &quot;notes&quot;: &quot;Use when the teaching relationship matters more than the employment relationship.&quot;
-        },
-        {
-          &quot;id&quot;: &quot;education-track&quot;,
-          &quot;label&quot;: &quot;Graduate study&quot;,
-          &quot;description&quot;: &quot;The person's student relationship to the same institution.&quot;,
-          &quot;itemIds&quot;: [&quot;graduate-program&quot;, &quot;capstone-project&quot;],
-          &quot;audiences&quot;: [&quot;academic&quot;, &quot;credentialing&quot;],
-          &quot;notes&quot;: &quot;Use when the education path is the relevant lens.&quot;
-        }
-      ]
-    }
-  }
-}</code></pre>
-
-<p>Working rules for experiments:</p>
-
-<ul>
-<li>Tracks reference existing item IDs rather than duplicate facts.</li>
-<li>Tracks are views, not proof that the person has separate careers.</li>
-<li>Tracks may overlap freely; overlap is expected.</li>
-<li>Tracks do not replace <code>experience</code>, <code>education</code>, <code>certifications</code>, <code>achievements</code>, or <code>talkingPoints</code>.</li>
-<li>Tools should preserve track extensions on round-trip, but should not assume all OCF files contain them.</li>
-<li>If a track is useful in an output, the output still needs to cite or use the underlying items, not only the track label.</li>
-</ul>
-
-<p>Open design questions:</p>
-
-<ul>
-<li>Is <code>itemIds</code> enough, or do tracks need typed refs such as <code>positionIds</code>, <code>achievementIds</code>, and <code>educationIds</code>?</li>
-<li>Should tracks have <code>visibility</code>, <code>reviewStatus</code>, and <code>provenance</code> if they influence outputs?</li>
-<li>Should tracks support date ranges, or should dates always come from the referenced items?</li>
-<li>How should tracks interact with top-level <code>talkingPoints</code> and target-aware positioning variants?</li>
-<li>Should tracks be ordered by importance, recency, audience, or not ordered at all?</li>
-</ul>
-
-<h3 id="candidate-direction-location-modeling">Candidate Direction: Location Modeling</h3>
-
-<p>Location remains important but easy to overbuild. The next version should collect examples before standardizing a broad location model.</p>
-
-<p>Pressures to test:</p>
-
-<ul>
-<li>organization location is not the same as work location;</li>
-<li>work location is not the same as residence;</li>
-<li>public render text may intentionally differ from private structured location;</li>
-<li>application forms may request street address before the user wants to disclose it;</li>
-<li>remote, hybrid, consulting, military, travel-heavy, and relocation workflows all strain a single location field.</li>
-</ul>
-
-<p>v0.4 should consider whether OCF needs reusable location entries with <code>kind</code>, <code>renderAs</code>, structured city/region/country fields, date ranges, and visibility. Full street address should remain high-sensitivity and should require explicit user choice before inclusion in an output.</p>
+<p>Someone can work at a school, teach there and study there during the same semester. Preserve the institution, each relationship, its dates and the work that belongs to it. Then try displaying the same record by institution, by date and by activity. If each view can be assembled from those facts, grouping them into career tracks is a display choice. Reconsider the data model only if a meaningful relationship disappears.</p>
 
 <h2 id="c-preservation-of-original-expression">C. Preservation of original expression</h2>
 
-<p>Which words did the person use, and which did they choose to adopt? Keep the original account available when a tool proposes a polished version. A candidate can approve the substance while disliking the phrasing, or approve a phrase for one audience without wanting it used elsewhere.</p>
+<p>“That's accurate, but I'd never say it that way.” What the person says next may be the most valuable part of the conversation. Keep the explanation they want to remember and the versions they choose to use. Discarded suggestions can disappear.</p>
 
-<h3 id="test-what-survives-a-rewrite">Test what survives a rewrite</h3>
+<p>Can another tool tell which words the person wrote, which they adopted and which they approved for a particular audience? Consider five independent judgments. Did it happen? Is the characterization fair? Does it sound like me? Am I comfortable sharing it? Do I want it in this application?</p>
 
-<p>A model proposes “Empowered the team to resolve complex customer escalations independently.” The candidate replies, “That's accurate, but I'd never say it that way,” and explains how they started asking the team to walk through a plan before each call. Give a second tool only the account and any variants the person chose to keep. Can it recover what changed, distinguish the candidate’s words from wording they adopted, and honor the intended audience without the discarded draft?</p>
-
-<p>Test five independent judgments. Did it happen? Is the characterization fair? Does it sound like the candidate? May it be shared with this audience? Should it appear in this particular output? Keep each answer within its scope. Test existing provenance, review status, visibility, and variants before adding fields. A tool can keep its own proposal history. The master needs only the conclusions and wording the person wants to carry forward.</p>
-
-<h3 id="test-how-far-a-correction-carries">Test how far a correction carries</h3>
-
-<p>Give a second tool a new writing task and only the material the candidate chose to preserve. Use the cases below to test whether it can interpret the explanation without asking the person to classify every correction.</p>
-
-<table>
-<thead><tr><th>What the candidate said</th><th>What to check in the next draft</th></tr></thead>
-<tbody>
-<tr><td>“Never imply that the customer was stupid.”</td><td>Does the writer avoid the implication even when using different words?</td></tr>
-<tr><td>“I tend to be gentle when someone is in over their head.”</td><td>Can the writer describe the problem honestly while treating the person with care?</td></tr>
-<tr><td>“For the board, focus on what we changed.”</td><td>Can a training example still explain how the problem arose?</td></tr>
-<tr><td>“Cut ‘quickly’ here.”</td><td>Can the writer still use that word elsewhere when warranted?</td></tr>
-</tbody>
-</table>
-
-<p>Try existing voice notes, examples, and scoped cautions before proposing new fields. Check that the tool can leave a one-off edit out of the career record. When scope is ambiguous, ask about the concrete consequence only if it could materially change how the candidate is represented. The candidate should never have to supply a category for the tool’s benefit.</p>
-
-<h3 id="candidate-direction-richer-voice-calibration">Candidate Direction: Richer Voice Calibration</h3>
-
-<p>Test richer voice provenance with examples from candidates who describe the same experience differently in conversation, correspondence, and formal profiles.</p>
-
-<p>Questions to answer before standardizing:</p>
-
-<ul>
-<li>How should tools distinguish subject-authored wording from LLM-suggested but subject-adopted wording?</li>
-<li>Can a candidate keep several useful expressions without retaining the drafting history? When a preference really should apply across contexts, can a brief voice note convey it?</li>
-<li>Can named writing patterns be useful across ordinary users, not only highly reflective users?</li>
-<li>How should voice samples link to the outputs they influenced?</li>
-</ul>
-
-<h3 id="candidate-direction-person-level-summary-variants">Candidate Direction: Person-Level Summary Variants</h3>
-
-<p>OCF v0.3 supports headline <code>positioningVariants</code>; it does not standardize person-level summary variants. Consider extending this surface to preserve reviewed summaries grounded in existing career evidence, with stable IDs and appropriate source, visibility, and review context.</p>
-
-<p>Allow multiple summaries for the same role title, audience, or company. Neighboring opportunities may combine responsibilities differently: one emphasizes technical customer adoption, another adds implementation ownership, and a third adds leadership of the function. These can merit different summaries even when the titles and audience tags overlap. A role or audience must not be a unique key for summary wording.</p>
-
-<p>A resume skeleton could select a preferred summary by ID, and application tailoring could select or propose another. Useful wording may be retained deliberately for future reuse; employer requirements must not become unsupported claims about the person. Evaluate how summaries cite supporting items, how they relate to headlines and talking points, and how corrections to those items prompt review of affected summaries.</p>
-
-<p>Keep the reusable wording portable even when the tool that selected it for a resume is no longer available.</p>
+<p>Let the explanation guide the scope of a correction. “Never imply the customer was stupid” should survive a rewrite. “I tend to be gentle when someone is in over their head” describes a preference. “Cut ‘quickly’ here” can stay with that draft. Ask about the consequence only when it matters. People shouldn't have to classify each edit.</p>
 
 <h2 id="d-evolution-of-facts-expression-and-perspective">D. Evolution of facts, expression and perspective</h2>
 
@@ -372,398 +228,74 @@
 <table>
 <thead><tr><th>Change</th><th>Example</th><th>What to preserve</th></tr></thead>
 <tbody>
-<tr><td>Factual correction</td><td>“I managed 18 people. The 40 included partner teams.”</td><td>Correct the scope, flag affected variants for review, and leave historical submissions intact.</td></tr>
-<tr><td>Refinement</td><td>“Of the 27 people in the function, four reported directly to me.”</td><td>Retain both counts with their populations and the person's actual responsibility.</td></tr>
-<tr><td>Expression</td><td>“27 people” becomes “nearly 30 people.”</td><td>Keep the supported count and the chosen approximation. Never infer an exact count from a rounded one.</td></tr>
-<tr><td>Perspective</td><td>“I thought the project failed” becomes “Years later I saw how it changed our practice.”</td><td>Keep both dated accounts so a reader can understand the change in interpretation.</td></tr>
+<tr><td>Factual correction</td><td>“I managed 18 people. The 40 included partner teams.”</td><td>Correct the scope and flag affected wording for review. Leave past submissions intact.</td></tr>
+<tr><td>Refinement</td><td>“Of the 27 people in the function, four reported directly to me.”</td><td>Keep each count with its population and the person's responsibility.</td></tr>
+<tr><td>Expression</td><td>“27 people” becomes “nearly 30 people.”</td><td>Keep the supported count and chosen approximation. Never derive an exact count from rounded prose.</td></tr>
+<tr><td>Perspective</td><td>“I thought the project failed” becomes “Years later I saw how it changed our practice.”</td><td>Keep both dated accounts when the person values both.</td></tr>
+<tr><td>Growth in one role</td><td>“I used to rewrite every report. Now the leads decide what needs my attention.”</td><td>Preserve what changed and when, without inventing a promotion.</td></tr>
 </tbody>
 </table>
 
-<p>Test whether a curator can distinguish a change in precision from a change in claim. “Four teams” describes structure. “I built four teams” adds personal attribution that needs support. Compare time period, population, unit, and responsibility before treating numerical differences as conflicts. Ask the candidate when the distinction matters and the evidence is ambiguous.</p>
+<h2 id="what-have-we-learned-from-v0-3">What have we learned from v0.3?</h2>
 
-<p>Compare a candidate's earlier account with their later retelling. Keep both when the person values both. A model's unused attempt between them can disappear. Replacing a draft in the current conversation never authorizes deleting a previously saved account.</p>
+<h3 id="two-worked-examples">Two worked examples</h3>
 
-<p>A useful test across A–D is to give another tool the saved record alone. Can it recover the original thought, find the evidence, explain whose words it is using, and distinguish the person's later interpretation from a correction?</p>
+<p><strong><a href="./examples/maria-reyes/index.html#two-fridays-one-year-apart">Maria Reyes</a></strong> describes two Fridays a year apart. Her title stays the same while her team takes on more responsibility. Earlier, she clarifies that she led the security operations workstream of an authorization program. Someone else owned the program. The first change describes growth. The second corrects attribution.</p>
 
-<h2 id="candidate-corrections-from-v0-3-use">Candidate Corrections From v0.3 Use</h2>
+<p><strong><a href="./building-your-first-resume.html">Elena Park</a></strong> explains how she learned to give a shift report and how she helps experienced nurses who are new to her floor. Calling her a preceptor would overstate her role. Her <a href="examples/elena-park.ocf.json">saved file</a> keeps her own explanation, a resume variant and a private reflection. The rejected suggestion is gone. Can another writer respect the distinction from the saved wording alone?</p>
 
-<p>These are considerations for a future schema design pass, not approved v0.4 fields or approved changes to v0.3.</p>
+<h3 id="consolidating-46-updates">Consolidating 46 updates</h3>
 
-<p>Review findings that imply schema changes should normally be evaluated here rather than immediately retrofitted into v0.3. The bar for changing a published schema version or its supported artifact surface is high, including for apparently additive enum values, stronger validation, and new versioned artifacts. A change needs a clear interoperability or user benefit and an explicit compatibility decision; being additive is not sufficient by itself.</p>
+<p>An implementer reported reconciling 46 Markdown proposals from separate conversations. Roughly 40 shared the same starting revision. Later drafts drew on stories that were still missing from the saved file. A corrected number also appeared in several passages. Two dependencies ran counter to filename order. The person reviewing the number also needed to find related wording elsewhere.</p>
 
-<h3 id="parent-file-and-candidate-authority">Parent File and Candidate Authority</h3>
+<p>When <a href="./updating-an-ocf.html#consolidating-several-conversations">consolidating several conversations</a>, reconcile the later account with the earlier story even if nobody recorded a formal change. A candidate can accept a factual correction while leaving wording under review. Repeated drafts add no independent support. The reported batch also grew from 24 open questions to 106 before cleanup. Removing duplicates and application-specific questions still left 86. Ask whether the answer would be worth keeping if the posting disappeared.</p>
 
-<p>Revise the v0.3 description of <code>meta.parentFileId</code>, which calls the parent the “source of truth for facts.” The field identifies the file a child was prepared from. A candidate may correct a claim while reviewing the child and update the parent much later. Preserve the lineage link and bring the correction back for review without automatically replacing either file.</p>
+<h3 id="independent-tools-and-selective-reading">Independent tools and selective reading</h3>
 
-<h3 id="dates">Dates</h3>
-
-<ul>
-<li>Close <code>partialDate</code> objects with <code>additionalProperties: false</code> so misspelled fields do not validate.</li>
-<li>Continue allowing year-only and year-plus-month dates, but require <code>month</code> whenever <code>day</code> is present.</li>
-<li>Separate calendar dates from the ongoing-range marker: point dates and range starts should use a calendar <code>partialDate</code>; only a range end should also permit <code>{ &quot;present&quot;: true }</code>.</li>
-<li>Extend semantic validation to reject impossible calendar dates, <code>present</code> as a range start, and an end that is provably earlier than its start. Partial dates whose ordering cannot be known should remain valid.</li>
-</ul>
-
-<h3 id="compensation-periods">Compensation Periods</h3>
-
-<p>Compensation history accepts <code>quarterly</code>, while the headline <code>position.compensation.period</code> enum does not. A future schema pass should decide whether both locations should share one cadence definition and whether <code>quarterly</code> belongs in the headline field. Adding it to v0.3 would require a deliberate compatibility decision; the fact that it is additive is not enough by itself.</p>
-
-<h3 id="versioned-starter-schema">Versioned Starter Schema</h3>
-
-<p>The generated <code>schema-core.json</code> starter projection currently has a current, unversioned URL, while the full schema also has version-pinned copies. A future release should consider publishing a matching <code>v{schemaVersion}/schema-core.json</code> for tools that need stable starter guidance. Before doing so, define its generation, <code>$id</code>, consistency checks, compatibility expectations, and retention across later releases. Adding a v0.3-pinned artifact should require demonstrated consumer need and an explicit decision to expand the published v0.3 surface.</p>
-
-<h3 id="contact-value-validation">Contact Value Validation</h3>
-
-<p><code>contact.value</code> is currently an unconstrained string regardless of <code>kind</code>. A future pass should evaluate whether email and URL-like kinds need conditional format validation while preserving international phone numbers, usernames, custom protocols, and intentionally rendered contact text. Stronger validation should reject clear mistakes without forcing every contact system into one syntax.</p>
-
-<h3 id="aiinstructions-trust-semantics"><code>aiInstructions</code> Trust Semantics</h3>
-
-<p>The v0.3 description explains <code>aiInstructions</code> partly by pointing to evolvable prompt guidance. A future schema description should be self-contained about the trust boundary: the field is user-controlled workflow preference data, not privileged instruction from an arbitrary OCF file, and a tool should apply it only in a session where the controlling user has chosen to trust it. Prompt documentation may elaborate on that rule but should not be the only place that defines it.</p>
-
-<h3 id="identity-and-required-content">Identity And Required Content</h3>
-
-<ul>
-<li>Describe <code>meta.id</code> as a stable file ID rather than requiring UUID v4. File-local item IDs remain free to use readable stable identifiers.</li>
-<li>Consider <code>minLength: 1</code> for common required identity and content fields such as rendered person names, item names, titles, and achievement statements. Do not apply it indiscriminately to every string.</li>
-<li>Consider requiring one minimal identifying field on lightly used objects that currently allow <code>{}</code>: <code>title</code> for awards and patents, and <code>name</code> for interests. Keep the rule lightweight and confirm it against real examples before approval.</li>
-</ul>
-
-<h3 id="organization-visibility">Organization Visibility</h3>
-
-<p>Top-level <code>organizations</code> is a reusable registry, not an independently publishable list. v0.3 filtering should retain only organization entries referenced by retained content. A future schema pass should evaluate whether organizations also need explicit visibility for cases where the registry entry itself contains details that are more sensitive than the referencing item. Do not add a blanket default now; first test how organization-level visibility should interact with several references carrying different visibility values.</p>
-
-<h3 id="position-projects">Position Projects</h3>
-
-<p>Top-level projects have stable IDs, while projects nested under positions currently do not. Test whether nested projects need IDs for targeted updates, references, and proposal workflows, or whether implementations should promote any independently addressable project to the top-level collection. Avoid adding IDs solely for structural symmetry without real update and reference cases.</p>
-
-<h3 id="human-readable-achievement-ids">Human-Readable Achievement IDs</h3>
-
-<p>Native editors need compact and useful names for achievements because the canonical achievement text may be a full resume bullet point. In a candidate-owned workflow, the editor is usually the subject and already recognizes an internal handle such as <code>mhs-ransomware-2024</code>; the full <code>statement</code> remains available when more context is needed.</p>
-
-<p>An optional achievement <code>label</code> and reuse of <code>shortStatement</code> were considered for this purpose. Do not add either convention now. <code>shortStatement</code> is outward-facing alternate wording, not identity, and a separate <code>label</code> would duplicate information that a well-chosen ID already supplies. Prefer meaningful human-readable IDs, allow editors to humanize them for display, and keep references bound to the unchanged ID. UUIDs remain valid when collision safety matters more than readability, and the schema should not impose a restrictive slug pattern.</p>
-
-<p>Reconsider a separate label only if repeated real workflows show that subjects need a renameable display name distinct from stable identity.</p>
-
-<h3 id="certification-issuers">Certification Issuers</h3>
-
-<p>The v0.3 certification issuer accepts either a display string or a structured object. The structured form is more elaborate than most OCF use requires and accidentally remains open to unknown properties. A future pass should consider a smaller closed object centered on <code>name</code> and optional <code>url</code>. More specialized issuer identifiers or verification metadata should earn first-class space through real interoperability use rather than anticipation.</p>
-
-<h3 id="grants-and-funding">Grants And Funding</h3>
-
-<p>The current schema contains similar funding structures with different names and shapes, including <code>grantNumber</code> in one place and <code>grantId</code> in another. Before normalizing them, determine whether OCF has enough real grant and funding use to justify first-class fields. A future release may instead remove lightly proven funding structures and publish an incubating extension convention under the appropriate user-local or producer-owned namespace. Job-search funding history and external grant-system records should not be modeled merely because fields already exist.</p>
-
-<h2 id="reference-workflows-and-implementation-evidence">Reference Workflows and Implementation Evidence</h2>
+<p>A Career-Ops implementer reported that OCF could compare two revisions even though a newer connector could no longer replay the older review package. They separately checked that eight approved talking points survived. Document validity, compatibility with a tool's history and preservation of meaning are different tests. Both implementation reports describe private work that the project has not independently verified.</p>
 
 <blockquote><p><strong>Where OCF defines deterministic behavior that multiple implementations must reproduce consistently, provide a portable reference implementation that consumers can use independently of the OCF repository.</strong></p></blockquote>
 
-<p>These experiments inform the four priorities. A particular workflow, filing convention, scoring method, or review package does not become a format requirement through use by a reference tool. Keep stable file and item identities, portable evidence, and reader-visible privacy boundaries in focus.</p>
+<p>The <a href="../reference/validator/README.md">v0.3 validators and comparison engine</a> can check proposed content, distinguish existing errors from new ones and flag related wording. They cannot decide whether a changed sentence is a correction or a better explanation.</p>
 
-<h3 id="periodic-consolidation">Periodic Consolidation</h3>
+<p><a href="./context-profiles.html">Selective retrieval</a> and <a href="../reference/cli/README.md">read-only inspection</a> let a reader choose how much to load. For a job-specific task, start with the posting and follow relevant evidence. A short caution should help the reader decide whether to retrieve its reasoning. Check for omitted evidence, identify gaps, then consult open questions separately. A partial view can contain private information. An omitted detail may still be in the file.</p>
 
-<p>Test two ways to reach the same reviewed revision. One tool records explicit changes as conversations happen. Another starts with the last saved master and weeks of conversations, Markdown notes, and drafts. Both should support the candidate's decision to consolidate later. A patch set can express the result of reconciliation even if no patches existed during the conversations.</p>
+<h2 id="where-might-v0-3-lose-information">Where might v0.3 lose information?</h2>
 
-<p>Use the <a href="./updating-an-ocf.html#consolidating-several-conversations">training example</a> to test both paths. Can the tool recognize a dependency on an unsaved story, trace a correction through later wording, and preserve uncertainty and historical submissions? Compare what each approach carries forward, loses, or asks the candidate to resolve.</p>
-
-<h3 id="provider-neutral-patch-sets">Provider-Neutral Patch Sets</h3>
-
-<p>Leave patch syntax, dependency graphs, and replay to tools. Compare their behavior using the same review scenarios. Patch sets could be produced by editors, reusable skills, agents, and other tools, then reviewed and applied by the user.</p>
-
-<p>Implementation experience suggests several questions worth testing: how a proposal identifies its source and revision; how it targets stable item IDs and field paths; how it represents additions, edits, and deletions with prior and proposed values; how people review meaningful changes independently; how tools preserve unrelated concurrent edits while detecting actual conflicts; and how the complete result is validated, explained, and recoverable. A future contract should also distinguish permission to use wording in one output, permission to create a proposal, and acceptance of a master-file update.</p>
-
-<p>The logical change set and the physical file write are different. A JSON implementation may serialize the entire document after applying accepted changes, but it must not reconstruct the master from partial context, a curated file, or a generated subset. No particular patch syntax is defined for v0.3.</p>
-
-<p>Plugins and connectors often need to make more specific choices to reconcile the guarantees and limitations of two systems. Stricter revision checks, conflict rules, or approval mechanics may be sound integration compromises without becoming requirements of OCF or of other implementations.</p>
-
-<p>Begin with tool guidance or a reference contract informed by multiple implementations before considering whether any portion belongs in the normative OCF specification.</p>
-
-<p>Early workflow feedback from using the <a href="./updating-an-ocf.html">targeted-update guidance</a> provides evidence for evaluating five behaviors together:</p>
-
-<ul>
-<li>one readable proposal explaining the changes;</li>
-<li>individually selectable changes;</li>
-<li>explicit dependencies between changes;</li>
-<li>conflict detection against the current master;</li>
-<li>a separate review copy before adoption as the master.</li>
-</ul>
-
-<p>The reported workflow caught proposed overwrites of existing career context during proposal preparation and reported refusing a simulated conflicting edit during application. These are reported observations, not independently verified implementation tests. They suggest useful behaviors to exercise in future patch-set experiments without adopting the originating script, provider-specific envelope, or operation vocabulary. Successful application also does not replace schema and semantic validation or review of the resulting diff.</p>
-
-<h4 id="lessons-from-merging-46-update-sets">Lessons from merging 46 update sets</h4>
-
-<p>One implementer reported combining 46 Markdown proposals written in separate job-application conversations. Later conversations could draw on earlier proposals and resumes before those changes reached the master. A proposal could therefore depend on work absent from its declared base. The observations below come from that report. The private files and merge results were not independently verified.</p>
-
-<h5 id="checks-to-try-in-the-next-batch">Checks to try in the next batch</h5>
-
-<ol>
-<li><strong>Check proposed content when it is written.</strong> Keep the readable explanation. Validate each proposed addition against the item definition at its intended destination in the declared schema version. For a partial edit, check the resulting item. Catch unsupported source kinds, review states, and date shapes while the author still has the context to correct them. Identify references that depend on pending additions.</li>
-<li><strong>Validate before and after merging.</strong> A previous update had already left the master invalid. Report existing errors separately and review repairs on their own. Apply accepted changes to a recoverable copy, then run structural and <a href="./semantic-integrity.html">semantic integrity</a> checks on the complete result and review the diff before replacing the master.</li>
-<li><strong>Record dependencies between proposals.</strong> Roughly 40 sets named the same base revision. Two dependencies ran counter to filename order. Use the base to detect changes to the master and stable proposal IDs to express prerequisites. Test missing prerequisites, cycles, competing edits, and replay of an already applied set. Ask for review when order or intent is ambiguous.</li>
-<li><strong>Make corrections traceable.</strong> A corrected numeric range appeared in a note as well as in resume wording. List the affected item and variant IDs, field paths, expected values, and replacements. Search for other occurrences to flag for review. Leave unrelated text and historical submissions intact.</li>
-<li><strong>Give reusable items stable identities early.</strong> v0.3 already permits IDs on cautions and open questions. Assign them at creation so later proposals can resolve an item without matching prose. One supporting-fact ID was reused across employers. Detect collisions across the batch and record any agreed ID changes so dependent references can be repaired.</li>
-<li><strong>Preserve review decisions.</strong> Accepting a batch for incorporation leaves draft wording, uncertain claims, and disclosure choices subject to their own review. Show what was applied, skipped, combined, or left unresolved, including any material moved into notes or extensions.</li>
-</ol>
-
-<h5 id="which-gaps-belong-in-the-schema">Which gaps belong in the schema?</h5>
-
-<p>Some reported difficulties point to better field guidance. In v0.3, <code>experience[].spanning[]</code> holds facts across a tenure. A supporting fact can cite <code>sourceArtifactId</code> and can explicitly use public visibility despite its private default. A missing target ID calls for reference resolution before choosing where to store the content.</p>
-
-<p>Other cases deserve worked examples before adding fields. Test a supporting fact about a position as a whole, richer provenance on a supporting fact, a reflection tied to one achievement, and a reusable story spanning employers. Can a tool preserve their scope and retrieve them without flattening them into notes? Can it distinguish reusable letter or profile wording from a choice made for one application? Document agreed extension conventions wherever tools need to exchange material that v0.3 cannot express directly.</p>
-
-<h5 id="what-the-application-split-revealed">What the application split revealed</h5>
-
-<p>The implementer reported that separating 49 application records reduced the master from about 633 KB to 570 KB, roughly 10%. Short source records stayed in the master so career facts retained their citations. The split clarified what belonged to the career record. The remaining size makes selective retrieval worth testing independently.</p>
-
-<p>Only 17 of the 49 records linked to the master items used. Older notes often named evidence by label. Capture the master ID and revision, selected item and variant IDs, and the prior resume used as a starting point when producing each artifact. Leave uncertain historical links unresolved. Distinguish a draft from a confirmed submission.</p>
-
-<p>Open questions grew from 24 to 106 during consolidation. Moving 11 application-specific questions and merging eight groups of duplicates left 86. Before adding another question, check its subject and prior answers. When combining duplicates, preserve what each contributed and which records were absorbed. A question about a particular employer's contacts can stay with that application.</p>
-
-<h3 id="independent-connector-review">Independent connector review</h3>
-
-<p>A Career-Ops implementer reported that the OCF comparison tool could read both revisions of a review even though a newer connector verifier could no longer replay the older package. The implementer separately checked the eight approved talking points. This is reported experience, not an independent test of that private package. It illustrates three separate checks: document integrity, package compatibility, and preservation of accepted content.</p>
-
-<p>Keep connector verification in the connector. The <a href="../reference/validator/README.md">reference tools</a> can validate and compare the underlying documents independently. A <a href="./updating-an-ocf.html#review-copy-identity">review child</a> may intentionally omit material. Its differences alone cannot authorize deletions.</p>
-
-<h3 id="candidate-direction-context-profiles-before-physical-sharding">Candidate Direction: Context Profiles Before Physical Sharding</h3>
-
-<p>Large OCF masters and the full schema can exceed what a model needs for one task. The first response should be selective loading, not immediately splitting the stored career record across files.</p>
-
-<p>A context profile is optional local operating configuration that identifies which parts of the complete master a tool or model needs to know at that time. A generated context view may omit long-form reflection text, achievement <code>longform</code>, private compensation detail, source material, or voice samples while retaining stable IDs and enough metadata to request the full item later. Absence from the current context must mean <strong>not loaded</strong>, not <strong>does not exist</strong>.</p>
-
-<p>Working boundary:</p>
-
-<ul>
-<li>the complete master is the starting file for applying accepted edits, even when the candidate has newer information;</li>
-<li>a local, human-readable context configuration stores optional loading preferences, not career facts;</li>
-<li>a generated context view is disposable and must never overwrite the master;</li>
-<li>accepted improvements flow back to the complete master;</li>
-<li>tools should be able to implement the profile behavior without depending on an OCF-hosted service or proprietary runtime;</li>
-<li>ordinary OCF files remain understandable without the local context configuration.</li>
-</ul>
-
-<p>Long-form stories are the likely first pressure test because they are valuable, private, individually retrievable, and expensive to load into every conversation. Start with one <code>career-summary</code> profile and test whether models can work from compact story metadata, recognize that full text was withheld, and request a specific story by ID when interview preparation, story mining, or voice-sensitive drafting requires it.</p>
-
-<p>The <a href="./context-profiles.html#two-questions-for-the-same-record">v0.3 retrieval experiment</a> now measures two manually chosen paths through the same master. Test whether a fresh model selects the right material and respects earlier answers before drawing conclusions from size alone.</p>
-
-<p>Physical sharding remains deferred. Context-profile usage should first reveal which material is loaded together, what references must survive omission, and whether stories are retrieved individually, by role, or as a complete story bank. Any later shard or package design should grow from those observed access patterns rather than from a temporary manifest shape.</p>
-
-<p>The non-normative <a href="./context-profiles.html">context-profile design note</a> and dependency-free reference script document the first conservative experiment. The initial goal is to prove explicit omission and selective retrieval, not to maximize size reduction.</p>
-
-<h4 id="let-the-job-description-guide-what-gets-loaded">Let the job description guide what gets loaded</h4>
-
-<p><strong>Give the model enough information to decide what it needs to know next.</strong> For a job-specific task, read the posting first. Describe the work, likely outcomes, operating environment, and explicit requirements. Distinguish what the employer says from what the model infers. Use that assessment and the candidate's question to choose which companion files to consult, which parts of the career to explore, and how much detail to retrieve.</p>
-
-<p>Experiment with five levels of detail within the OCF. These are possible views over the same record. A tool can stop early, skip a level, or read different positions at different depths.</p>
+<p>Give a second tool the saved record alone. Try the current fields first. Document the smallest example where a meaningful distinction is lost, what the tool inferred and why better guidance or a different view couldn't resolve it.</p>
 
 <table>
-<thead><tr><th>Level</th><th>What to retrieve</th><th>What it helps decide</th></tr></thead>
+<thead><tr><th>Test</th><th>Try in v0.3</th><th>What would justify a change?</th></tr></thead>
 <tbody>
-<tr><td>0 — Career overview</td><td>Career arc, employers, titles, dates, and areas of expertise</td><td>Which parts of the career warrant a closer look?</td></tr>
-<tr><td>1 — Experience summaries</td><td>Selected roles, responsibilities, scope, and major outcomes</td><td>Where did the candidate do comparable work?</td></tr>
-<tr><td>2 — Achievements</td><td>Relevant accomplishments, metrics, skills, and attribution</td><td>What can the candidate credibly claim?</td></tr>
-<tr><td>3 — Supporting detail</td><td>Specific facts, sources, stories, and permitted reflections</td><td>What supports a material claim or clarifies the candidate's contribution?</td></tr>
-<tr><td>4 — Expression</td><td>Selected narrative variants, audience-specific wording, and voice examples</td><td>How would the candidate express this for the intended reader?</td></tr>
+<tr><td>Recover a memory before its role is known</td><td>Keep a private manual note in <code>sourceArtifacts</code>. Later file a dated reflection when the context is known.</td><td>The original account, date of recollection or connection to the later account cannot be recovered. Check retrieval separately.</td></tr>
+<tr><td>Trace evidence in both directions</td><td>Use existing IDs, supporting facts, source references and provenance. Try linking Elena’s reflection to her handoff achievement, then try one fact supported by several sources.</td><td>A second tool must guess which claim the account supports or duplicate the story to preserve its scope.</td></tr>
+<tr><td>Resolve only part of a claim</td><td>Use question and caution IDs, context, review notes and existing references. Correct duration while retaining independent cautions about attribution.</td><td>A reader cannot reliably identify the subject of the question, what the answer settled or which cautions still apply.</td></tr>
+<tr><td>Keep several useful ways to say it</td><td>Use original accounts, voice notes, narrative variants, provenance, visibility and review status. Try two reviewed professional summaries for the same audience.</td><td>Authorship or scope of approval is lost. Check whether headline positioning variants leave a real need for separately addressable summaries.</td></tr>
+<tr><td>Follow a correction through time</td><td>Compare dated accounts, variants and related items across revisions. Test the distinction between “four teams” and “I built four teams.”</td><td>A reader cannot distinguish a correction from a change of emphasis, or determine which related claims deserve review.</td></tr>
 </tbody>
 </table>
 
-<p>A lightweight index generated from the master could expose stable IDs, brief descriptions, relationships, and available detail. For example, a model could discover six variants of an achievement and request only the one relevant to this audience. Apply privacy restrictions to the index itself and carry relevant cautions, visibility, and review status through every level.</p>
+<h2 id="schema-maintenance">Schema maintenance</h2>
 
-<p>For example, a VP of Customer Success posting might emphasize scaling a team and managing managers. Consult the candidate's goals and the reasons they pursued or declined similar roles. Survey the career overview, read leadership summaries, then retrieve achievements about team structure and coverage. An earlier technical role may need only a title and dates. If the candidate asks whether to apply, the assessment may end there. If they ask for a resume, retrieve the closest prior resume, relevant wording variants, and voice guidance.</p>
-
-<p>Before calling something a gap, check whether relevant evidence was omitted from the view and whether the candidate has already answered the question. Retrieve more only when it could change the assessment or draft. A confirmed gap can stand. Test whether this approach finds relevant experience under unexpected titles, respects prior answers, and avoids loading unrelated bullets and variants.</p>
-
-<h3 id="candidate-workflow-local-insertion-placeholders-for-sensitive-content">Candidate Workflow: Local Insertion Placeholders For Sensitive Content</h3>
-
-<p>An item can be appropriate for a particular output without being appropriate to disclose to the model drafting that output. Clearance history, compensation, confidential customer names, internal metrics, health information, and protected project details are examples. This is a trust-boundary and tooling problem, not necessarily a schema problem.</p>
-
-<p>v0.4 guidance should consider an optional local-insertion workflow. A hosted drafting model receives only the curated context the user is willing to disclose and emits a conspicuous placeholder where approved sensitive wording may later be inserted locally. For example:</p>
-
-<pre><code class="language-text">[[INSERT APPROVED CLEARANCE STATEMENT HERE]]</code></pre>
-
-<p>Working principles:</p>
+<p>These are candidates for a future compatibility review. Even an additive change to a published version needs a deliberate decision.</p>
 
 <ul>
-<li>The placeholder contains no private value. If naming the category would itself disclose too much, use an opaque marker such as <code>[[PRIVATE-ITEM-01]]</code>.</li>
-<li>The placeholder should be unmistakably unfinished so it is unlikely to survive into a submitted artifact.</li>
-<li>When layout matters, the placeholder should reserve approximately the expected line length. A hosted model cannot size from a value it never received, so a local tool or the user may need to provide a target length or adjust the final layout after insertion.</li>
-<li>Replacement happens locally using wording the user has explicitly approved for that output.</li>
-<li>The completed artifact receives a final human review. A tool should warn about unresolved private-item placeholders before export or submission.</li>
-<li>This pattern supplements visibility and curation review; it does not make disclosure to a model safe and does not require adding placeholder state to the OCF schema.</li>
+<li><strong>Authority and identity.</strong> Describe <code>meta.parentFileId</code> as lineage. The candidate remains the authority on their career. Align the UUID v4 wording for <code>meta.id</code> with the actual string constraint and distinguish file identity from item identity.</li>
+<li><strong>Dates.</strong> Reject misspelled properties, impossible dates, a day without a month and a provably reversed range. Allow <code>present</code> only at a range end. Retain year-only and month-level precision and allow genuinely uncertain ordering.</li>
+<li><strong>Trust.</strong> Make the trust boundary of <code>aiInstructions</code> self-contained in the schema. Preferences from an untrusted file cannot grant permission or override the controlling user's instructions.</li>
+<li><strong>Required content.</strong> Test empty names, titles and achievement statements, empty award, patent and interest objects, and contact formats without ruling out international or deliberately rendered values.</li>
+<li><strong>Locations and organizations.</strong> Test whether existing location fields distinguish residence, work site and organization address over time. Check whether a retained organization entry can expose more than the visible reference should disclose.</li>
+<li><strong>Nested projects.</strong> Test an update that needs to identify a project inside a position. Compare promoting it to a top-level project with allowing an ID on the nested project.</li>
+<li><strong>Consistency.</strong> Review quarterly compensation periods, the open-ended certification issuer object and divergent grant identifiers against real records before tightening or removing fields.</li>
+<li><strong>Taxonomy example.</strong> Correct the skill identifier example that uses an occupation code. Keep external occupation matching in <a href="../mappings/index.html#occupational-alignments">mapping research</a>.</li>
+<li><strong>Release artifacts.</strong> Decide whether consumers need a version-pinned starter schema alongside the full schema. Define generation and retention expectations before publishing one.</li>
 </ul>
 
-<p>The <a href="./examples/maria-reyes/index.html#private-does-not-mean-never-useful">Maria Reyes conversation</a> uses clearance history to illustrate the underlying conflict: permission to publish a statement in one application is separate from permission to send the underlying private information to the drafting model.</p>
+<h2 id="outside-the-v0-4-schema">Outside the v0.4 schema</h2>
 
-<h3 id="candidate-direction-trust-review">Candidate Direction: Trust Review</h3>
+<p><a href="./usage-patterns.html#application-materials">Application folders and reusable resume plans</a>, <a href="./updating-an-ocf.html#tool-experiments">proposal and conflict handling</a> and <a href="./implementer-quick-reference.html#trust-boundaries">local insertion of sensitive wording</a> belong with the tools that use them. Conversation history, application tracking, scoring, resume layout and connector replay remain outside the career record.</p>
 
-<p>OCF is not a proof system, and v0.3 should avoid formal verification tiers. v0.4 may revisit trust review only after examples show repeated needs beyond provenance, cautions, source artifacts, review status, and open questions.</p>
-
-<p>Possible future signals:</p>
-
-<ul>
-<li>document-supported;</li>
-<li>manager-attested;</li>
-<li>peer-reviewed;</li>
-<li>recruiter-reviewed;</li>
-<li>credential-issuer-verified;</li>
-<li>tool-vendor-attested;</li>
-<li>registry-checked with date and scope.</li>
-</ul>
-
-<p>Any future trust model should point to external evidence rules rather than mirror every registry, board, employer, school, or court system.</p>
-
-<p>Tool-vendor-attested signals are already appearing in public career surfaces: a CRM, marketing platform, design tool, coding assistant, analytics product, or other connected app may make an app-authored statement about how a person uses it. This is not the same as self-authored OCF content. The person is the subject of the record, but the app or platform is the author. These signals may be useful evidence, but they can also be platform-hosted, non-editable, continuously updated, only-positive, and vendor-incentivized.</p>
-
-<p>OCF should not try to become the proof system for these claims. The likely pattern is to preserve the signal as evidence or provenance attached to a user-controlled claim:</p>
-
-<ul>
-<li>what was attested;</li>
-<li>who authored the attestation;</li>
-<li>where it was observed;</li>
-<li>when it was captured;</li>
-<li>whether it is still current;</li>
-<li>whether the user wants it used for a given export.</li>
-</ul>
-
-<p>Possible future homes include <code>sourceArtifacts</code>, item-level <code>provenance</code>, a future evidence/trust model, or an extension convention. The important boundary is ownership: OCF should let a candidate preserve, question, curate, and reuse external attestations without making the platform or vendor the owner of their career memory.</p>
-
-<h3 id="candidate-direction-separate-files-for-different-purposes">Candidate Direction: Separate Files for Different Purposes</h3>
-
-<p>The candidate should be able to carry a single, self-contained OCF master between tools. A workspace around that master could also preserve material with a different purpose, audience, or lifetime. For example, knowing why someone passed on a similar role can make the next conversation much more useful. That decision belongs with the earlier opportunity. It takes a separate conversation to establish whether the reason reflects a lasting career preference.</p>
-
-<p>Consider testing these boundaries:</p>
-
-<ul>
-<li><strong>Career master.</strong> Keep accepted career facts, supporting evidence, cautions, and reusable wording together. Tools could expose current goals, boundaries, and voice guidance as small, separately loadable views.</li>
-<li><strong>Application history.</strong> Keep a searchable record of opportunities, decisions and their reasons, open issues, and outcomes. Record which earlier resume or skeleton served as a starting point and which master revision, items, and variants were used. This lets a new task find the closest few applications without reading every old draft.</li>
-<li><strong>Application folders.</strong> Keep the posting, company research, tailoring decisions, and actual submitted documents with each opportunity. A later change to the master should leave the historical record intact.</li>
-<li><strong>Reusable resume plans and pending updates.</strong> A skeleton could live in its own file and refer to evidence by ID. Keep proposed changes separate until reviewed and accepted. A draft repeated across applications adds no independent support for a claim.</li>
-</ul>
-
-<p>Workspace tools can test their own discovery and manifest conventions. Leave filenames and formats open. Separating application history from career memory has value even if it barely reduces the size of the master. Splitting the career record itself across files remains a separate question.</p>
-
-<h3 id="candidate-direction-reusable-resume-plans-skeletons">Candidate Direction: Reusable Resume Plans (Skeletons)</h3>
-
-<p>A person may maintain several default resume skeletons for families of roles. Each preserves a useful starting selection of career material, preferred wording, and order. When a particular opening arrives, the person starts with the closest skeleton, considers the job description, and adds, removes, or reframes material before producing an application-specific resume.</p>
-
-<p>Keep selection, ordering, and tailoring in curation tools. A possible experimental home is <code>extensions[&quot;user.local&quot;].resumePlans</code>; no shape or field name is adopted here.</p>
-
-<p>Working principles to evaluate:</p>
-
-<ul>
-<li>A skeleton references existing items and exact variant IDs rather than storing career claims or resume prose of its own. Labels and explanatory notes may describe its purpose.</li>
-<li>The selection is an allowlist for the starting draft. No separate <code>omit</code> list is needed, and tailoring may draw on other material in the master.</li>
-<li>Reuse existing achievement <code>narrativeVariants</code> and headline <code>positioningVariants</code>. Audience tags help discover suitable wording, but several variants may fit the same audience; a saved preference should identify the exact variant. Do not introduce a duplicate <code>statementVariants</code> mechanism.</li>
-<li>Distinguish career tracks, which organize views of career evidence, from skeletons, which preserve starting choices for a resume. Sent resumes and application-specific curated files remain separate artifacts.</li>
-<li>Tailoring decisions remain local to the application by default. A posting that prefers Iowa but accepts remote candidates does not establish that the person will relocate to Iowa, and should not silently change their OCF preferences or default skeleton.</li>
-<li>Deliberately separate what is learned: new or corrected career facts may update the master; reusable wording may become a variant; better defaults may improve the skeleton; employer-specific choices stay with the application. Tailoring does not automatically promote any of these changes.</li>
-<li>References do not override visibility, review state, attribution, or cautions. Referencing a variant also does not guarantee that its wording stays consistent after the underlying facts change.</li>
-<li>Preserve the actual submitted artifact. Resolving a living skeleton against a changed master cannot reconstruct exactly what was sent earlier.</li>
-</ul>
-
-<p>Open design questions include how to handle missing or superseded references, how to flag selected wording affected by fact corrections, and whether a portable plan belongs in the schema or remains a companion convention. Experiments should test actual tailoring and deliberate improvements to defaults before fixing a standard. Layout rules and a canonical set of resume sections are outside this proposal.</p>
-
-<h3 id="candidate-direction-occupational-classifications-and-alignments">Candidate Direction: Occupational Classifications And Alignments</h3>
-
-<p>OCF v0.3 has two partial mechanisms for external classifications:</p>
-
-<ul>
-<li><code>position.occupationalCode</code> stores one formal code associated with a role, such as a military MOS or federal GS series;</li>
-<li><code>skills[].taxonomies</code> stores optional links from a human-readable skill to external skill frameworks.</li>
-</ul>
-
-<p>O<em>NET-SOC and ESCO occupation mappings expose a different need. A role may align with several external occupation concepts even when none of those concepts was an official title or classification assigned by the employer. The distinction matters: an MOS, GS series, or employer classification may be a source-supported fact, while an O</em>NET or ESCO match is often a reviewed interpretation used for matching, portability, or export.</p>
-
-<p>Keep formal classifications in <code>position.occupationalCode</code>. Experiment with inferred alignments in external mappings. Likely incubating namespace: <code>extensions.user.local.occupationAlignments</code>.</p>
-
-<p>Possible experimental shape:</p>
-
-<pre><code class="language-json">{
-  &quot;extensions&quot;: {
-    &quot;user.local&quot;: {
-      &quot;occupationAlignments&quot;: [
-        {
-          &quot;id&quot;: &quot;customer-success-role-onet-alignment&quot;,
-          &quot;positionId&quot;: &quot;customer-success-role&quot;,
-          &quot;system&quot;: &quot;onet-soc&quot;,
-          &quot;code&quot;: &quot;framework-specific-code&quot;,
-          &quot;title&quot;: &quot;Framework occupation title&quot;,
-          &quot;relationship&quot;: &quot;primary-role&quot;,
-          &quot;version&quot;: &quot;framework version&quot;,
-          &quot;supportingItemIds&quot;: [&quot;customer-success-role&quot;],
-          &quot;reviewStatus&quot;: &quot;user-confirmed&quot;,
-          &quot;provenance&quot;: {
-            &quot;source&quot;: &quot;llm-suggested&quot;,
-            &quot;date&quot;: &quot;2026-07-17&quot;
-          }
-        },
-        {
-          &quot;id&quot;: &quot;customer-success-role-esco-alignment&quot;,
-          &quot;positionId&quot;: &quot;customer-success-role&quot;,
-          &quot;system&quot;: &quot;esco&quot;,
-          &quot;uri&quot;: &quot;http://data.europa.eu/esco/occupation/example&quot;,
-          &quot;title&quot;: &quot;Framework occupation title&quot;,
-          &quot;relationship&quot;: &quot;primary-role&quot;,
-          &quot;version&quot;: &quot;framework version&quot;,
-          &quot;supportingItemIds&quot;: [&quot;customer-success-role&quot;],
-          &quot;reviewStatus&quot;: &quot;user-confirmed&quot;,
-          &quot;provenance&quot;: {
-            &quot;source&quot;: &quot;llm-suggested&quot;,
-            &quot;date&quot;: &quot;2026-07-17&quot;
-          }
-        }
-      ]
-    }
-  }
-}</code></pre>
-
-<p>Working rules for experiments:</p>
-
-<ul>
-<li>Keep the person's literal title, role description, and source-supported formal code intact; an alignment does not replace them.</li>
-<li>Allow several alignments because one hybrid role may reasonably map to multiple concepts or frameworks.</li>
-<li>Treat tool-suggested alignments as reviewable interpretations, not verified career facts.</li>
-<li>Carry the framework version and stable URI when the framework provides them.</li>
-<li>Do not require people to find or enter taxonomy codes by hand. Importers, matching tools, and exporters may suggest them.</li>
-<li>Keep target-role alignments attached to the target or curation workflow; do not silently turn a job description's classification into a fact about the person's career.</li>
-</ul>
-
-<p>Even several codes may be insufficient without describing how the person engaged with the classified work. A person may have performed the work directly, owned or led the function, managed people doing it, advised practitioners, partnered with the function, regulated it, supported it, sold to it, or built products for it. These relationships are different, but they do not form a simple seniority or exposure ladder. <code>relationship</code> describes the nature of the engagement; <code>confidence</code>, if retained, would instead describe certainty that the mapping is appropriate. Supporting item IDs should point back to the positions, achievements, projects, or other evidence that makes the relationship defensible.</p>
-
-<p>For example, a compliance professional may cover a foreign-exchange desk, focus on several kinds of transactions, and ensure that restricted countries are avoided. Mapping only to &quot;Compliance Officer&quot; loses the market and transaction context. Adding &quot;Foreign Exchange Dealer&quot; without qualification falsely implies that the person traded FX. Treating sanctions controls or transaction monitoring as occupations confuses regulatory responsibilities and competencies with occupations. A reviewed alignment might say that the person regulated or oversaw work associated with an FX occupation while the underlying OCF positions, achievements, skills, and regulatory context preserve what they actually did.</p>
-
-<p>This complexity is evidence against rushing occupation alignments into the core schema. Occupational classifications are useful indexes into someone else's labor-market taxonomy; they are not complete descriptions of a person's work. If a useful alignment model requires an exhaustive relationship vocabulary or duplicates attribution already present in the underlying evidence, OCF may be better served by keeping the detailed career memory and allowing matching or export tools to construct the classification view they need.</p>
-
-<p>The planned junior Customer Success / first-manager example is a useful stress test. Customer Success roles often combine account management, service, adoption, commercial influence, and informal leadership. If one taxonomy code flattens that work, the example should demonstrate why alignments are optional, multiple, and reviewable.</p>
-
-<p>One v0.3 description also needs correction during the v0.4 pass: the <code>skills[].taxonomies</code> guidance uses O<em>NET-SOC code <code>15-1252.00</code> as though it identifies the skill &quot;Python.&quot; It is an occupation code. O</em>NET technology-skill data associates named technologies with O*NET-SOC occupations; it does not make the occupation code a stable identifier for the technology itself. The future field guide should use a valid framework-specific skill identifier or explain the association without presenting an occupation code as a skill code.</p>
-
-<p>Open design questions:</p>
-
-<ul>
-<li>Is a top-level alignment collection keyed by <code>positionId</code> preferable to an array directly on each position?</li>
-<li>Should occupation alignments use the existing review and provenance fields without modification?</li>
-<li>Do alignments need <code>confidence</code>, or are provenance plus <code>reviewStatus</code> sufficient?</li>
-<li>Does <code>relationship</code> belong in a small controlled vocabulary, remain freeform, or derive from attribution on supporting items?</li>
-<li>Should a formal role be allowed to carry more than one source-supported <code>occupationalCode</code>, or should additional systems always be represented as alignments?</li>
-<li>How should OCF distinguish an exact framework match from a broader or adjacent occupation concept?</li>
-<li>Does the complexity of these relationships justify a first-class OCF structure, or should occupation alignment remain an external mapping concern?</li>
-</ul>
-
-<h2 id="deferred-or-separate-work">Deferred Or Separate Work</h2>
-
-<p>These ideas may deserve future exploration, but they sit outside the proposed v0.4 schema scope:</p>
-
-<ul>
-<li>application tracking, conversation history, and model-specific memory management;</li>
-<li>standardized patch, review-package, and connector replay protocols;</li>
-<li>formal Open Badges / W3C VC verification support;</li>
-<li>a companion job-description schema;</li>
-<li>complex time-decay semantics beyond review timestamps and curation judgment;</li>
-<li>full scoring models for candidate-role fit;</li>
-<li>physical sharding or package/manifest shapes for very large masters, after context-profile experiments establish the access pattern;</li>
-<li>reference renderers that imply one canonical resume layout.</li>
-</ul>
-
-<p>The test of success is whether someone can carry their career memory forward even if they never apply for another job.</p>
+<p>Defer formal attestation and verification models until existing provenance and evidence repeatedly fall short. Revisit physical splitting of the career record only if selective retrieval proves insufficient.</p>
 </main>
 <footer class="source-link">
   <p>This page is generated from <a href="./v0.4-planning.md"><code>spec/v0.4-planning.md</code></a>.</p>
