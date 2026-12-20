@@ -62,6 +62,8 @@ saved IDs. Only sections with content appear.
 | `@goals` | Role and location preferences, motivations and constraints |
 | `@eligibility` | Work authorization and clearance records |
 | `@cautions` | Claims to avoid and reasons |
+| `@talkingPoints` | Labels or statements and uses, then full wording and evidence links |
+| `@sources` | Source labels, kinds and dates, then notes and attribution |
 | `@questions` | Open questions and their context |
 
 ```bash
@@ -72,6 +74,8 @@ node reference/cli/inspect.js "$master" -level 1 -filter @questions
 node reference/cli/inspect.js "$master" -level 2 -filter @questions.b
 node reference/cli/inspect.js "$master" -level 3 -filter mhs-friday-2028
 ```
+
+For sources and talking points, start at level 1 and use a selector such as `@sources.a` or a saved ID at level 2. Supporting facts show their dates and ranges at level 3.
 
 For cautions and questions, level 1 shows the claim or question and any review
 status. Choose which details matter. Copy a selector such as `@cautions.e` into
@@ -131,3 +135,9 @@ their meaning. The filter removes explicit and schema-default private objects, b
 it cannot prove that arbitrary extension content is safe to share. The user or an
 extension-aware curator remains responsible for deciding whether that content
 belongs in a particular output.
+
+## Advisory checks for v0.3
+
+Run `node reference/cli/lint.js FILE` or `python3 reference/cli/ocf.py lint FILE --json`. This local, read-only check uses the pinned v0.3 schema to find dates, blank required text, empty awards and achievements missing IDs. Use the [validator](../validator/README.md) separately for structural and reference errors. Lint cannot establish validity or assess a person's qualifications.
+
+JSON output is an array of `path` (JSON Pointer), `rule`, `severity` and `message`. Findings exit 0, including optional ID maintenance. Input errors exit 1 and invalid usage exits 2. Ranges are flagged only when the earliest possible start follows the latest possible end.

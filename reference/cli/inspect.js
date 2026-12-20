@@ -38,7 +38,7 @@ function bullet(item) {
     const extra = metrics(fact);
     if (fact.sourceArtifactId) extra.push(row("Source — " + fact.sourceArtifactId, {}));
     if (fact.note) extra.push(row(fact.note, {}));
-    details.push(row(fact.statement, fact, extra, "private"));
+    details.push(row(dated(fact.statement, fact), fact, extra, "private"));
   }
   if (item.longform) details.push(row("Full account", {}, [row(item.longform, {})]));
   for (const variant of item.narrativeVariants || []) {
@@ -59,7 +59,8 @@ function reflections(item) {
 
 function dated(label, item) {
   const range = [date(item.dateRange?.start), date(item.dateRange?.end)].filter(Boolean).join("–");
-  return range ? label + " (" + range + ")" : label;
+  const when = [date(item.date), range].filter(Boolean).join(", ");
+  return when ? label + " (" + when + ")" : label;
 }
 
 function competency(c) {
@@ -109,7 +110,7 @@ function sections(doc) {
   function list(handle, title, items, heading, detail) {
     add(handle, title, (items || []).map((item, i) => {
       const extra = [detail(item), item.reviewNote, item.supersededById && "Superseded by " + item.supersededById]
-        .filter(Boolean).map(value => row(value, {}));
+        .flat().filter(Boolean).map(value => row(value, {}));
       const { reviewStatus, supersededById } = item;
       return {
         ...row(heading(item), item, extra, "private"),
@@ -120,6 +121,15 @@ function sections(doc) {
   }
   list("cautions", "Cautions", doc.cautions, c => "Avoid: " + c.claim, c => c.reason);
   list("questions", "Open questions", doc.openQuestions, q => q.question, q => q.context);
+  list("talkingPoints", "Talking points", doc.talkingPoints,
+    t => [t.label || t.statement, t.uses?.join(", ")].filter(Boolean).join(" — "),
+    t => [t.label && t.statement, t.evidenceSummary,
+      t.supportingItemIds?.length && "Supporting IDs: " + t.supportingItemIds.join(", "),
+      ...(t.supportingEvidence || []).map(e => [e.id, e.path, e.kind, e.summary].filter(Boolean).join(" — "))]);
+  list("sources", "Source artifacts and notes", doc.sourceArtifacts,
+    s => [s.kind, s.label || s.fileName || s.id, date(s.artifactDate) || "captured " + date(s.capturedDate)]
+      .filter(Boolean).join(" — "),
+    s => [s.artifactDate && "Captured: " + date(s.capturedDate), s.audience, s.sourceTool, s.notes]);
   return result;
 }
 

@@ -29,6 +29,9 @@ def dispatch(argv):
     if len(argv) >= 3 and argv[1] == "inspect":
         return run_node(Path(__file__).with_name("inspect.js"), *argv[2:])
 
+    if len(argv) >= 3 and argv[1] == "lint":
+        return run_node(Path(__file__).with_name("lint.js"), *argv[2:])
+
     if len(argv) == 3 and argv[1] == "summary":
         return print_summary(Path(argv[2]))
 
@@ -53,6 +56,7 @@ def print_usage():
                 "Usage:",
                 "  python3 reference/cli/ocf.py <file.ocf.json>",
                 "  python3 reference/cli/ocf.py inspect <file.ocf.json> [-level 0..4] [-filter ID]",
+                "  python3 reference/cli/ocf.py lint <file.ocf.json> [--json]",
                 "  python3 reference/cli/ocf.py summary <file.ocf.json>",
                 "  python3 reference/cli/ocf.py validate <file.ocf.json>",
                 "  python3 reference/cli/ocf.py --filter private <file.ocf.json>",

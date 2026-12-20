@@ -40,6 +40,7 @@ testPythonCli();
 testContextProfile();
 require("./focus");
 require("./inspect");
+require("./lint");
 require("./consolidation");
 require("./achievement-ids");
 require("./portable");

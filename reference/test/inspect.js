@@ -103,3 +103,25 @@ assert.match(select("2", "@questions.aa"), /Background 26/);
 assert.doesNotMatch(select("2", "@questions.aa"), /Background 0/);
 assert.match(select("2", "@questions"), /Background 0[\s\S]*Background 26/);
 assert.throws(() => select("2", "@questions.zz"));
+
+const knowledge = outline({ schemaVersion: "0.3", sourceArtifacts: [
+  { id: "memo", kind: "manual-note", capturedDate: { year: 2026 }, notes: "Private reminder" },
+  { id: "older", kind: "resume", capturedDate: { year: 2026 }, artifactDate: { year: 2001 }, notes: "Other note" },
+], talkingPoints: [{ id: "lesson", label: "Competing targets", statement: "Compare both measures",
+  uses: ["coaching"], supportingItemIds: ["work"] }],
+experience: [{ name: "First", spanning: [{ id: "work", statement: "Led team", supportingFacts: [
+  { statement: "No reports", date: { year: 2021, month: 4 } },
+  { statement: "Two reports", dateRange: { start: { year: 2022 }, end: { present: true } } },
+] }] }] });
+const read = (level, filter) => inspect(knowledge, ["-level", String(level), ...(filter ? ["-filter", filter] : [])]).text;
+assert.match(read(0), /@sources/);
+assert.match(read(0), /@talkingPoints/);
+assert.doesNotMatch(read(4), /Private reminder|Compare both/);
+assert.match(read(1, "@sources"), /manual-note.*memo.*2026/);
+assert.doesNotMatch(read(1, "@sources"), /Private reminder/);
+assert.match(read(2, "memo"), /Private reminder/);
+assert.doesNotMatch(read(2, "@sources.a"), /Other note/);
+assert.match(read(2, "older"), /2001[\s\S]*Captured: 2026/);
+assert.match(read(1, "@talkingPoints"), /Competing targets.*coaching/);
+assert.match(read(2, "lesson"), /Compare both measures[\s\S]*Supporting IDs: work/);
+assert.match(read(3, "work"), /No reports \(2021-04\)[\s\S]*Two reports \(2022–present\)/);
