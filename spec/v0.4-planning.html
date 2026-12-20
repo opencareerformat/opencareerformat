@@ -203,11 +203,23 @@
 
 <p>A reminder to yourself, a lead worth exploring and a question about the accuracy of a claim serve different purposes. A conversation can also end with a useful decision and nothing the person wants to save. A gap in a particular job application is a poor reason on its own to create a permanent question.</p>
 
+<h3 id="teaching-stories">Teaching stories</h3>
+
+<p>“What do you find yourself teaching your team over and over?” A lesson may have taken shape across three companies. Someone might tell the story one way to help two teams stop blaming each other and another way to get a new manager to reconsider how they set targets.</p>
+
+<p>Keep the lesson in the person's own words, the tellings they value and what each is meant to accomplish. Link to particular experiences when useful. The story can stand on its own without choosing a home employer or claiming to know where the lesson began.</p>
+
 <h2 id="b-relationships-between-career-memories">B. Relationships between career memories</h2>
 
 <p>One incident may support several claims. A lesson learned at one employer may explain a decision at another. A correction may affect several descriptions of the same work. Can someone follow those connections in either direction and still tell who did what?</p>
 
 <p>Consider a question about how long someone managed managers. An answer about duration leaves the number of direct reports, the size of the wider organization and responsibility for designing it open. Preserve each distinction the person cares about. A tool should be able to revisit one without discarding safeguards about the others.</p>
+
+<h3 id="proposed-v0-4-references">Proposed v0.4 references</h3>
+
+<p>Start with the existing <code>supportingItemIds</code> pattern where an account or claim draws on other items. Store the link once. Tools can find incoming links and use the surrounding words to interpret them. Test a question and a caution about the same claim before extending that convention to them. A question about a claim does not establish evidence for it. Add relationship types only if a concrete misunderstanding survives this test.</p>
+
+<p>Allow a supporting fact to cite several sources through <code>sourceArtifactIds</code>. Preserve the singular v0.3 reference on import and test migration to a one-element list. Check missing references and private sources in exports. Three documents repeating one estimate may all derive from the same account.</p>
 
 <h3 id="overlapping-roles">Overlapping roles</h3>
 
@@ -220,6 +232,10 @@
 <p>Can another tool tell which words the person wrote, which they adopted and which they approved for a particular audience? Consider five independent judgments. Did it happen? Is the characterization fair? Does it sound like me? Am I comfortable sharing it? Do I want it in this application?</p>
 
 <p>Let the explanation guide the scope of a correction. “Never imply the customer was stupid” should survive a rewrite. “I tend to be gentle when someone is in over their head” describes a preference. “Cut ‘quickly’ here” can stay with that draft. Ask about the consequence only when it matters. People shouldn't have to classify each edit.</p>
+
+<h3 id="professional-summaries">Professional summaries</h3>
+
+<p>Extend <code>positioningVariants</code> in v0.4 to support <code>kind: &quot;summary&quot;</code> with summary text. Keep existing headline entries valid and require the text appropriate to each kind. Reuse IDs, evidence links, audience, provenance, visibility and review fields. Allow two summaries for the same audience. Keep <code>person.summary</code> available as the default. A summary should never require a made-up headline.</p>
 
 <h2 id="d-evolution-of-facts-expression-and-perspective">D. Evolution of facts, expression and perspective</h2>
 
@@ -235,6 +251,12 @@
 <tr><td>Growth in one role</td><td>“I used to rewrite every report. Now the leads decide what needs my attention.”</td><td>Preserve what changed and when, without inventing a promotion.</td></tr>
 </tbody>
 </table>
+
+<h3 id="a-series-of-dated-facts">A series of dated facts</h3>
+
+<p>“How many people worked for you?” may need two clarifications. When? And who counts? A title can stay the same through a period with no reports, a period with direct reports and a period when a lead also manages people.</p>
+
+<p>Keep facts that were true together under one observation date, with as much precision as the person knows. Let the person describe in their own words how they got from one point to the next. Preserve the date of that explanation separately. Two observations alone tell us neither the transition date nor what happened between them.</p>
 
 <h2 id="what-have-we-learned-from-v0-3">What have we learned from v0.3?</h2>
 
@@ -262,18 +284,42 @@
 
 <h2 id="where-might-v0-3-lose-information">Where might v0.3 lose information?</h2>
 
-<p>Give a second tool the saved record alone. Try the current fields first. Document the smallest example where a meaningful distinction is lost, what the tool inferred and why better guidance or a different view couldn't resolve it.</p>
+<p>Use temporary fictional records or copies of Maria and Elena. Write down the expected answers before testing. Validate the complete file, then give a fresh reader only that file and a task. Repeat with selective retrieval. Compare the answers, what the reader had to guess and what the person had to enter twice. Check that a filtered copy reveals no private material.</p>
 
-<table>
-<thead><tr><th>Test</th><th>Try in v0.3</th><th>What would justify a change?</th></tr></thead>
-<tbody>
-<tr><td>Recover a memory before its role is known</td><td>Keep a private manual note in <code>sourceArtifacts</code>. Later file a dated reflection when the context is known.</td><td>The original account, date of recollection or connection to the later account cannot be recovered. Check retrieval separately.</td></tr>
-<tr><td>Trace evidence in both directions</td><td>Use existing IDs, supporting facts, source references and provenance. Try linking Elena’s reflection to her handoff achievement, then try one fact supported by several sources.</td><td>A second tool must guess which claim the account supports or duplicate the story to preserve its scope.</td></tr>
-<tr><td>Resolve only part of a claim</td><td>Use question and caution IDs, context, review notes and existing references. Correct duration while retaining independent cautions about attribution.</td><td>A reader cannot reliably identify the subject of the question, what the answer settled or which cautions still apply.</td></tr>
-<tr><td>Keep several useful ways to say it</td><td>Use original accounts, voice notes, narrative variants, provenance, visibility and review status. Try two reviewed professional summaries for the same audience.</td><td>Authorship or scope of approval is lost. Check whether headline positioning variants leave a real need for separately addressable summaries.</td></tr>
-<tr><td>Follow a correction through time</td><td>Compare dated accounts, variants and related items across revisions. Test the distinction between “four teams” and “I built four teams.”</td><td>A reader cannot distinguish a correction from a change of emphasis, or determine which related claims deserve review.</td></tr>
-</tbody>
-</table>
+<p>Keep a v0.3 convention when ordinary fields preserve the meaning and a second reader can recover it without special instructions. If only the view loses information, fix the tool. If readers need a hidden naming convention, duplicated accounts or a fictional role, document the smallest failing example for v0.4. Don't turn every successful experiment into a required workflow.</p>
+
+<h3 id="1-four-versions-of-the-same-experience">1. Four versions of the same experience</h3>
+
+<p>Use one of Elena's handoff responsibilities in a test copy. Give it four distinct accounts.</p>
+
+<ol>
+<li>Her original resume bullet, written at the time.</li>
+<li>Her explanation in conversation years later.</li>
+<li>An assistant's wording that she chose to adopt for one application.</li>
+<li>Her own later explanation of why she changed her practice.</li>
+</ol>
+
+<p>Try <code>narrativeVariants</code>, private reflections, source references and provenance. Ask the reader to quote her original words, identify the adopted line and prepare an interview answer using her later perspective. Change the audience. Can the reader distinguish authorship, adoption and permission to reuse without a transcript? Keep all four only because the person valued each one.</p>
+
+<h3 id="2-growth-without-a-promotion">2. Growth without a promotion</h3>
+
+<p>Use three observations during one position. Record team size and direct reports together each time, adding a lead's reporting responsibilities only when known. Include an explicit zero and one unknown count. Compare dated <code>supportingFacts</code> under a genuine responsibility with dated reflections. Include one later account tying the observations together.</p>
+
+<p>Ask for the position at each date, a short explanation of growth and the exact date second-line management began. The last answer should stay unknown unless supplied. Check whether the reader can correct one count without changing another period. Consider a dated group of facts in v0.4 if keeping the observations together otherwise requires repeating dates, parsing ambiguous prose or inventing an achievement.</p>
+
+<h3 id="3-one-teaching-story-two-purposes">3. One teaching story, two purposes</h3>
+
+<p>Try two private <code>talkingPoints</code> with different <code>uses</code> and the same three supporting items across employers. Ask for a telling that defuses blame, then one that helps a manager design incentives. Can the reader find the shared lesson and choose the right telling? Try a second, different lesson drawn from the same evidence. Shared links alone cannot prove two tellings belong together. Consider a story with its own variants only if this distinction gets lost.</p>
+
+<h3 id="4-connections-and-corrections">4. Connections and corrections</h3>
+
+<p>Trace Elena's handoff reflection to her achievement and back. Separately, settle the duration of a management claim while leaving independent cautions intact. Try existing IDs, provenance and review notes, then compare the proposed simple links. Correct one number and identify affected wording for review without changing historical submissions. Test one fact supported by several documents and remove a private source from a shared copy.</p>
+
+<h3 id="5-retrieval-and-advisory-checks">5. Retrieval and advisory checks</h3>
+
+<p>A small v0.3 trial validated separate records for the four accounts, dated facts and cross-employer talking points. That establishes structural fit only. In the trial, <code>inspect</code> omitted talking points from the overview and printed supporting facts without their dates. Test discoverability of standalone manual notes too. Show enough to select the relevant item without expanding every private account.</p>
+
+<p>Build a separate, deterministic, read-only lint command for v0.3. Start with impossible dates, missing months, reversed ranges, empty required text and empty award objects. Report missing achievement IDs separately as optional maintenance. Return stable rule names and locations. Include valid leap days, overlapping partial dates and absent optional details as controls. Run against the example corpus and review false positives before proposing stricter validation. Warnings must leave v0.3 validity unchanged.</p>
 
 <h2 id="schema-maintenance">Schema maintenance</h2>
 
