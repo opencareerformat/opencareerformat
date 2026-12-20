@@ -1,7 +1,7 @@
 ---
 ocfPrompt: interview-prep-questions
 status: current
-lastUpdated: 2026-12-17
+lastUpdated: 2026-12-20
 compatibleSchemaVersions:
   - "0.3"
 defaultFor:
@@ -85,11 +85,10 @@ Use `memory-cue` for a private reminder on a position or experience entry when t
 
 A tool that uses these questions to elicit reflections should follow the pattern described in `prompts/llm-operating.md`:
 
-1. **Start with the interview.** Check what the person has already explained. Follow a useful detail or ambiguity. An empty reflections list is no reason to start a questionnaire.
+1. **Start with the interview.** Check what the person has already explained. Follow a detail that could help them recall a useful example. Let them finish the answer before offering feedback. A well-timed observation about a strength they overlooked can be enough.
 2. **Capture answers in the user's voice.** When the user wants a reflection saved, keep their wording. Don't sanitize or normalize the prose. The texture matters for interview prep.
-3. **Look for distillable achievements.** When a reflection — especially `biggest-success`, `proudest-of`, or `biggest-lesson` — contains a story that should also exist as a structured achievement, propose adding the achievement, with provenance linking it to the originating reflection. Keep the reflection in place; the achievement is the structured claim, the reflection is the raw voice.
-   Exception: `never-on-resume-story` reflections are preserved verbatim and are not distillation fodder — the pattern there is an earned through-line offered as a hypothesis, not a resume bullet (see the application bootstrap).
-4. **Respect privacy defaults.** Reflections are `private` by default. Don't surface them in any externally-facing output without the user explicitly opting that reflection up to `shared` or `public`.
+3. **Let a story stand.** If a reflection also supports a useful achievement, offer to draft it separately, linking back through provenance. Keep the original words. Leave a `never-on-resume-story` private and out of resume drafts.
+4. **Respect privacy.** Keep private material out unless the person approves that specific use for this audience. A one-time exception leaves the saved visibility unchanged. Check before publishing material marked `shared`.
 
 ## Adding new kinds
 

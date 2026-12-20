@@ -1,7 +1,7 @@
 ---
 ocfPrompt: capture
 status: current
-lastUpdated: 2026-12-16
+lastUpdated: 2026-12-20
 compatibleSchemaVersions:
   - "0.3"
 defaultFor:
@@ -28,7 +28,7 @@ One question is usually plenty. If they say “just save this,” skip the inter
 
 Show a short private note in ordinary language. Keep a distinctive phrase or small detail that will help them recognize the moment. Preserve first-person wording when supplied. Label any paraphrase and keep your interpretation separate. Include the role, project, or approximate time if known. Avoid unnecessary names and sensitive details. Offer a redacted version when appropriate.
 
-If no file is available or the destination is unclear, the note itself is a useful result. Give it to the person to keep for [later consolidation](consolidation.md). Say plainly whether anything was saved. Do not invent an employer, position, date, or storage location.
+If no file is available, give them the private dated note to keep. If they already have an OCF, they can [consolidate later](consolidation.md). If they’d like to start one, offer “Let’s make this your first OCF.” Follow the [authoring prompt](authoring.md). If you can save files and need a destination, ask “Where would you like to keep it safe?” Otherwise provide the file or JSON for them to save. Say what was actually saved. Never invent an employer, position, date or storage location.
 
 If the person rephrases your suggestion, use their version as the memory cue. Keep any new detail they want to remember. Leave the drafting exchange out of the note.
 

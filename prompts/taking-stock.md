@@ -1,7 +1,7 @@
 ---
 ocfPrompt: taking-stock
 status: current
-lastUpdated: 2026-12-19
+lastUpdated: 2026-12-20
 compatibleSchemaVersions:
   - "0.3"
 defaultFor:
@@ -29,9 +29,9 @@ Keep observations alongside any calculations. Name the denominator and compare l
 
 ## Give them a record they recognize
 
-Return a short dated note in ordinary language, with any figures they want to keep. Separate the period described from the date recorded. If an earlier entry exists, point out one meaningful change when useful. Leave unrelated history alone. Do not invent a lesson, turn feedback into a verified claim, or require a follow-up task.
+Return a short dated note in ordinary language, with any figures they want to keep. Separate the period described from the date recorded. If an earlier entry reveals a change they may have missed, mention it when it helps them take stock. Skip commentary when they just want to record the moment. Leave unrelated history alone. Do not invent a lesson, turn feedback into a verified claim, or require a follow-up task.
 
-If the person has no OCF or the destination is unclear, give them the note for [later consolidation](consolidation.md). Say what, if anything, was saved. Keeping a private account gives no permission to publish it.
+If no file is available, give them the private dated note to keep. If they already have an OCF, they can [consolidate later](consolidation.md). If they’d like to start one, offer “Let’s make this your first OCF.” Follow the [authoring prompt](authoring.md). If you can save files and need a destination, ask “Where would you like to keep it safe?” Otherwise provide the file or JSON for them to save. Say what was actually saved. Never invent an employer, position, date or storage location.
 
 ## When updating an OCF v0.3 file
 

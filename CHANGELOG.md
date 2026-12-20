@@ -4,6 +4,12 @@ Notable changes to the Open Career Format specification, guidance, and reference
 
 OCF follows relaxed semver in the 0.x series — small breaking changes are documented here but possible between minor versions. From v1.0 onward, minor versions are additive only.
 
+## 2026-12-20
+
+### Changed
+
+- Simplified the [homepage](https://opencareerformat.org/) and [v0.3 prompts](prompts/README.md). The guidance focuses on the person’s immediate goal, invites well-timed observations and helps preserve details in their own words for future recall and resumes. [OCF Start](skills/ocf-start/SKILL.md) now skips save offers when the person declines, defers updates or asks for read-only help.
+
 ## 2026-12-19
 
 ### Added

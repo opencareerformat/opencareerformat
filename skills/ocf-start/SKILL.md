@@ -6,7 +6,7 @@ description: Use as the shared router and local-workspace entry point for Open C
 # OCF Start
 
 Status: current  
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 Compatible schema versions: OCF 0.3
 
@@ -80,15 +80,9 @@ Use this routing table:
 
 Keep routing active throughout the conversation. When the user's purpose clearly changes, briefly name the change and route to the appropriate workflow while retaining the loaded OCF and useful conversation context. If the change is ambiguous, ask one brief orientation question. Do not make the user finish the current workflow first.
 
-Before changing direction, pausing, or ending, check whether the conversation produced actual, substantive changes or improvements that should be proposed for the OCF. This applies even when no resume, profile, or other export was created. If useful work is unsaved:
+At a natural stopping point, briefly summarize anything worth keeping and offer to save it once. Skip the offer for read-only work, declined offers, deferred updates or when the user wants to move on. A conversation can end without an OCF change.
 
-1. briefly summarize the facts, corrections, stories, cautions, goals, open questions, or reusable wording;
-2. ask whether the user wants those updates saved to the OCF before switching or stopping;
-3. ask once and do not pressure;
-4. do not invent updates merely to create a checkpoint;
-5. save only with approval, backing up a local master before editing it; when direct file editing is unavailable, provide a proposed OCF update set.
-
-If nothing durable changed or improved, or the user wants to continue immediately, route without manufacturing a checkpoint ritual.
+Save only authorized changes. Back up a local master before editing it. If direct editing is unavailable, provide the proposed changes and say what remains unsaved.
 
 ## Local Setup
 
