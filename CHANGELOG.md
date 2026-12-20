@@ -8,6 +8,7 @@ OCF follows relaxed semver in the 0.x series — small breaking changes are docu
 
 ### Added
 
+- Added [read-only advisory lint checks](reference/cli/README.md#advisory-checks-for-v03). Inspection now shows dates on supporting facts, separate source and talking point lists, and attribution and review notes for selected wording. [Preservation trials](reference/experiments/README.md) exercise an isolated v0.4 prototype.
 - Added [Building Your First Resume](spec/building-your-first-resume.md), a [companion prompt](prompts/building-your-first-resume.md) and a [fictional nurse’s OCF v0.3 file](spec/examples/elena-park.ocf.json) showing growth in one role without using patient information.
 
 ## 2026-12-16

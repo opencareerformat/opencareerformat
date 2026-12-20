@@ -1,0 +1,48 @@
+# Career preservation experiments
+
+The published format remains v0.3. These trials use fictional records generated in memory. They do not read a personal OCF, update the worked examples or publish a new schema.
+
+## Repeat the tests
+
+From the repository root, use the existing [validator development environment](../validator/README.md).
+
+```sh
+node reference/test/preservation.js
+cases=$(node reference/experiments/records.js)
+node reference/cli/inspect.js "$cases/wording.json" -level 4 -filter v2
+node reference/cli/inspect.js "$cases/scope.json" -level 3 -filter service
+node reference/cli/inspect.js "$cases/lessons.json" -level 1 -filter @talkingPoints
+node reference/cli/inspect.js "$cases/lessons.json" -level 2 -filter p3
+```
+
+The second command creates a new temporary directory and prints its path. The test checks the v0.3 fixtures, selective output, filtered copies, a numeric correction, draft constraints and trial conversions of the worked examples. It runs with the reference suite. No model runs in CI.
+
+## Blind reading exercise
+
+Give one reader the three JSON files and another only the inspection command, levels 0–4 and the option to filter by ID. Withhold the generators, this document and prior discussions. Ask each to do the following.
+
+1. Put the handoff accounts in order, quote the original line, identify authorship and permission, and propose a public line and a private interview cue.
+2. Describe the director's responsibilities at each date. When exactly did they start managing managers? How do they explain their growth?
+3. Group the stories by lesson. Choose one to defuse friction and one to help plan incentives. Distinguish explicit links from inference.
+
+### Results from December 2026
+
+Two independent model sessions read the full and selective versions. A third used the revised inspector on the wording and teaching cases. These are qualitative observations from fictional examples. A successful reading doesn't establish that other tools will make the same inferences.
+
+| Case | Observed result | Decision |
+| --- | --- | --- |
+| Wording | The full reader identified all four accounts. Initially the selective reader lacked authorship, variant dates and the application-specific restriction. Both suggested the shared line for public use without a permission caveat. After inspection exposed provenance, review notes and the sharing boundary, a fresh reader recovered the chronology and marked public use pending permission. | Keep v0.3 variants and private reflections. Neither the shared line nor the private accounts survived a public filter in the automated test. |
+| Scope | Both readers distinguished zero reports from an unknown total, placed second-line management by December 2022 and left the start date unknown. The later recollection was recorded in 2025. | Keep related counts in one dated supporting fact when an existing responsibility fits. The reflection-only control stores the observation date in prose. A tool has to read the text to distinguish it from the recording date. |
+| Teaching | Readers chose the intended stories for friction and planning. The repeat reader grouped p1 and p3 by incentives and identified p2 as a separate lesson on observing work. All three explicitly cite the same evidence. | Use private talking points with purposes and references. Grouping remains an inference. No separate teaching story type yet. |
+| Corrections | Changing a count flagged related wording for review without rewriting it. The draft permits a question to be removed while a caution still cites the same item. | Keep interpretation with the reader. A shared reference alone cannot identify which question was answered. |
+
+## Isolated v0.4 prototype
+
+Run `node reference/experiments/draft.js` to print an experimental JSON Schema derived from the pinned v0.3 schema. It has a local experimental identifier. Use `validate` from that module for reference resolution, calendar validity and date ordering as well as structural checks. The ordinary validator remains pinned to published versions.
+
+- Headlines and summaries share positioning metadata. Each variant has one kind and the matching text. Several summaries can address the same audience.
+- Achievements can cite supporting items. The same ID list on a question or caution points to what it concerns. Whether this name communicates the distinction clearly remains open.
+- Supporting facts use a list of source artifact IDs. Trial conversion wraps a single citation in a list. The draft filter removes citations to excluded sources and omits an empty list.
+- The prototype also tests date constraints, blank identity fields, empty awards and revised descriptions for file lineage, trust and taxonomy identifiers.
+
+The prototype reuses the v0.3 index because the defining ID paths have not changed. Its conversion and filtering helpers are for validated fixtures only. A release still needs a version-specific index, migration and compatibility decisions, independent consumer testing and review of the remaining [maintenance questions](../../spec/v0.4-planning.md#schema-maintenance).

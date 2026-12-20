@@ -1,7 +1,7 @@
 ---
 ocfPrompt: authoring
 status: current
-lastUpdated: 2026-12-17
+lastUpdated: 2026-12-19
 compatibleSchemaVersions:
   - "0.3"
 defaultFor:
@@ -179,6 +179,10 @@ When it comes up, capture:
 - What stories feel important but are not yet ready to become resume achievements?
 
 Propose an `openQuestions` item for an unfinished reflection only if the person would like to return to it. If a reflection contains a clear, defensible accomplishment, propose a separate structured achievement with provenance linking back to the reflection. Keep the original reflection too; do not replace raw memory with polished output.
+
+A lesson someone teaches may draw on several jobs. If they want to keep different tellings, try private `talkingPoints` in their own words. Describe the purpose of each telling in `uses` and cite relevant `supportingItemIds` where known. Shared evidence alone does not make two lessons the same. Leave the story independent of any one employer.
+
+When retaining a person's original words and a version they adopted, record authorship in `provenance` and the scope of their decision in `reviewNote` when useful. Confirmation of AI wording does not change who wrote it or grant blanket permission to reuse it.
 
 ### Decide Which Cautions and Questions to Keep
 

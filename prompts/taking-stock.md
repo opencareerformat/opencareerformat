@@ -1,7 +1,7 @@
 ---
 ocfPrompt: taking-stock
 status: current
-lastUpdated: 2026-12-16
+lastUpdated: 2026-12-19
 compatibleSchemaVersions:
   - "0.3"
 defaultFor:
@@ -36,7 +36,7 @@ If the person has no OCF or the destination is unclear, give them the note for [
 ## When updating an OCF v0.3 file
 
 - Find the existing role under `experience[].positions[]`. Append a private `reflections[]` entry with a unique ID, the person’s words in `text`, and the recording date in `date` when known. Include the milestone period in the text. Use a fitting kind or the freeform `taking-stock`. Use `experience[].reflections[]` for a whole tenure. Keep an unattached note if neither fits.
-- Preserve earlier entries. A role’s `directReports` and `teamSize` are single values with different meanings. Keep changing counts in dated text. Do not overwrite those fields or create another position just to record a milestone.
+- Preserve earlier entries. A role’s `directReports` and `teamSize` are single values with different meanings. Keep changing counts in dated text. When they support an existing responsibility, a private entry in its `supportingFacts` can keep the counts together under one observation date. Preserve the person’s explanation separately with its recording date. Distinguish zero from unknown. Two observations alone cannot establish the date of a change. Do not overwrite those fields or create another position just to record a milestone.
 - Put pay under the position’s `compensation.history[]`. Use `year` for a calendar year or `dateRange` for another period. Put `quarterly` on the history entry when appropriate. Use labeled numeric `components` for known amounts and notes for payment timing or caveats. Keep percentages with an unknown amount in text. Keep sales results in `salesPerformance[]` with `period` or `dateRange`. If calculated, distinguish derived values in the note.
 - Set new reflections, compensation records, and sales entries to `private`. Keep a new compensation container private. Check existing records for duplicates before appending. If a figure differs for the same period, distinguish a correction from a different basis before proposing a replacement.
 - Follow the [update guidance](../spec/updating-an-ocf.md). Work from the complete current master, preserve existing IDs and unrelated content, and save only authorized changes. Validate the original and proposed documents, including references, before replacing anything. If you cannot validate or write, return a proposal and leave the master untouched.

@@ -23,7 +23,7 @@ function row(label, item, children = [], fallback = "") {
   const tags = [item.visibility || fallback, item.reviewStatus, item.supersededById && "superseded"].filter(Boolean);
   const text = [item.id && "[" + item.id + "]", label, tags.length && "[" + tags.join(", ") + "]"].filter(Boolean).join(" ");
   // Source text must stay on its own line and cannot emit terminal controls.
-  return { id: item.id, text: text.replace(/[\x00-\x1f\x7f-\x9f\u2028\u2029]/g, " "), children };
+  return { id: item.id, visibility: item.visibility || fallback, text: text.replace(/[\x00-\x1f\x7f-\x9f\u2028\u2029]/g, " "), children };
 }
 
 function metrics(item) {
@@ -31,8 +31,18 @@ function metrics(item) {
     m.unit, m.period, m.basisLabel || m.basis, m.note].filter(v => v != null).join(" "), m));
 }
 
+function attributionRows(item) {
+  const p = item.provenance || {};
+  const origin = [p.source, typeof p.date === "object" ? date(p.date) : p.date,
+    item.sourceArtifactId || p.sourceArtifactId, p.note].filter(v => typeof v === "string" && v);
+  return [
+    ...(origin.length ? [row("Provenance — " + origin.join(" · "), {})] : []),
+    ...(item.reviewNote ? [row("Review — " + item.reviewNote, {})] : []),
+  ];
+}
+
 function bullet(item) {
-  const details = metrics(item);
+  const details = [...metrics(item), ...attributionRows(item)];
   if (item.attribution?.scope) details.push(row("Scope — " + item.attribution.scope, {}));
   for (const fact of item.supportingFacts || []) {
     const extra = metrics(fact);
@@ -44,15 +54,20 @@ function bullet(item) {
   for (const variant of item.narrativeVariants || []) {
     const fields = ["headline", "title", "summary", "description", "statement", "shortStatement", "longform"];
     const wording = fields.filter(k => variant[k]).map(k => row(variant[k], {}));
-    details.push(row(variant.label || "Wording variant", variant, wording));
+    details.push(row(variant.label || "Wording variant", variant, [...wording, ...attributionRows(variant)], "shared"));
   }
-  return row(item.statement || item.shortStatement || "Achievement", item, details);
+  return row(item.statement || item.shortStatement || "Achievement", item, details, "shared");
+}
+
+function reflectionDetails(r) {
+  const content = [r.text, r.value].filter(v => v != null).map(v => row(String(v), {}));
+  return [...content, ...attributionRows(r)];
 }
 
 function reflections(item) {
   return (item.reflections || []).map(r => ({
     ...row([r.kind, date(r.date)].filter(Boolean).join(" — "), r,
-      [r.text, r.value].filter(v => v != null).map(v => row(String(v), {})), "private"),
+      reflectionDetails(r), "private"),
     selectOnly: true,
   }));
 }
@@ -185,6 +200,7 @@ function inspect(tree, args, previous = []) {
   if (path.some(part => !/^[a-z]+$/.test(part))) throw new Error("unknown item ID or invalid filter");
   if (path.length > level + 1) throw new Error("choose a deeper level for this selection");
   const lines = [];
+  let showSharingNote = false;
   function print(rows, depth) {
     const chosen = path[depth];
     const indent = "  ".repeat(depth);
@@ -192,13 +208,14 @@ function inspect(tree, args, previous = []) {
       throw new Error("no match for filter " + path.join("."));
     }
     if (!rows.length) lines.push(indent + "(no entries at this level)");
-    rows.forEach(({ text, children, selectOnly, preview, selector }, i) => {
+    rows.forEach(({ text, children, selectOnly, preview, selector, visibility }, i) => {
       const key = letter(i);
       if (chosen && chosen !== key) return;
       if (preview !== undefined && depth === level) {
         lines.push(indent + selector + " - " + preview);
         return;
       }
+      if (visibility === "shared") showSharingNote = true;
       lines.push(indent + (chosen ? "" : key + " - ") + text);
       if (selectOnly && children.length) {
         const hint = children[0].selector
@@ -213,6 +230,9 @@ function inspect(tree, args, previous = []) {
     });
   }
   print(tree, 0);
+  if (showSharingNote) {
+    lines.push("Shared items require a specific audience. Confirm permission before public use.");
+  }
   return { text: lines.join("\n"), path: path.length === level ? path : [] };
 }
 

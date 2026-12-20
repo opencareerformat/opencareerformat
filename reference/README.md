@@ -7,7 +7,8 @@ This directory contains small proof-of-concept tools around OCF:
 - `exporters/` translate export-ready OCF files into neighboring formats or paste bundles.
 - `renderers/` invoke optional local presentation engines after an export handoff has been reviewed.
 - `validator/` validates OCF JSON against `spec/schema.json`.
-- [`cli/`](cli/README.md) prints a career outline by level and item ID, summarizes files, delegates validation and filters private items.
+- [`cli/`](cli/README.md) prints a career outline by level and item ID, summarizes files, runs advisory lint checks, delegates validation and filters private items.
+- [Preservation experiments](experiments/README.md) exercise fictional v0.3 records and an isolated v0.4 draft.
 - [`context/`](context/README.md) builds disposable views, retrieves full items by stable ID and browses selected records at five levels of detail.
 - `ollama/` demonstrates a local-only LLM workflow using Ollama.
 - `schema-index.json` is a generated, version-specific lookup used by reference visibility filtering and semantic checks.

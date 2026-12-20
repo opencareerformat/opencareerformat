@@ -41,6 +41,7 @@ testContextProfile();
 require("./focus");
 require("./inspect");
 require("./lint");
+require("./preservation");
 require("./consolidation");
 require("./achievement-ids");
 require("./portable");

@@ -32,7 +32,7 @@ python3 reference/cli/ocf.py inspect "$master" -level 3 -filter mhs-friday-2028
 | 1 | Programs, roles, tenure-wide groupings, credential details and talk titles |
 | 2 | Achievement statements, dated reflection labels, role summaries, team size, direct reports and tools |
 | 3 | Metrics, supporting facts, scope, individually selected reflection text and variant labels |
-| 4 | Selected wording, long accounts and supporting detail |
+| 4 | Selected wording, provenance, review notes, long accounts and supporting detail |
 
 Omitting the filter includes all branches through that depth. A filter keeps
 the selected branch and its ancestors. For records without IDs, use local
@@ -94,7 +94,7 @@ For a target role, check relevant evidence and cautions first. Use `@questions` 
 
 This is a private browsing aid. Any level may print sensitive material.
 The outline omits some sections, including compensation and contacts.
-Never infer export permission or a missing qualification from it.
+Never infer export permission or a missing qualification from it. A shared item is intended for an appropriate audience. Check permission separately for a public profile. When present, source and review details accompany selected wording and reflections.
 For machine-readable views with cautions and open questions use
 [focus](../context/README.md#browse-a-role-without-loading-every-story).
 

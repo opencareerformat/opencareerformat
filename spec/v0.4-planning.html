@@ -284,42 +284,25 @@
 
 <h2 id="where-might-v0-3-lose-information">Where might v0.3 lose information?</h2>
 
-<p>Use temporary fictional records or copies of Maria and Elena. Write down the expected answers before testing. Validate the complete file, then give a fresh reader only that file and a task. Repeat with selective retrieval. Compare the answers, what the reader had to guess and what the person had to enter twice. Check that a filtered copy reveals no private material.</p>
+<p>The <a href="../reference/experiments/README.md">preservation experiments</a> compared a reader with complete fictional records to one using selective retrieval. A fresh reader repeated the wording and teaching tasks after the inspector changed. The results guide our next decisions. They do not establish behavior across models.</p>
 
-<p>Keep a v0.3 convention when ordinary fields preserve the meaning and a second reader can recover it without special instructions. If only the view loses information, fix the tool. If readers need a hidden naming convention, duplicated accounts or a fictional role, document the smallest failing example for v0.4. Don't turn every successful experiment into a required workflow.</p>
+<table>
+<thead><tr><th>Trial</th><th>What survived</th><th>Decision</th></tr></thead>
+<tbody>
+<tr><td>Four accounts of Elena’s handoff</td><td>The original bullet, spoken account, adopted suggestion and later interpretation were distinguishable. Early inspection omitted authorship and approval details.</td><td>Keep v0.3 variants and reflections. Show provenance and review notes with selected wording. Check public permission separately.</td></tr>
+<tr><td>Growth in one role</td><td>Both readers distinguished zero from unknown and knew when second-line management was documented. Neither guessed when it began.</td><td>Keep related counts together in dated supporting facts under an existing responsibility. Preserve a later explanation separately. Revisit grouping if a real case needs structured comparisons across observations.</td></tr>
+<tr><td>Teaching stories</td><td>A reader recognized two tellings of one lesson and a different lesson based on the same three experiences. The grouping was inferred from wording and purpose.</td><td>Use private talking points across employers. Reconsider only if the distinction repeatedly gets lost.</td></tr>
+<tr><td>Related claims</td><td>Readers inferred the connection between Elena’s reflection and her handoff achievement. A changed number flagged related wording without rewriting it.</td><td>Test simple explicit links for reliable retrieval and preserve independent cautions.</td></tr>
+</tbody>
+</table>
 
-<h3 id="1-four-versions-of-the-same-experience">1. Four versions of the same experience</h3>
+<h3 id="changes-to-test-in-v0-4">Changes to test in v0.4</h3>
 
-<p>Use one of Elena's handoff responsibilities in a test copy. Give it four distinct accounts.</p>
+<p>The <a href="../reference/experiments/draft.js">isolated draft</a> adds summary variants, simple item links and multiple sources for a supporting fact. It also exercises selected maintenance changes below. Ten v0.3 examples passed after trial conversion. This is a prototype, with no change to published files or validation rules.</p>
 
-<ol>
-<li>Her original resume bullet, written at the time.</li>
-<li>Her explanation in conversation years later.</li>
-<li>An assistant's wording that she chose to adopt for one application.</li>
-<li>Her own later explanation of why she changed her practice.</li>
-</ol>
+<p>One question remains especially important. Does <code>supportingItemIds</code> make sense on a caution about a claim, where the relationship can limit rather than support the claim? Test whether readers follow the qualification before introducing a new vocabulary.</p>
 
-<p>Try <code>narrativeVariants</code>, private reflections, source references and provenance. Ask the reader to quote her original words, identify the adopted line and prepare an interview answer using her later perspective. Change the audience. Can the reader distinguish authorship, adoption and permission to reuse without a transcript? Keep all four only because the person valued each one.</p>
-
-<h3 id="2-growth-without-a-promotion">2. Growth without a promotion</h3>
-
-<p>Use three observations during one position. Record team size and direct reports together each time, adding a lead's reporting responsibilities only when known. Include an explicit zero and one unknown count. Compare dated <code>supportingFacts</code> under a genuine responsibility with dated reflections. Include one later account tying the observations together.</p>
-
-<p>Ask for the position at each date, a short explanation of growth and the exact date second-line management began. The last answer should stay unknown unless supplied. Check whether the reader can correct one count without changing another period. Consider a dated group of facts in v0.4 if keeping the observations together otherwise requires repeating dates, parsing ambiguous prose or inventing an achievement.</p>
-
-<h3 id="3-one-teaching-story-two-purposes">3. One teaching story, two purposes</h3>
-
-<p>Try two private <code>talkingPoints</code> with different <code>uses</code> and the same three supporting items across employers. Ask for a telling that defuses blame, then one that helps a manager design incentives. Can the reader find the shared lesson and choose the right telling? Try a second, different lesson drawn from the same evidence. Shared links alone cannot prove two tellings belong together. Consider a story with its own variants only if this distinction gets lost.</p>
-
-<h3 id="4-connections-and-corrections">4. Connections and corrections</h3>
-
-<p>Trace Elena's handoff reflection to her achievement and back. Separately, settle the duration of a management claim while leaving independent cautions intact. Try existing IDs, provenance and review notes, then compare the proposed simple links. Correct one number and identify affected wording for review without changing historical submissions. Test one fact supported by several documents and remove a private source from a shared copy.</p>
-
-<h3 id="5-retrieval-and-advisory-checks">5. Retrieval and advisory checks</h3>
-
-<p>A small v0.3 trial validated separate records for the four accounts, dated facts and cross-employer talking points. That establishes structural fit only. In the trial, <code>inspect</code> omitted talking points from the overview and printed supporting facts without their dates. Test discoverability of standalone manual notes too. Show enough to select the relevant item without expanding every private account.</p>
-
-<p>Build a separate, deterministic, read-only lint command for v0.3. Start with impossible dates, missing months, reversed ranges, empty required text and empty award objects. Report missing achievement IDs separately as optional maintenance. Return stable rule names and locations. Include valid leap days, overlapping partial dates and absent optional details as controls. Run against the example corpus and review false positives before proposing stricter validation. Warnings must leave v0.3 validity unchanged.</p>
+<p>The <a href="../reference/cli/README.md#advisory-checks-for-v03">v0.3 lint command</a> reports advisory findings separately from validation. The ten examples produced 32 optional achievement ID reminders across files, including repeated revisions, and no other warnings. Use a wider sample before tightening validation.</p>
 
 <h2 id="schema-maintenance">Schema maintenance</h2>
 
