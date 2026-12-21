@@ -6,7 +6,13 @@ OCF is an open schema for preserving career memory, curating it for a purpose, a
 
 ## Storage and interchange
 
-OCF defines the structure of an OCF document. Applications are free to choose their own internal storage, authoring and presentation models. An application can support OCF through import, export or both.
+OCF defines the structure of an OCF document. Applications choose their own storage, authoring and presentation models. They can offer any of three capabilities, alone or in combination.
+
+- **Produce OCF.** Generate an OCF from career information maintained elsewhere. A tool can offer this export without importing OCF files.
+- **Consume OCF.** Read the parts of an OCF relevant to a task, such as preparing interview questions, and leave the file unchanged.
+- **Modify and return OCF.** Edit an existing OCF and return a revision. A tool that helps someone refine one story should preserve the rest of the record, including fields it doesn't understand.
+
+Tell people which capabilities you support. A round trip matters when someone expects to get an editable OCF back.
 
 When generating an OCF, preserve the richness of the original material wherever possible, including the person's wording, variations, context, provenance and review decisions. Make any limitations of the conversion clear.
 
@@ -194,8 +200,7 @@ After visibility filtering, prune references and registries that no longer have 
 - Validate against the file's declared `$schema` or `schemaVersion` when possible, not a hardcoded older version.
 - If a file declares a newer schema version that the tool does not understand, warn and preserve rather than silently dropping fields. Prefer read-only review or an explicit migration flow over rewriting unknown newer structures.
 - Unknown object keys should be preserved when possible.
-- Unknown `extensions` namespaces must not be deleted on round-trip.
-- Round-trip editors should preserve unknown extension namespaces. A generic filtered projection cannot determine whether their arbitrary payload belongs with a recipient, so it should exclude a namespace that lacks explicit valid visibility. Even explicitly permitted extension content remains opaque and requires an extension-aware curator or user review.
+- Round-trip editors must preserve unknown `extensions` namespaces. A generic filtered projection cannot determine whether their arbitrary payload belongs with a recipient, so it should exclude a namespace that lacks explicit valid visibility. Even explicitly permitted extension content remains opaque and requires an extension-aware curator or user review.
 - Stable item IDs should survive edits.
 - Tools creating content from imports, inference, or unreviewed source material should assign an explicit conservative `visibility` rather than relying on the schema default for ordinary reviewed material.
 - The candidate decides what to preserve. Reconcile newer evidence with the saved master before applying approved changes.

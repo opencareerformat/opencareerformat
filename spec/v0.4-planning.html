@@ -366,9 +366,15 @@
 
 <p><strong>Can I maintain this record over decades?</strong> Even if a model retrieves exactly what it needs, someone still has to edit the prose, review changes in version control and reconcile concurrent edits. A single portable file can be generated from several working files. Someone starting with a pile of old resumes should be able to organize them as they go. Someone who has already organized the material should be able to carry that work forward.</p>
 
-<p>Try a round trip with fictional material. Export a working collection to OCF. Have a second tool add a new version of a story to the OCF while the person edits the original collection. Bring the changes back together and export again. Can the reviewer see what changed, keep both sets of edits and spot a conflict when both writers changed the same fact? Check that stable IDs, source links, the person’s wording, privacy choices and review decisions survive.</p>
-
 <p>The contributor also used private cautions marked <code>needs-review</code> to block contested claims. That blocking rule belongs to their workflow. Test whether a second tool can tell which claim to withhold and why. A review state on a caution alone cannot identify the affected claim.</p>
+
+<h3 id="what-should-survive-an-exchange">What should survive an exchange?</h3>
+
+<p>Keep three <a href="./implementer-quick-reference.html#storage-and-interchange">implementation capabilities</a> independent. A tool can <strong>produce OCF</strong>, <strong>consume OCF</strong>, or <strong>modify and return OCF</strong>. The contributor's YAML collection illustrates the first. Generating a portable record may be the whole goal.</p>
+
+<p>Let implementers choose their use cases. For v0.4, ask what information the format needs to carry so each tool can do the part it offers.</p>
+
+<p>For tools that offer a round trip, try one small edit to a fictional record. Add another telling of a story and compare the returned OCF with the exact copy sent. Did the original words, IDs, source links, privacy choices and review decisions survive? If the person also edited their own copy, can a reviewer distinguish those changes from the tool's contribution? Leave reconciliation and synchronization to the tools involved.</p>
 
 <h2 id="where-might-v0-3-lose-information">Where might v0.3 lose information?</h2>
 
