@@ -2,11 +2,13 @@
 
 This is the compact tool-builder view of Open Career Format. Read `design-guide.md` for intent, `schema-field-guide.md` for field-level examples, and `usage-patterns.md` for file roles and workflow patterns.
 
-OCF is an open schema for preserving career memory, curating it for a purpose, and exporting it into other formats. A partial, honest OCF is better than a complete-looking file full of invented certainty.
+**OCF is both an idea and a structure for preserving career memory.** That memory includes a person's history and their narratives about it. What happened? How do they explain it in their own words? Why did it matter to them?
 
 ## Storage and interchange
 
-OCF defines the structure of an OCF document. Applications choose their own storage, authoring and presentation models. They can offer any of three capabilities, alone or in combination.
+That's how we think about interoperability. When someone exports their career history from one tool and imports it into another, can they still recognize their own account of the work?
+
+Applications choose their own storage, authoring and presentation models. They can offer any of three capabilities, alone or in combination.
 
 - **Produce OCF.** Generate an OCF from career information maintained elsewhere. A tool can offer this export without importing OCF files.
 - **Consume OCF.** Read the parts of an OCF relevant to a task, such as preparing interview questions, and leave the file unchanged.
@@ -14,7 +16,7 @@ OCF defines the structure of an OCF document. Applications choose their own stor
 
 Tell people which capabilities you support. A round trip matters when someone expects to get an editable OCF back.
 
-When generating an OCF, preserve the richness of the original material wherever possible, including the person's wording, variations, context, provenance and review decisions. Make any limitations of the conversion clear.
+When importing or exporting, preserve the person's wording, variations, context, provenance and review decisions wherever possible. Make any limitations of the conversion clear. A partial, honest OCF is better than a complete-looking file full of invented certainty.
 
 ## Prompts and Skills
 
