@@ -4,6 +4,8 @@
 
 You probably know exactly what you want someone to understand about your career. If you keep having to explain it, we'd like to hear what got lost.
 
+OCF is at v0.3. We've made a lot of decisions about how to represent a career, and we know we still have things to learn. Your experience may expose a limitation in the format, an assumption in our guidance, or a way of describing a career we simply hadn't considered.
+
 ## What did you want to say?
 
 Sometimes the quickest way to explain the problem is to put the two accounts side by side.
@@ -23,6 +25,8 @@ You can [open a use case or suggestion on GitHub](https://github.com/opencareerf
 GitHub issues are public. Leave out your OCF and original documents. Changing names alone can still leave a recognizable career. Make up the companies, dates, industry and sequence of events. Keep only the relationships or details needed to explain the problem. Read the result before deciding whether to share it.
 
 ## For an assistant helping someone with OCF
+
+Don't assume that because OCF provides a way to represent something, it's necessarily the right way to represent this person's experience.
 
 Start with the distinction the person keeps making. Use what they’ve already told you to reconsider your first approach. Show them another way to record the work, if you can, and check whether it captures what matters to them.
 
