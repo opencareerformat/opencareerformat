@@ -85,3 +85,19 @@ Try the other [fixtures](relationships.js) by substituting these names and IDs.
 | `growth` | `service` | A growth narrative and three nested observations |
 
 The draft follows the schema index's local ID definitions. A newly supported link requires the referring item to have an ID. Existing v0.3 talking points and positioning variants may still refer to other items without their own IDs. File IDs, taxonomy codes and organization registry keys remain separate. The inspector reads the supplied copy and never searches other files or guesses connections from similar wording.
+
+### Withheld dates
+
+Run `node reference/test/withheld-dates.js` to reproduce the [five-case trial](../test/withheld-dates.js). Each entry is visible and its range is private.
+
+| Entry | Other way to satisfy the v0.3 requirement |
+| --- | --- |
+| Position | None |
+| Compensation history | `year` |
+| Sales performance | `period` |
+| Book of business | `year` or `period` |
+| Media appearance | `date` |
+
+Without those alternatives, v0.3 filtering leaves five validation failures. The experimental copy uses `"dateRange": { "withheld": true }` for each. Both shared and public copies validate. The marker survives further filtering and is valid even in an imported master. The same rule covers optional ranges such as education dates.
+
+The test passes the filtered record to JSON Resume, LinkedIn and RenderCV. Each keeps the director role and omits its dates, even with a visible employer date range. The marker carries no explanation into the rendered output. The test also checks that independent date fields remain intact. Withholding a range alone cannot redact a year repeated elsewhere.

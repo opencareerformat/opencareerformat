@@ -21,7 +21,10 @@ function filterForUse(value, mode = "shared", options = {}) {
 }
 
 function filterByVisibility(value, mode = "shared", options = {}) {
-  const filtered = filterValue(value, [], mode, options.forUse);
+  const filtered = filterValue(value, [], {
+    mode, forUse: options.forUse,
+    withholdDates: value?.schemaVersion === "0.4" && value.$schema === "urn:ocf:experimental:0.4",
+  });
   if (filtered === OMIT) return undefined;
   if (!options.preserveFilteredReferences) {
     pruneFilteredReferences(filtered, collectTargets(value), collectTargets(filtered));
@@ -68,19 +71,23 @@ function collectExtensionNamespaces(value, namespaces) {
   }
 }
 
-function filterValue(value, segments, mode, forUse, opaqueNamespaceAllowed = false) {
+function filterValue(value, segments, policy, opaqueNamespaceAllowed = false) {
   if (Array.isArray(value)) {
     return value
-      .map((item) => filterValue(item, [...segments, "*"], mode, forUse, opaqueNamespaceAllowed))
+      .map((item) => filterValue(item, [...segments, "*"], policy, opaqueNamespaceAllowed))
       .filter((item) => item !== OMIT);
   }
 
   if (!value || typeof value !== "object") return value;
 
-  if (forUse && segments.at(-1) === "*" && !opaqueNamespaceAllowed && !isReusable(value)) return OMIT;
+  if (policy.forUse && segments.at(-1) === "*" && !opaqueNamespaceAllowed && !isReusable(value)) return OMIT;
   const visibility = resolvedVisibility(value, segments);
-  if (visibility === "private") return OMIT;
-  if (mode === "public" && visibility && visibility !== "public") return OMIT;
+  const hidden = visibility === "private" || (policy.mode === "public" && visibility && visibility !== "public");
+  // Only a retained parent can reach this point. Never mark an absent range
+  // or interpret a vendor payload as an OCF date. Keep earlier omissions stable.
+  if (policy.withholdDates && segments.at(-1) === "dateRange" && defaultByPath.has(segments.join(".")) &&
+      (hidden || value.withheld === true)) return { withheld: true };
+  if (hidden) return OMIT;
   const allowsOpaquePayload = opaqueNamespaceAllowed || isExplicitlyVisibleExtensionNamespace(value, segments);
   if (visibility === undefined && !allowsOpaquePayload && !isStructuralPath(segments)) return OMIT;
 
@@ -91,7 +98,7 @@ function filterValue(value, segments, mode, forUse, opaqueNamespaceAllowed = fal
     if (!segments.length && key === "organizations") continue;
     if (segments.length === 2 && segments[1] === "*" &&
         (key === "organizationRef" || key === "domainAtTime")) continue;
-    const filtered = filterValue(item, [...segments, key], mode, forUse, allowsOpaquePayload);
+    const filtered = filterValue(item, [...segments, key], policy, allowsOpaquePayload);
     if (filtered !== OMIT) result[key] = filtered;
   }
   return result;

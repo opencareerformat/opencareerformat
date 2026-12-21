@@ -44,6 +44,7 @@ require("./inspect");
 require("./related");
 require("./lint");
 require("./preservation");
+require("./withheld-dates");
 require("./consolidation");
 require("./achievement-ids");
 require("./portable");

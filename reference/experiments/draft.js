@@ -71,6 +71,14 @@ calendar.additionalProperties = present.additionalProperties = false;
 calendar.dependentRequired = { day: ["month"] };
 defs.partialDate = calendar;
 defs.dateRange.properties.end = { oneOf: [{ $ref: "#/$defs/partialDate" }, present] };
+// A deliberate omission is a complete alternative to a range, in any file role.
+defs.dateRange = {
+  oneOf: [defs.dateRange, {
+    type: "object", required: ["withheld"], additionalProperties: false,
+    properties: { withheld: { const: true } },
+    description: "Dates deliberately withheld from this copy. Omit them when rendering.",
+  }],
+};
 for (const field of [root.person.properties.name.properties.renderAs, defs.achievement.properties.statement,
   defs.position.properties.title, defs.experienceEntry.properties.name]) field.pattern = "\\S";
 root.awards.items.minProperties = 1;
