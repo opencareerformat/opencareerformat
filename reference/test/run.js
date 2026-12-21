@@ -45,7 +45,10 @@ require("./preservation");
 require("./consolidation");
 require("./achievement-ids");
 require("./portable");
-console.log("reference behavior tests: PASS");
+require("./review-decisions")().then(() => console.log("reference behavior tests: PASS")).catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
 
 function testPrivateDefaults() {
   const source = {

@@ -109,6 +109,8 @@ Curators should:
 - Label reduced files as `candidate-curated` or `export-ready`, not `candidate-master`. A subset may discover improvements for the master, but those should be proposed back with provenance rather than replacing the master.
 - Treat `reviewStatus` as local to the item that carries it. It covers that item's direct content, but does not propagate across references, lineage, parent-child relationships, or variants, and does not override a nested record's own status.
 - Interpret `user-confirmed` as the person's acceptance of the material, not independent corroboration or proof.
+- Record confirmation where it belongs. Confirming a headcount on a supporting fact leaves the proposed wording of an achievement open for review. Use `reviewNote` when the scope of acceptance would otherwise be unclear.
+- Exclude `do-not-use` and `superseded` items from selection and export, even when public. Leave the source record intact. When selecting a variant, retain its own provenance and review details. If the text changes again, do not transfer approval of the old wording to the rewrite.
 
 Exporters should:
 

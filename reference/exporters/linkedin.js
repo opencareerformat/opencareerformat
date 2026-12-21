@@ -15,11 +15,11 @@ const {
   serviceForVolunteerSection,
   visibleItems,
   writeOutput,
-  filterByVisibility,
+  filterForUse,
 } = require("./lib/ocf");
 
 function toLinkedInBundle(doc) {
-  doc = filterByVisibility(doc, "public");
+  doc = filterForUse(doc, "public");
   const person = doc.person || {};
   const lines = [];
 
@@ -147,7 +147,7 @@ function printExportSummary(doc, bundle, outputPath) {
   console.error(`Wrote LinkedIn paste bundle: ${outputPath}`);
   console.error(`Sections exported: ${sectionCount}`);
   console.error(`Bullets exported: ${bulletCount}`);
-  const visible = filterByVisibility(doc, "public");
+  const visible = filterForUse(doc, "public");
   const omittedService = serviceForVolunteerSection(visible).omitted.length;
   if (omittedService) {
     console.error(`Warning: skipped ${omittedService} visible service ${omittedService === 1 ? "entry" : "entries"}; only service.kind \"volunteer\" maps automatically to LinkedIn Volunteer Experience.`);

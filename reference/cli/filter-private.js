@@ -3,7 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 const { spawnSync } = require("child_process");
-const { filterByVisibility, unknownExtensionWarning } = require("../lib/visibility");
+const { filterForUse, unknownExtensionWarning } = require("../lib/visibility");
 
 const inputPath = process.argv[2];
 if (!inputPath) {
@@ -21,7 +21,7 @@ if (validation.status !== 0) {
 }
 
 const document = JSON.parse(fs.readFileSync(inputPath, "utf8"));
-const filtered = filterByVisibility(document, "shared");
+const filtered = filterForUse(document, "shared");
 const sourceMeta = document.meta || {};
 filtered.meta = pruneUndefined({
   fileRole: "candidate-curated",
@@ -30,7 +30,7 @@ filtered.meta = pruneUndefined({
   source: { kind: "converted" },
   parentFileId: sourceMeta.id,
   parentVersion: sourceMeta.version,
-  lineageNotes: "Derived by schema-aware visibility filtering. Private items and unknown extension namespaces without explicit valid visibility were excluded; review retained content before sharing.",
+  lineageNotes: "Derived by schema-aware visibility filtering. Excluded private, do-not-use and superseded items and extension namespaces without explicit valid visibility. Review retained content before sharing.",
 });
 const extensionWarning = unknownExtensionWarning(document);
 if (extensionWarning) console.error(extensionWarning);

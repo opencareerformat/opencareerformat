@@ -7,7 +7,7 @@ const {
   readOcf,
   visibleItems,
   writeOutput,
-  filterByVisibility,
+  filterForUse,
 } = require("./lib/ocf");
 
 const SUPPORTED_SOCIAL_NETWORKS = new Map([
@@ -34,7 +34,7 @@ function toRenderCv(source) {
   const report = { errors: [], warnings: [], counts: {} };
   checkExportReadiness(source, report);
 
-  const doc = filterByVisibility(source, "shared");
+  const doc = filterForUse(source, "shared");
   reportLosses(source, doc, report);
   checkRendererMarkup(doc, report);
   const person = doc.person || {};

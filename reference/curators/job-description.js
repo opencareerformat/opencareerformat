@@ -3,7 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
-const { filterByVisibility, resolvedVisibility } = require("../lib/visibility");
+const { filterForUse, resolvedVisibility } = require("../lib/visibility");
 
 const CURRENT_SCHEMA = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../spec/schema.json"), "utf8"));
 const CURRENT_SCHEMA_VERSION = CURRENT_SCHEMA.properties?.schemaVersion?.const;
@@ -17,7 +17,7 @@ function curateForJob(doc, jobText, options = {}) {
   const visibilityMode = options.visibilityMode || "shared";
   // The curated child carries parent lineage, so opaque references may still
   // resolve in the parent even when the referenced private item is not copied.
-  doc = filterByVisibility(doc, visibilityMode, { preserveFilteredReferences: true });
+  doc = filterForUse(doc, visibilityMode, { preserveFilteredReferences: true });
   const terms = importantTerms(jobText);
   const now = new Date().toISOString().slice(0, 10);
   const selectedExperience = selectExperience(doc, terms);

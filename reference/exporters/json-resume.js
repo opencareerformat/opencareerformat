@@ -16,11 +16,11 @@ const {
   serviceForVolunteerSection,
   visibleItems,
   writeOutput,
-  filterByVisibility,
+  filterForUse,
 } = require("./lib/ocf");
 
 function toJsonResume(doc) {
-  doc = filterByVisibility(doc, "shared");
+  doc = filterForUse(doc, "shared");
   const person = doc.person || {};
   const basics = {
     name: person.name?.renderAs,
@@ -182,7 +182,7 @@ function printExportSummary(doc, exported, outputPath) {
   console.error(`Skills exported: ${(exported.skills || []).length}`);
   console.error(`Projects exported: ${(exported.projects || []).length}`);
   console.error(`Volunteer entries exported: ${(exported.volunteer || []).length}`);
-  const visible = filterByVisibility(doc, "shared");
+  const visible = filterForUse(doc, "shared");
   const omittedService = serviceForVolunteerSection(visible).omitted.length;
   if (omittedService) {
     console.error(`Warning: skipped ${omittedService} visible service ${omittedService === 1 ? "entry" : "entries"}; only service.kind \"volunteer\" maps automatically to JSON Resume volunteer.`);

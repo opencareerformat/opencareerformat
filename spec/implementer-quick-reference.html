@@ -305,6 +305,8 @@
 <li>Label reduced files as <code>candidate-curated</code> or <code>export-ready</code>, not <code>candidate-master</code>. A subset may discover improvements for the master, but those should be proposed back with provenance rather than replacing the master.</li>
 <li>Treat <code>reviewStatus</code> as local to the item that carries it. It covers that item's direct content, but does not propagate across references, lineage, parent-child relationships, or variants, and does not override a nested record's own status.</li>
 <li>Interpret <code>user-confirmed</code> as the person's acceptance of the material, not independent corroboration or proof.</li>
+<li>Record confirmation where it belongs. Confirming a headcount on a supporting fact leaves the proposed wording of an achievement open for review. Use <code>reviewNote</code> when the scope of acceptance would otherwise be unclear.</li>
+<li>Exclude <code>do-not-use</code> and <code>superseded</code> items from selection and export, even when public. Leave the source record intact. When selecting a variant, retain its own provenance and review details. If the text changes again, do not transfer approval of the old wording to the rewrite.</li>
 </ul>
 
 <p>Exporters should:</p>

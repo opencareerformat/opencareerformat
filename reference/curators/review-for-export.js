@@ -4,7 +4,7 @@ const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 const readline = require("readline/promises");
-const { filterByVisibility } = require("../lib/visibility");
+const { filterForUse, isReusable } = require("../lib/visibility");
 const validateStandalone = require("../validator/standalone.cjs");
 const { validateSemantic } = require("../validator/semantic");
 
@@ -28,7 +28,7 @@ async function reviewForExport(source, ask, options = {}) {
   }
   await confirmOpenQuestions(source.openQuestions || [], ask);
 
-  const filtered = filterByVisibility(source, "shared", {
+  const filtered = filterForUse(source, "shared", {
     preserveFilteredReferences: true,
   });
   const today = options.today || new Date().toISOString().slice(0, 10);
@@ -73,7 +73,7 @@ async function reviewForExport(source, ask, options = {}) {
 }
 
 async function confirmOpenQuestions(questions, ask) {
-  const active = questions.filter((item) => !["do-not-use", "superseded"].includes(item.reviewStatus));
+  const active = questions.filter(isReusable);
   for (const item of active) {
     const resolved = await yesNo(ask, `Open question: ${item.question}\nHas this been resolved in the curated content or intentionally excluded?`, false);
     if (!resolved) {
@@ -106,7 +106,15 @@ async function reviewExperience(entries, ask) {
         const statement = achievement.statement || achievement.shortStatement || "(no statement)";
         if (!await yesNo(ask, `Include achievement: ${statement}`, true)) continue;
         const selected = await resolveNarrativeVariant(structuredClone(achievement), ask);
-        selected.statement = await editText(ask, "Final achievement wording", selected.statement, true);
+        const wording = await editText(ask, "Final achievement wording", selected.statement, true);
+        if (wording !== selected.statement) {
+          // A local rewrite isn't the wording previously reviewed or attributed.
+          const sourceItemId = selected.provenance?.selectedVariantId || selected.id;
+          selected.visibility = "shared";
+          replaceWording(selected, { statement: wording, provenance: {
+            source: "curated", operation: "edited-for-export", sourceItemId,
+          } });
+        }
         copy.achievements.push(selected);
       }
       positions.push(copy);
@@ -134,39 +142,65 @@ async function resolveVariants(value, ask) {
   if (!value || typeof value !== "object") return value;
 
   const copy = { ...value };
-  if (Array.isArray(copy.titleVariants) && copy.titleVariants.length) {
-    const choices = [copy.title, ...copy.titleVariants.map((item) => item.title)].filter(Boolean);
-    copy.title = await choose(ask, "Choose final title", choices);
+  if (Array.isArray(copy.titleVariants)) {
+    const choices = [copy, ...copy.titleVariants];
+    const selected = await choose(ask, "Choose final title", choices, choice => choice.title);
+    if (selected !== copy) {
+      const { title, id, ...details } = selected;
+      copy.title = title;
+      restrictVisibility(copy, selected);
+      // The position's own provenance describes more than its display title.
+      copy.provenance = { ...copy.provenance, selectedTitle: { ...details, visibility: copy.visibility || "shared", sourceItemId: id } };
+    }
     delete copy.titleVariants;
   }
-  if (Array.isArray(copy.narrativeVariants) && copy.narrativeVariants.length) {
-    Object.assign(copy, await resolveNarrativeVariant(copy, ask));
-  }
+  if (Array.isArray(copy.narrativeVariants)) await resolveNarrativeVariant(copy, ask);
 
-  for (const [key, item] of Object.entries(copy)) copy[key] = await resolveVariants(item, ask);
+  for (const [key, item] of Object.entries(copy)) {
+    if (key !== "provenance" && key !== "extensions") copy[key] = await resolveVariants(item, ask);
+  }
   return copy;
 }
 
+function restrictVisibility(item, variant) {
+  // Both default to shared. Private choices were removed before review.
+  if (variant.visibility !== "public") item.visibility = "shared";
+}
+
+function replaceWording(item, variant) {
+  item.statement = variant.statement;
+  // Keep the achievement ID and factual evidence. Replace only wording metadata.
+  for (const key of ["shortStatement", "longform", "audiences", "reviewStatus", "reviewNote",
+    "reviewedBy", "reviewedDate", "supersededById"]) {
+    if (variant[key] === undefined) delete item[key];
+    else item[key] = variant[key];
+  }
+  const provenance = { ...variant.provenance };
+  if (variant.id) provenance.selectedVariantId = variant.id;
+  if (variant.sourceArtifactId) provenance.sourceArtifactId = variant.sourceArtifactId;
+  if (variant.sourceArtifact) provenance.sourceArtifact = variant.sourceArtifact;
+  if (Object.keys(provenance).length) item.provenance = provenance;
+  else delete item.provenance;
+}
+
 async function resolveNarrativeVariant(item, ask) {
-  const choices = [
-    item.statement ? { label: "Canonical", statement: item.statement } : null,
-    ...(item.narrativeVariants || [])
-      .filter((variant) => variant.statement)
-      .map((variant) => ({ label: variant.label || "Variant", statement: variant.statement })),
-  ].filter(Boolean);
-  if (choices.length > 1) {
-    const selected = await choose(ask, "Choose final achievement wording", choices.map((choice) => `${choice.label}: ${choice.statement}`));
-    const index = choices.findIndex((choice) => `${choice.label}: ${choice.statement}` === selected);
-    item.statement = choices[index].statement;
+  const choices = [item, ...(item.narrativeVariants || []).filter(variant => variant.statement)];
+  const selected = await choose(ask, "Choose final achievement wording", choices, choice =>
+    (choice === item ? "Canonical" : choice.label || "Variant") + ": " + choice.statement);
+  if (selected !== item) {
+    restrictVisibility(item, selected);
+    replaceWording(item, selected);
   }
   delete item.narrativeVariants;
   return item;
 }
 
-async function choose(ask, label, choices) {
-  if (!choices.length) return undefined;
+async function choose(ask, label, choices, describe) {
   if (choices.length === 1) return choices[0];
-  const menu = choices.map((choice, index) => `  ${index + 1}. ${choice}`).join("\n");
+  const menu = choices.map((choice, index) => {
+    const details = [choice.id, choice.reviewStatus, choice.reviewNote].filter(Boolean).join(" — ");
+    return `  ${index + 1}. ${describe(choice)}${details ? " [" + details + "]" : ""}`;
+  }).join("\n");
   while (true) {
     const answer = String(await ask(`${label}:\n${menu}\nChoose 1-${choices.length} [1]: `)).trim();
     if (!answer) return choices[0];

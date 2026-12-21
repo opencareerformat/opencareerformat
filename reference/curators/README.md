@@ -50,6 +50,8 @@ The terminal session asks the user to:
 - approve final achievement wording;
 - confirm before writing a new file.
 
+Both curation steps skip `do-not-use` and `superseded` items before ranking or offering choices. Choosing an achievement variant keeps the achievement ID and evidence. Its wording takes the variant’s provenance and review details, including the variant ID in `provenance.selectedVariantId` when available. An edited line starts with fresh curation provenance and no inherited approval. A selected title’s basis and review details stay under `provenance.selectedTitle` on the position. These provenance keys are local conventions for the reference tool.
+
 The tool does not edit or overwrite the candidate-curated input. It creates a new `export-ready` child with lineage, removes unselected content and resolved variants, promotes explicitly selected contacts to `shared` in the recipient-specific child, and validates the result before writing it. If an open question is not actually resolved, the session stops so the curated content can be corrected instead of recording an answer in an unrelated field.
 
 This is a local terminal proof of the review state transition, not a complete conversational career coach. A richer model-backed curator could ask better follow-up questions and propose edits, while preserving the same reviewed handoff boundary.

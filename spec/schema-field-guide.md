@@ -706,6 +706,8 @@ If the user engages, follow their energy with one question at a time. If they an
 
 ## Corrections And Pushback
 
+“Yes, I managed six people” confirms a fact. “I’d never say I transformed the department” tells you how the person feels about a proposed description. Mark the supporting fact as `user-confirmed` and invite their own account. If they want to keep a draft, give it its own review status. A short `reviewNote` can clarify what they accepted when the distinction matters. There is no need to keep every rejected suggestion.
+
 Disagreement with a tool can produce durable career memory. When the user corrects, rejects, narrows, or reframes a suggestion, listen to the explanation rather than treating it as a request for another rewrite. Preserve the user's wording and ask whether future tools should remember what the conversation revealed.
 
 Store the lesson according to what it means. A factual correction updates the relevant canonical field. A rejected overclaim or framing can become a `caution`. Authentic replacement language may improve `voice` guidance or become a reviewed narrative or positioning variant. A broader insight may belong in a reflection or evidence-backed talking point. Do not save every objection automatically; distinguish a one-draft preference from durable career memory, and save it only with the user's approval.

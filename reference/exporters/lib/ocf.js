@@ -1,6 +1,6 @@
 const fs = require("fs");
 const path = require("path");
-const { filterByVisibility } = require("../../lib/visibility");
+const { filterByVisibility, filterForUse, isReusable } = require("../../lib/visibility");
 
 function readOcf(filePath) {
   return JSON.parse(fs.readFileSync(filePath, "utf8"));
@@ -91,9 +91,9 @@ function collectAchievements(positionOrEntry) {
 
 function countUnresolvedVariants(value) {
   if (Array.isArray(value)) return value.reduce((count, item) => count + countUnresolvedVariants(item), 0);
-  if (!value || typeof value !== "object") return 0;
+  if (!value || typeof value !== "object" || !isReusable(value)) return 0;
   return Object.entries(value).reduce((count, [key, item]) => {
-    const own = (key === "titleVariants" || key === "narrativeVariants") && Array.isArray(item) ? item.length : 0;
+    const own = (key === "titleVariants" || key === "narrativeVariants") && Array.isArray(item) ? item.filter(isReusable).length : 0;
     return count + own + countUnresolvedVariants(item);
   }, 0);
 }
@@ -155,4 +155,5 @@ module.exports = {
   visibleItems,
   writeOutput,
   filterByVisibility,
+  filterForUse,
 };

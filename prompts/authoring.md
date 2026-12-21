@@ -87,6 +87,7 @@ For every claim in the source material:
 - Use `metrics` only when a metric is actually stated or confirmed.
 - Use `visibility` to keep private context out of future public outputs.
 - Leave unconfirmed claims unconfirmed. A review status can be enough.
+- “Yes, that happened” confirms the fact. If the person adds “I’d never say it that way,” invite their wording and keep the version they value. Mark only what they accepted as `user-confirmed`.
 - Use `cautions` when a claim, phrase, or framing should not be repeated.
 
 Never invent metrics, customer names, budgets, ranks, dates, seniority, reporting lines, causes, or outcomes.

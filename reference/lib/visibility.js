@@ -11,8 +11,17 @@ const idPathGroups = new Map(
   schemaIndex.idDefinitionPaths.map((item) => [item.segments.join("."), item.group]),
 );
 
+// Visibility-only copies can retain review history. Material selected for reuse cannot.
+function isReusable(item) {
+  return item?.reviewStatus !== "do-not-use" && item?.reviewStatus !== "superseded";
+}
+
+function filterForUse(value, mode = "shared", options = {}) {
+  return filterByVisibility(value, mode, { ...options, forUse: true });
+}
+
 function filterByVisibility(value, mode = "shared", options = {}) {
-  const filtered = filterValue(value, [], mode);
+  const filtered = filterValue(value, [], mode, options.forUse);
   if (filtered === OMIT) return undefined;
   if (!options.preserveFilteredReferences) {
     pruneFilteredReferences(filtered, collectTargets(value), collectTargets(filtered));
@@ -60,15 +69,16 @@ function collectExtensionNamespaces(value, namespaces) {
   }
 }
 
-function filterValue(value, segments, mode, opaqueNamespaceAllowed = false) {
+function filterValue(value, segments, mode, forUse, opaqueNamespaceAllowed = false) {
   if (Array.isArray(value)) {
     return value
-      .map((item) => filterValue(item, [...segments, "*"], mode, opaqueNamespaceAllowed))
+      .map((item) => filterValue(item, [...segments, "*"], mode, forUse, opaqueNamespaceAllowed))
       .filter((item) => item !== OMIT);
   }
 
   if (!value || typeof value !== "object") return value;
 
+  if (forUse && segments.at(-1) === "*" && !opaqueNamespaceAllowed && !isReusable(value)) return OMIT;
   const visibility = resolvedVisibility(value, segments);
   if (visibility === "private") return OMIT;
   if (mode === "public" && visibility && visibility !== "public") return OMIT;
@@ -77,7 +87,7 @@ function filterValue(value, segments, mode, opaqueNamespaceAllowed = false) {
 
   const result = {};
   for (const [key, item] of Object.entries(value)) {
-    const filtered = filterValue(item, [...segments, key], mode, allowsOpaquePayload);
+    const filtered = filterValue(item, [...segments, key], mode, forUse, allowsOpaquePayload);
     if (filtered !== OMIT) result[key] = filtered;
   }
   return result;
@@ -170,4 +180,4 @@ function isExplicitlyVisibleExtensionNamespace(value, segments) {
   return segments.length >= 2 && segments.at(-2) === "extensions" && VALID_VISIBILITY.has(value.visibility);
 }
 
-module.exports = { filterByVisibility, resolvedVisibility, unknownExtensionWarning };
+module.exports = { filterByVisibility, filterForUse, isReusable, resolvedVisibility, unknownExtensionWarning };
