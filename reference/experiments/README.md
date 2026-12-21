@@ -41,7 +41,7 @@ Two independent model sessions read the full and selective versions. A third use
 Run `node reference/experiments/draft.js` to print an experimental JSON Schema derived from the pinned v0.3 schema. It has a local experimental identifier. Use `validate` from that module for reference resolution, calendar validity and date ordering as well as structural checks. The ordinary validator remains pinned to published versions.
 
 - Headlines and summaries share positioning metadata. Each variant has one kind and the matching text. Several summaries can address the same audience.
-- Every durable item with a local ID can use `supportingItemIds`. The same ID list on a question or caution points to what it concerns. Whether this name communicates the distinction clearly remains open.
+- Every durable item with a local ID can use `supportingItemIds`. On a question or caution the list identifies what the entry concerns. The [director reading trial](../../spec/v0.4-planning.md#following-connections) found that both readers understood the distinction without separate relationship types.
 - Supporting facts use a list of source artifact IDs. Trial conversion wraps a single citation in a list. The draft filter removes citations to excluded sources and omits an empty list.
 - The prototype also tests date constraints, blank identity fields, empty awards and revised descriptions for file lineage, trust and taxonomy identifiers.
 

@@ -249,7 +249,11 @@
 
 <p>Allow any durable item with a local ID to use <code>supportingItemIds</code>. Record each connection once. A reflection can point back to an achievement, and a reader starting from the achievement can find the reflection. Keep existing v0.3 references valid. Leave the meaning of the connection to the surrounding words unless a concrete misunderstanding calls for more structure.</p>
 
-<p>The <a href="../reference/experiments/README.md#direct-connections">inspection prototype</a> follows one step in either direction. Run <code>inspect &lt;file&gt; -filter latest -related</code> on the fictional director's record. One dated observation cites two sources. A question about timing and a caution about team size both refer to it. Answering the question leaves the caution in place. The inspector distinguishes explicit links from the achievement that contains the observation.</p>
+<p><strong>Keep <code>supportingItemIds</code> for cautions and open questions.</strong> The link identifies what the entry concerns. Read the item type and wording to understand the connection. A caution can limit a claim, and a question can identify what remains unknown. Neither counts as corroboration simply because it links to the claim.</p>
+
+<p>Two independent model readers used only the <a href="../reference/experiments/README.md#direct-connections">inspection prototype</a>, starting with <code>inspect &lt;file&gt; -filter latest -related</code>. In December 2022 the fictional director had six direct reports, two of whom managed staff. The team of 24 included the director. Both readers recognized that the director managed managers by December, while the start date remained open.</p>
+
+<p>When the director identified September 2022 as the first time a direct report managed staff, both readers proposed adding a dated fact and resolving the timing question. Both kept the earlier observations and the caution against claiming 24 direct reports. Neither projected December's counts back to September. The relationship summaries were enough for this case. The trial tested interpretation, not automatic updates. Revisit typed links only if a concrete example shows why they are needed.</p>
 
 <p>Allow a supporting fact to cite several sources through <code>sourceArtifactIds</code>. Preserve the singular v0.3 reference on import and test migration to a one-element list. Check missing references and private sources in exports. Three documents repeating one estimate may all derive from the same account.</p>
 
@@ -419,8 +423,6 @@
 <h3 id="changes-to-test-in-v0-4">Changes to test in v0.4</h3>
 
 <p>The <a href="../reference/experiments/draft.js">isolated draft</a> adds summary variants, simple item links and multiple sources for a supporting fact. It also exercises selected maintenance changes below. Ten v0.3 examples passed after trial conversion. This is a prototype, with no change to published files or validation rules.</p>
-
-<p>One question remains especially important. Does <code>supportingItemIds</code> make sense on a caution about a claim, where the relationship can limit rather than support the claim? Test whether readers follow the qualification before introducing a new vocabulary.</p>
 
 <p>The <a href="../reference/cli/README.md#advisory-checks-for-v03">v0.3 lint command</a> reports advisory findings separately from validation. The ten examples produced 32 optional achievement ID reminders across files, including repeated revisions, and no other warnings. Use a wider sample before tightening validation.</p>
 
