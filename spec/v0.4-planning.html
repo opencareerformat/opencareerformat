@@ -223,7 +223,19 @@
 
 <h3 id="overlapping-roles">Overlapping roles</h3>
 
-<p>Someone can work at a school, teach there and study there during the same semester. Preserve the institution, each relationship, its dates and the work that belongs to it. Then try displaying the same record by institution, by date and by activity. If each view can be assembled from those facts, grouping them into career tracks is a display choice. Reconsider the data model only if a meaningful relationship disappears.</p>
+<p>Someone can work at a school, teach there and study there during the same semester. A tool can display those roles by institution, date or activity. The dates alone can't tell us how the person thinks about their career.</p>
+
+<h3 id="should-ocf-preserve-career-tracks">Should OCF preserve career tracks?</h3>
+
+<p>Imagine the <a href="./examples/consulting-company.html">consulting firm owner</a> explaining how they see their work.</p>
+
+<blockquote><p>I think of myself as having three careers. I run a business. I advise several companies, and what they ask me to do varies quite a bit. I also work as a fractional executive. At one company I still advise the founders even though I've handed the department over to someone else.</p></blockquote>
+
+<p>The same engagement belongs to two of those careers in the owner's account. Even if a tool can produce three excellent resumes, will the next tool know which experiences the person grouped together and why?</p>
+
+<p>Try recording each track in the person's words as a v0.3 talking point with <code>supportingItemIds</code>. Can another tool recover the person's groupings and distinguish them from themes an assistant suggested for a particular application? What, if anything, would a dedicated <code>careerTracks</code> field preserve that this approach loses?</p>
+
+<p><strong>We'd like your feedback.</strong> Do you think of yourself as having more than one career? Where do they overlap? If you gave your OCF to a new assistant, what would you want it to understand without having to explain it again? <a href="https://github.com/opencareerformat/opencareerformat/discussions">Join the discussion on GitHub</a> or <a href="./when-ocf-doesnt-fit.html">share a fictional example</a>.</p>
 
 <h3 id="recognizing-an-organization-across-sources">Recognizing an organization across sources</h3>
 
