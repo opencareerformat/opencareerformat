@@ -229,13 +229,17 @@
 
 <p>Imagine the <a href="./examples/consulting-company.html">consulting firm owner</a> explaining how they see their work.</p>
 
-<blockquote><p>I think of myself as having three careers. I run a business. I advise several companies, and what they ask me to do varies quite a bit. I also work as a fractional executive. At one company I still advise the founders even though I've handed the department over to someone else.</p>
+<blockquote><p>I think of my professional life in four parts. I run a business. I advise several companies, and what they ask me to do varies quite a bit. I also work as a fractional executive. At one company I still advise the founders even though I've handed the department over to someone else.</p>
 
-<p>I also serve on the board of the local chapter of a nonprofit association for operations professionals.</p></blockquote>
+<p>The fourth is my work on the board of the local chapter of a nonprofit association for operations professionals. I draw on all three of the others there.</p></blockquote>
 
-<p>The same engagement belongs to two of those careers in the owner's account. Where, if anywhere, does the board work fit? Even if a tool can produce three excellent resumes, will the next tool know which experiences the person grouped together and why?</p>
+<p>The owner counts one engagement in two tracks and treats board work as a fourth. In the <a href="./examples/emergency-services.html">emergency services example</a>, a nurse traces both nursing and search and rescue work back to volunteering as an EMT. Returning to the same fire company as a board member is a separate pursuit.</p>
 
-<p>Try recording each track in the person's words as a v0.3 talking point with <code>supportingItemIds</code>. Can another tool recover the person's groupings and distinguish them from themes an assistant suggested for a particular application? What, if anything, would a dedicated <code>careerTracks</code> field preserve that this approach loses?</p>
+<p>Can a reader starting from either track find the shared experience without duplicating it? Can they tell which duties ended, which qualifications the person kept and how the person sees their work today?</p>
+
+<p>Try a minimal <code>careerTracks</code> entry with a name, the person's account of how the work fits together and a list of existing item IDs. A track can point to a position, volunteer service or board appointment wherever it lives in the record. Several tracks can point to the same item. Let the person explain the connection in their own words.</p>
+
+<p>Compare that with the v0.3 nurse example, which uses talking points and <code>supportingItemIds</code>. Can another tool distinguish how the person groups their professional life from stories prepared for an interview? Is naming those groupings explicitly enough?</p>
 
 <p><strong>We'd like your feedback.</strong> Do you think of yourself as having more than one career? Where do they overlap? If you gave your OCF to a new assistant, what would you want it to understand without having to explain it again? <a href="https://github.com/opencareerformat/opencareerformat/discussions">Join the discussion on GitHub</a> or <a href="./when-ocf-doesnt-fit.html">share a fictional example</a>.</p>
 

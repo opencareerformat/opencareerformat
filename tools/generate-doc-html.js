@@ -107,6 +107,11 @@ const docs = [
     description: "A fictional OCF v0.3 modeling example about a consulting project and an interim executive appointment.",
   },
   {
+    source: "spec/examples/emergency-services.md",
+    title: "I still volunteer. I stopped taking ambulance shifts years ago.",
+    description: "A fictional OCF v0.3 modeling example about nursing, volunteer service, credentials and board membership.",
+  },
+  {
     source: "spec/examples/README.md",
     output: "spec/examples/index.html",
     title: "OCF Example Files",

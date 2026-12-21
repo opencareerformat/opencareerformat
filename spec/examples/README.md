@@ -16,7 +16,10 @@ The Maria set is intentionally frozen to OCF 0.3. Revision 6 contains unresolved
 
 ## Modeling examples
 
-A modeling example shows one choice about how to represent a situation. [I ran the department. My firm sent the invoices.](consulting-company.md) shows where a consultant and an assistant disagreed about two client engagements.
+A modeling example shows one choice about how to represent a situation.
+
+- [I ran the department. My firm sent the invoices.](consulting-company.md) A consultant explains why two client engagements belong in different places.
+- [I still volunteer. I stopped taking ambulance shifts years ago.](emergency-services.md) A nurse traces two paths back to the same volunteer role and explains where board service fits.
 
 [OCF didn't capture my career very well](../when-ocf-doesnt-fit.md) explains how to share a problem or a solution without sharing your career history.
 
