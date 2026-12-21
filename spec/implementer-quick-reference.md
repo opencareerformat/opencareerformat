@@ -4,6 +4,12 @@ This is the compact tool-builder view of Open Career Format. Read `design-guide.
 
 OCF is an open schema for preserving career memory, curating it for a purpose, and exporting it into other formats. A partial, honest OCF is better than a complete-looking file full of invented certainty.
 
+## Storage and interchange
+
+OCF defines the structure of an OCF document. Applications are free to choose their own internal storage, authoring and presentation models. An application can support OCF through import, export or both.
+
+When generating an OCF, preserve the richness of the original material wherever possible, including the person's wording, variations, context, provenance and review decisions. Make any limitations of the conversion clear.
+
 ## Prompts and Skills
 
 Prompts and skills are operating guidance, not schema. Prompts work anywhere a user can paste text. Skills package the same guidance for local agents that can route workflows and manage files: where the master lives, where backups go, where sources are stored, and where each application's outputs belong.

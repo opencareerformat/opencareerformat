@@ -10,6 +10,12 @@ A candidate-owned, portable file format for preserving career history and curati
 
 The candidate is the authority. The OCF is the record they have chosen to preserve. The file captures what the person knows at a point in time. They can [consolidate later conversations and corrections](spec/updating-an-ocf.md) whenever they choose.
 
+**OCF is an idea as much as it is a file format.**
+
+You can store your career history anywhere. We've designed OCF to help you capture, preserve and use that history in your own words and your own voice.
+
+Whether you use OCF as your system of record or for specific tasks is entirely up to you.
+
 ## Use OCF
 
 - **Put your career history into OCF:** start at [opencareerformat.org](https://opencareerformat.org/). Environments that support skills can use the [OCF Start skill](skills/ocf-start/SKILL.md); ordinary chat windows can use the [application bootstrap prompt](prompts/application-bootstrap.md).

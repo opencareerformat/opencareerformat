@@ -20,6 +20,10 @@ OCF does not define a first-class `meta.controller` field. The controller is usu
 
 A complete working copy of the candidate's own revision keeps the master's identity. A separate contribution prepared under another tool's control gets its own identity and points back to its parent. Resolve the [review copy's role and lineage](updating-an-ocf.md#review-copy-identity) before interpreting differences or adopting changes.
 
+## Maintaining your career history elsewhere
+
+You can maintain your career history elsewhere and generate an OCF whenever you want to use a particular tool, prompt or workflow. You decide where to keep any improvements that come out of that work.
+
 ## Candidate-Owned Master
 
 For changes to an existing master, follow [Propose and apply an OCF update](updating-an-ocf.md). It explains proposal review, revision identifiers, and application to the complete current file.
