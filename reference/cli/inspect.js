@@ -167,8 +167,17 @@ function outline(doc) {
     [c.issuer?.name || c.issuer, c.status].filter(Boolean).map(v => row(v, {}))));
   const service = (doc.service || []).map(s => row(s.organization, s,
     [row(dated(s.role || "Service", s), {}, (s.achievements || []).map(bullet))]));
+  const governance = (doc.governance || []).map(g => {
+    const title = g.roleTitle && g.roleTitle !== g.role ? g.roleTitle + " — " + g.role : g.role;
+    const details = (g.achievements || []).map(bullet);
+    if (g.committees?.length) details.push(row("Committees: " + g.committees.join(", "), {}));
+    if (g.context) details.push(row("Context: " + g.context, {}));
+    if (g.compensated != null) details.push(row("Compensated: " + (g.compensated ? "yes" : "no"), {}));
+    if (g.equity != null) details.push(row("Equity: " + (g.equity ? "yes" : "no"), {}));
+    return row(g.organization + " — Governance", g, [row(dated(title, g), {}, details)], "shared");
+  });
   const talks = (doc.speaking || []).map(t => row(t.event || "Speaking", t, [row(t.title, {})]));
-  return [...schools, ...employers, ...certificates, ...service, ...talks, ...sections(doc)];
+  return [...schools, ...employers, ...certificates, ...service, ...governance, ...talks, ...sections(doc)];
 }
 
 function inspect(tree, args, previous = []) {

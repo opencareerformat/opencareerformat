@@ -39,6 +39,29 @@ assert.equal(wrapper.status, 0, wrapper.stderr);
 assert.equal(wrapper.stdout, view(1, "army") + "\n");
 assert.equal(fs.readFileSync(file, "utf8"), original);
 
+// Service and board appointments at the same organization remain separate.
+const civic = outline({
+  schemaVersion: "0.3",
+  service: [{ id: "ambulance", organization: "Fire Company", role: "EMT" }],
+  governance: [{
+    id: "board", organization: "Fire Company", role: "board-director", roleTitle: "Chair",
+    dateRange: { start: { year: 2022 }, end: { present: true } },
+    committees: ["Audit", "Risk"], context: "Volunteer agency", compensated: false, equity: true,
+    achievements: [{ id: "plan", statement: "Reviewed the plan", longform: "Full story" }],
+  }, { organization: "Foundation", role: "trustee", visibility: "private" }],
+});
+const civicView = (n, id) => inspect(civic, ["-level", String(n), "-filter", id]).text;
+assert.match(civicView(0, "board"), /\[board\] Fire Company — Governance \[shared\]/);
+assert.doesNotMatch(civicView(0, "board"), /Chair|2022/);
+assert.match(civicView(1, "board"), /Chair — board-director \(2022–present\)/);
+assert.doesNotMatch(civicView(1, "board"), /Audit|Reviewed|Compensated|Equity|Volunteer agency/);
+assert.match(civicView(2, "board"), /Reviewed the plan[\s\S]*Audit, Risk[\s\S]*Volunteer agency[\s\S]*Compensated: no[\s\S]*Equity: yes/);
+assert.doesNotMatch(civicView(2, "board"), /EMT|Full story/);
+assert.match(civicView(4, "plan"), /Full story/);
+assert.doesNotMatch(civicView(4, "ambulance"), /Governance/);
+assert.match(civicView(2, "c"), /Foundation — Governance \[private\][\s\S]*trustee/);
+assert.doesNotMatch(civicView(2, "c"), /Compensated|Equity/);
+
 // Broad views advertise deeper branches without loading their contents.
 const sectionNames = ["overview", "skills", "goals", "eligibility", "cautions", "questions"];
 for (const name of sectionNames) assert(view(0).includes("[@" + name + "]"));

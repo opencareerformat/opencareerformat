@@ -28,9 +28,9 @@ python3 reference/cli/ocf.py inspect "$master" -level 3 -filter mhs-friday-2028
 
 | Level | Adds to the outline |
 | --- | --- |
-| 0 (default) | Schools, employers, certifications, service organizations, speaking events and available sections |
-| 1 | Programs, roles, tenure-wide groupings, credential details and talk titles |
-| 2 | Achievement statements, dated reflection labels, role summaries, team size, direct reports and tools |
+| 0 (default) | Schools, employers, certifications, service and governance organizations, speaking events and available sections |
+| 1 | Programs, roles (including governance titles and dates), tenure-wide groupings, credential details and talk titles |
+| 2 | Achievement statements, dated reflection labels, role summaries, team size, direct reports, tools, governance committees, context and compensation flags |
 | 3 | Metrics, supporting facts, scope, individually selected reflection text and variant labels |
 | 4 | Selected wording, provenance, review notes, long accounts and supporting detail |
 
