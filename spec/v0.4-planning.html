@@ -303,9 +303,13 @@
 
 <p>I was proud of those leads. I'd hired every one of them. It took me a while to admit that I'd built a job I didn't particularly want anymore. When the new company called, I was already thinking about who I'd hire before we even got around to talking about the title.</p></blockquote>
 
-<p>Each telling can have an optional freeform <code>about</code>. “I practiced this for interviews” and “It took me years to understand this about myself” both tell you something worth keeping. Preserve context the person offers. A model can usually infer differences in tone, length and emphasis without recording its guesses or asking the person to annotate every telling.</p>
+<p><strong>Recommending an appropriate telling and remembering which telling the person intended are different capabilities.</strong></p>
 
-<p>Use existing audience, provenance and review fields when helpful. <strong>The same visibility and permissions govern both <code>text</code> and <code>about</code>.</strong> A note explaining when someone tells a story can be more sensitive than the story itself. Neither length nor an intended audience grants permission to share it.</p>
+<p>Keep both fields optional on each telling. <code>audiences</code> records who the person has in mind. Freeform <code>about</code> preserves whatever else they want to remember about that version, such as “It took me years to understand this about myself.” Preserve what the person offers. A model can recommend a version without recording its guesses as the person's preferences or asking them to annotate every telling.</p>
+
+<p><strong>Reconsider <code>audiences</code> before publishing v0.4.</strong> Would keeping the intended audience in a separate field help someone find or reuse a telling in ways that freeform <code>about</code> alone would miss? The <a href="#reading-narratives-with-and-without-audience-context">reading experiments</a> leave that question open.</p>
+
+<p>Use existing provenance and review fields when helpful. <strong>The same visibility and permissions govern the whole telling, including <code>text</code>, <code>about</code> and <code>audiences</code>.</strong> A note explaining when someone tells a story can be more sensitive than the story itself. Neither length nor an intended audience grants permission to share it.</p>
 
 <p>The prototype treats a telling as private unless marked otherwise. Filter before listing titles. Omit a narrative when no telling is visible. Everyone who can see a telling can see the common title, so choose one that works for all those readers.</p>
 
@@ -400,11 +404,17 @@
 </tbody>
 </table>
 
-<h3 id="changes-to-test-in-v0-4">Changes to test in v0.4</h3>
+<h3 id="reading-narratives-with-and-without-audience-context">Reading narratives with and without audience context</h3>
 
 <p>The <a href="../reference/experiments/README.md#peer-tellings">narrative prototype</a> tries four fictional cases. Two career tracks share one ambulance assignment. Two teaching stories cite the same three experiences, yet only one has two tellings. A director's account connects dated observations within one role. A consultant describes four activities in 2021 using three links because one client project already sits under the firm.</p>
 
-<p>The tests check that the chosen groupings survive saving and reading, and that filtered views keep private explanations out. A remaining question for independent readers is whether those groupings help them choose a telling more reliably than the v0.3 accounts alone, especially when the person supplied no <code>about</code>.</p>
+<p>In each of three rounds, one fresh model reader saw the full records and another used selective inspection. We tried the original records, removed <code>about</code>, then removed both <code>about</code> and <code>audiences</code>. All six readers chose the expected tellings in all four cases. Only one telling originally specified an audience, and visibility still helped narrow the choices. Without descriptions, selective readers had to open tellings to distinguish them.</p>
+
+<p>We then gave two fresh readers six equally visible tellings of the same branch rollout, with neither field present. We recorded the intended audiences in advance. Both readers matched four of six. Both chose the project managers' version for new supervisors and the executive sponsor's version for project managers. The sponsor's version made sense for project managers because it explained a schedule tradeoff. The version intended for them described how the team started its test one step too late.</p>
+
+<p>These small trials show where the person's intent can get lost. They leave open how much explicit grouping helps compared with v0.3, and how efficiently readers can select among many tellings in a larger record.</p>
+
+<h3 id="changes-to-test-in-v0-4">Changes to test in v0.4</h3>
 
 <p>The <a href="../reference/experiments/draft.js">isolated draft</a> adds summary variants, simple item links and multiple sources for a supporting fact. It also exercises selected maintenance changes below. Ten v0.3 examples passed after trial conversion. This is a prototype, with no change to published files or validation rules.</p>
 
