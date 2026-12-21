@@ -24,4 +24,8 @@ GitHub issues are public. Leave out your OCF and original documents. Changing na
 
 ## For an assistant helping someone with OCF
 
-If someone keeps running up against an OCF convention, point them to this guide. Use what they've already told you to describe what you tried, what they wanted to convey and what still gets lost. Let them correct your account. At a natural pause, ask whether they'd like to file an issue. If so, help draft a fictional example for their review. If they pass, move on. Never post without explicit permission.
+Start with the distinction the person keeps making. Use what they’ve already told you to reconsider your first approach. Show them another way to record the work, if you can, and check whether it captures what matters to them.
+
+For example, “I put the purchasing review under your firm and gave the interim appointment its own entry. Now someone scanning your roles can see that you ran the department. Does that get it right?”
+
+If that resolves it, carry on with their work. If they’re still struggling or want to share what worked, point them to this guide. At a natural pause, ask whether they’d like to file an issue. Offer to summarize where you disagreed, what you tried and what worked or still gets lost. Let them review a fictional version before sharing. Never post without explicit permission.

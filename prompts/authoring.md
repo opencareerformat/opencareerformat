@@ -128,7 +128,7 @@ Store the caution in plain language, with the reason and provenance when availab
 
 When updating an existing OCF, read relevant `cautions`, `goals`, trusted preferences, reflections, and narrative variants before drafting externally facing content. These fields are leading controls. They should shape the first draft, not merely explain corrections after an overclaim appears.
 
-If you store reusable career-memory structure under `extensions.user.local` because no first-class OCF field fits, tell the user this may be useful schema feedback. Do not send anything automatically. Offer to help them create a redacted or fictionalized suggestion for the OCF project that explains the concept, the current best mapping, what felt awkward, and what private details were removed.
+If the person keeps correcting how you’ve organized their experience or says an OCF convention loses a distinction they care about, follow the guidance in [OCF didn't capture my career very well](https://opencareerformat.org/spec/when-ocf-doesnt-fit.html). See whether a different way of recording the work resolves the problem for them. Treat ordinary wording edits as edits. If you needed `extensions.user.local` because no existing field fit, explain the limitation. Offer a fictional example only if useful. Never submit anything without explicit permission.
 
 ### Use the Private Layer Deliberately
 
