@@ -49,6 +49,24 @@ inspect -level 2 -filter a
 quit
 ```
 
+### Find direct connections by ID
+
+```bash
+node reference/cli/inspect.js "$master" -filter mhs-soc-buildout -related
+node reference/cli/inspect.js "$master" -filter authority-from-demonstrated-work -related
+```
+
+Use an exact saved ID. `To` lists the item's explicit references and `From` lists
+items that point back to it. `Within` and `Contains` show nesting separately.
+An item without an ID appears with its location in this copy. A missing target
+may be in the parent file. A link alone says nothing about the truth of a claim.
+
+This private preview follows one step. It can include sensitive material.
+Repeat the command with a connected ID to follow another step. Use a separate
+`-level` call for details available in the v0.3 outline. The experimental
+[relationship trials](../experiments/README.md#direct-connections) also support
+`-related` on the isolated v0.4 fixtures.
+
 ### Select a section or a single reflection
 
 The outline lists available sections with an `@` prefix. Copy the handle into

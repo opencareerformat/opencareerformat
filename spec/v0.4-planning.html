@@ -247,7 +247,9 @@
 
 <h3 id="proposed-v0-4-references">Proposed v0.4 references</h3>
 
-<p>Start with the existing <code>supportingItemIds</code> pattern where an account or claim draws on other items. Store the link once. Tools can find incoming links and use the surrounding words to interpret them. Test a question and a caution about the same claim before extending that convention to them. A question about a claim does not establish evidence for it. Add relationship types only if a concrete misunderstanding survives this test.</p>
+<p>Allow any durable item with a local ID to use <code>supportingItemIds</code>. Record each connection once. A reflection can point back to an achievement, and a reader starting from the achievement can find the reflection. Keep existing v0.3 references valid. Leave the meaning of the connection to the surrounding words unless a concrete misunderstanding calls for more structure.</p>
+
+<p>The <a href="../reference/experiments/README.md#direct-connections">inspection prototype</a> follows one step in either direction. Run <code>inspect &lt;file&gt; -filter latest -related</code> on the fictional director's record. One dated observation cites two sources. A question about timing and a caution about team size both refer to it. Answering the question leaves the caution in place. The inspector distinguishes explicit links from the achievement that contains the observation.</p>
 
 <p>Allow a supporting fact to cite several sources through <code>sourceArtifactIds</code>. Preserve the singular v0.3 reference on import and test migration to a one-element list. Check missing references and private sources in exports. Three documents repeating one estimate may all derive from the same account.</p>
 

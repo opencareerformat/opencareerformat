@@ -5,7 +5,8 @@ const { Ajv2020, addFormats } = require("../validator/dependencies");
 const { createSemanticValidator } = require("../validator/semantic");
 const { filterByVisibility } = require("../lib/visibility");
 const { lint } = require("../cli/lint");
-const index = require("../schema-index.json");
+const index = require("./relationship-index");
+const { idDefinitionPaths } = index;
 const schema = structuredClone(require("../../v0.3/schema.json"));
 const { properties: root, $defs: defs } = schema;
 schema.$id = "urn:ocf:experimental:0.4";
@@ -48,9 +49,17 @@ root.narratives = { type: "array", items: {
     supportingItemIds: ids("Items the person connects to this story."),
   },
 } };
-defs.achievement.properties.supportingItemIds = ids("Evidence for this claim.");
-for (const field of ["cautions", "openQuestions"]) {
-  root[field].items.properties.supportingItemIds = ids("Items this entry concerns. The entry does not corroborate the claim.");
+// Follow defining paths only. File IDs, taxonomy codes and evidence pointers are not items.
+// Preserve existing v0.3 links, including those on talking points without their own ID.
+for (const { segments } of idDefinitionPaths) {
+  let node = schema;
+  for (const segment of segments) {
+    node = segment === "*" ? node.items : node.properties[segment];
+    if (node.$ref) node = defs[node.$ref.split("/").at(-1)];
+  }
+  if (node.properties.supportingItemIds) continue;
+  node.properties.supportingItemIds = ids("Items connected to this entry. A link alone does not corroborate a claim.");
+  node.dependentRequired = { ...node.dependentRequired, supportingItemIds: ["id"] };
 }
 const fact = defs.supportingFact.properties;
 delete fact.sourceArtifactId;
@@ -69,10 +78,7 @@ root.awards.items.minProperties = 1;
 const ajv = new Ajv2020({ strict: false, allErrors: true });
 addFormats(ajv);
 const structural = ajv.compile(schema);
-const idDefinitionPaths = [...index.idDefinitionPaths, { segments: ["narratives", "*"], group: "durable-item" }];
-const semantic = createSemanticValidator({ ...index, idDefinitionPaths, referenceFields: { ...index.referenceFields,
-  sourceArtifactIds: { ...index.referenceFields.sourceArtifactId, many: true },
-} });
+const semantic = createSemanticValidator(index);
 
 function validate(doc) {
   if (!structural(doc)) return structural.errors;

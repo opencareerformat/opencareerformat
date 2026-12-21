@@ -3,7 +3,7 @@
 
 const fs = require("node:fs");
 const readline = require("node:readline");
-const usage = "Usage: inspect <file.ocf.json> [-level 0..4] [-filter ID|@section|c.a] | inspect <file.ocf.json> --interactive";
+const usage = "Usage: inspect <file.ocf.json> [-level 0..4] [-filter ID|@section|c.a] | inspect <file.ocf.json> -filter ID -related | inspect <file.ocf.json> --interactive";
 
 // Letters are local to the current list. They never enter the OCF.
 function letter(i) {
@@ -248,8 +248,19 @@ function inspect(tree, args, previous = []) {
 async function main([file, ...args]) {
   if (file === "--help") return console.log(usage);
   if (!file) throw new Error(usage);
-  const tree = outline(JSON.parse(fs.readFileSync(file, "utf8")));
-  if (args.length !== 1 || args[0] !== "--interactive") return console.log(inspect(tree, args).text);
+  const doc = JSON.parse(fs.readFileSync(file, "utf8"));
+  let tree;
+  function query(words, previous) {
+    const flag = words.findIndex(word => /^--?related$/.test(word));
+    if (flag !== -1) {
+      const rest = words.filter((_, i) => i !== flag);
+      if (rest.length !== 2 || !/^--?filter$/.test(rest[0]) || !rest[1]) throw new Error(usage);
+      return { text: require("./related").related(doc, rest[1]), path: [] };
+    }
+    tree ??= outline(doc);
+    return inspect(tree, words, previous);
+  }
+  if (args.length !== 1 || args[0] !== "--interactive") return console.log(query(args).text);
   const input = readline.createInterface({ input: process.stdin, output: process.stdout, prompt: "inspect> " });
   let previous = [];
   if (input.terminal) input.prompt();
@@ -262,7 +273,7 @@ async function main([file, ...args]) {
     }
     if (words[0] === "inspect") words.shift();
     try {
-      const result = inspect(tree, words, previous);
+      const result = query(words, previous);
       console.log(result.text);
       previous = result.path;
     } catch (error) {

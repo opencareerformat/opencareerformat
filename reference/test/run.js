@@ -40,6 +40,7 @@ testPythonCli();
 testContextProfile();
 require("./focus");
 require("./inspect");
+require("./related");
 require("./lint");
 require("./preservation");
 require("./consolidation");

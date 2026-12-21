@@ -56,6 +56,7 @@ def print_usage():
                 "Usage:",
                 "  python3 reference/cli/ocf.py <file.ocf.json>",
                 "  python3 reference/cli/ocf.py inspect <file.ocf.json> [-level 0..4] [-filter ID]",
+                "  python3 reference/cli/ocf.py inspect <file.ocf.json> -filter ID -related",
                 "  python3 reference/cli/ocf.py lint <file.ocf.json> [--json]",
                 "  python3 reference/cli/ocf.py summary <file.ocf.json>",
                 "  python3 reference/cli/ocf.py validate <file.ocf.json>",
