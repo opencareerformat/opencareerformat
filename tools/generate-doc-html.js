@@ -97,6 +97,16 @@ const docs = [
     description: "How Open Career Format and Career-Ops can work together while keeping career memory separate from job-search workflow state.",
   },
   {
+    source: "spec/when-ocf-doesnt-fit.md",
+    title: "OCF didn't capture my career very well",
+    description: "Explain what got lost in an account of your work and share a fictional example if you choose.",
+  },
+  {
+    source: "spec/examples/consulting-company.md",
+    title: "I ran the department. My firm sent the invoices.",
+    description: "A fictional OCF v0.3 modeling example about a consulting project and an interim executive appointment.",
+  },
+  {
     source: "spec/examples/README.md",
     output: "spec/examples/index.html",
     title: "OCF Example Files",

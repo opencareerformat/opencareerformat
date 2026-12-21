@@ -14,6 +14,12 @@ It is the single entry point for Maria's fictional OCF 0.3 example: the source r
 
 The Maria set is intentionally frozen to OCF 0.3. Revision 6 contains unresolved claims that Conversation Seven discovers; revision 7 remains the baseline after Maria's corrections. [Revision 8](maria-reyes/maria-reyes-revision-8.ocf.json) adds two private annual reflections for the milestone and context examples. Use [revision 9](maria-reyes/maria-reyes-revision-9.ocf.json) to browse by ID. Keep earlier revisions for comparisons and examples of valid records with missing IDs.
 
+## Modeling examples
+
+A modeling example shows one choice about how to represent a situation. [I ran the department. My firm sent the invoices.](consulting-company.md) shows where a consultant and an assistant disagreed about two client engagements.
+
+[OCF didn't capture my career very well](../when-ocf-doesnt-fit.md) explains how to share a problem or a solution without sharing your career history.
+
 ## Focused Examples
 
 | File | Description |
