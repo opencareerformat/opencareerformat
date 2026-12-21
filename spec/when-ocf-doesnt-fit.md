@@ -24,7 +24,7 @@ You can [open a use case or suggestion on GitHub](https://github.com/opencareerf
 
 GitHub issues are public. Leave out your OCF and original documents. Changing names alone can still leave a recognizable career. Make up the companies, dates, industry and sequence of events. Keep only the relationships or details needed to explain the problem. Read the result before deciding whether to share it.
 
-## For an assistant helping someone with OCF
+## For an LLM assistant helping someone with OCF
 
 Don't assume that because OCF provides a way to represent something, it's necessarily the right way to represent this person's experience.
 
