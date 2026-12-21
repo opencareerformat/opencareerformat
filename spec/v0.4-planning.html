@@ -186,6 +186,18 @@
 
 <h2 id="what-career-knowledge-are-we-trying-to-preserve">What career knowledge are we trying to preserve?</h2>
 
+<blockquote><p><strong>A career history records what happened. A narrative preserves how the person understands, explains and connects what happened, including why it mattered to them.</strong></p></blockquote>
+
+<h3 id="narrative-arcs-alongside-experience">Narrative arcs alongside experience</h3>
+
+<p>Explore a top-level <code>narratives[]</code> collection alongside <code>experience[]</code>. Someone can start with “My entire career,” follow a common theme across five roles, describe the four things they had going on in 2020, or explain why they left one job. The person chooses the scope. No single employer or achievement has to contain the story.</p>
+
+<p>Start with a label and the person's words. Give the narrative a stable ID. Let it refer to existing items across the record and carry an optional period for the events described. Someone can write “Why I pivoted to marketing” before filling in their employment history. They can add links later without rewriting the account.</p>
+
+<p>Two choices are independent. <strong>Scope</strong> is how much of a career the story covers. <strong>Level of detail</strong> is how much of that story the person wants to tell. A whole career might fit in a sentence. One decision might take several pages to explain.</p>
+
+<h3 id="questions-for-v0-4">Questions for v0.4</h3>
+
 <ul>
 <li><a href="#a-memory-capture-and-enrichment">A. Memory capture and enrichment</a></li>
 <li><a href="#b-relationships-between-career-memories">B. Relationships between career memories</a></li>
@@ -237,7 +249,7 @@
 
 <p>Can a reader starting from either track find the shared experience without duplicating it? Can they tell which duties ended, which qualifications the person kept and how the person sees their work today?</p>
 
-<p>Try a minimal <code>careerTracks</code> entry with a name, the person's account of how the work fits together and a list of existing item IDs. A track can point to a position, volunteer service or board appointment wherever it lives in the record. Several tracks can point to the same item. Let the person explain the connection in their own words.</p>
+<p>Try representing each track as a narrative before adding a separate <code>careerTracks</code> structure. “Why being an EMT gave me a start in both nursing and search and rescue” could also be a narrative in its own right. Link the ambulance work once in each relevant account. A reader starting from that work should be able to find all the accounts that refer to it.</p>
 
 <p>Compare that with the v0.3 nurse example, which uses talking points and <code>supportingItemIds</code>. Can another tool distinguish how the person groups their professional life from stories prepared for an interview? Is naming those groupings explicitly enough?</p>
 
@@ -254,6 +266,28 @@
 <p>Can another tool tell which words the person wrote, which they adopted and which they approved for a particular audience? Consider five independent judgments. Did it happen? Is the characterization fair? Does it sound like me? Am I comfortable sharing it? Do I want it in this application?</p>
 
 <p>Let the explanation guide the scope of a correction. “Never imply the customer was stupid” should survive a rewrite. “I tend to be gentle when someone is in over their head” describes a preference. “Cut ‘quickly’ here” can stay with that draft. Ask about the consequence only when it matters. People shouldn't have to classify each edit.</p>
+
+<h3 id="several-tellings-of-one-narrative">Several tellings of one narrative</h3>
+
+<p>Consider three versions of “Why I left my job” that someone wants to keep.</p>
+
+<p><strong>One sentence</strong></p>
+
+<blockquote><p>I missed building teams and wanted to do it again.</p></blockquote>
+
+<p><strong>The version I practiced for interviews, which I don't use on my resume</strong></p>
+
+<blockquote><p>I joined to build the customer success team. Five years later the leads were running it themselves. When I was offered a chance to hire the first three people at a new company, I realized how much I missed that part of the work.</p></blockquote>
+
+<p><strong>The longer version I wanted to write down for myself</strong></p>
+
+<blockquote><p>I remember the first Friday nobody called me. For years I'd been looking forward to getting through a weekend without having to sort something out for a customer. Then it happened and I spent half the evening checking my phone.</p>
+
+<p>I was proud of those leads. I'd hired every one of them. It took me a while to admit that I'd built a job I didn't particularly want anymore. When the new company called, I was already thinking about who I'd hire before we even got around to talking about the title.</p></blockquote>
+
+<p>Keep the versions the person values, in their own words. A practiced answer can stand alongside the private account indefinitely. Each telling needs its own intended use, authorship, review and visibility. Length alone says nothing about permission. A short version can be private too.</p>
+
+<p>Test progressive reading. Can someone browse narrative titles, select one, see which tellings are available to them and retrieve just the interview answer? Can they follow its links to the underlying facts? Keep optional levels flexible. Don't generate missing versions or require a short one before saving a long one.</p>
 
 <h3 id="professional-summaries">Professional summaries</h3>
 
@@ -273,6 +307,14 @@
 <tr><td>Growth in one role</td><td>“I used to rewrite every report. Now the leads decide what needs my attention.”</td><td>Preserve what changed and when, without inventing a promotion.</td></tr>
 </tbody>
 </table>
+
+<h3 id="a-role-overview-and-a-story-of-growth">A role overview and a story of growth</h3>
+
+<p>“What did you do in that job?” might call for a four- or five-sentence account in <code>position.summary</code>. “How did the job change?” might bring out a different story about the same position.</p>
+
+<blockquote><p>I had the director title for five years. For the first two I handled accounts myself. I managed people for the last three, and only in my final year did I manage the budget. I remember thinking how easy it had been to ask for another hire when somebody else had to find the money.</p></blockquote>
+
+<p>Keep one position. Link the growth narrative to it and to any dated facts the person has recorded. Preserve the durations they gave even when exact transition dates are unknown. A reader should be able to recover five years in the role, three managing people and one managing the budget without extending any responsibility across the whole tenure.</p>
 
 <h3 id="a-series-of-dated-facts">A series of dated facts</h3>
 
@@ -329,6 +371,8 @@
 </table>
 
 <h3 id="changes-to-test-in-v0-4">Changes to test in v0.4</h3>
+
+<p>Try the same story using v0.3 summaries, reflections, talking points and wording variants, then with a top-level narrative. Give a second tool only the saved record. Can it recover the person's chosen scope, recognize several tellings as one story, and select the right version without exposing private material? Try a career track, a year spanning four activities and growth within one role. This comparison is proposed work.</p>
 
 <p>The <a href="../reference/experiments/draft.js">isolated draft</a> adds summary variants, simple item links and multiple sources for a supporting fact. It also exercises selected maintenance changes below. Ten v0.3 examples passed after trial conversion. This is a prototype, with no change to published files or validation rules.</p>
 
