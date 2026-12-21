@@ -26,7 +26,6 @@ function filterByVisibility(value, mode = "shared", options = {}) {
   if (!options.preserveFilteredReferences) {
     pruneFilteredReferences(filtered, collectTargets(value), collectTargets(filtered));
   }
-  pruneUnreferencedOrganizations(filtered);
   if (!options.preserveMetadata && filtered && typeof filtered === "object") {
     delete filtered.meta;
   }
@@ -87,6 +86,11 @@ function filterValue(value, segments, mode, forUse, opaqueNamespaceAllowed = fal
 
   const result = {};
   for (const [key, item] of Object.entries(value)) {
+    // Every referencing entry has its own display label. Even a registry key
+    // or historical domain can identify an organization behind that label.
+    if (!segments.length && key === "organizations") continue;
+    if (segments.length === 2 && segments[1] === "*" &&
+        (key === "organizationRef" || key === "domainAtTime")) continue;
     const filtered = filterValue(item, [...segments, key], mode, forUse, allowsOpaquePayload);
     if (filtered !== OMIT) result[key] = filtered;
   }
@@ -100,7 +104,6 @@ function collectTargets(document) {
     ["experience", new Set()],
     ["project", new Set()],
     ["achievement", new Set()],
-    ["organization-key", new Set(Object.keys(document?.organizations || {}))],
   ]);
 
   walk(document, [], (value, segments) => {
@@ -115,7 +118,7 @@ function collectTargets(document) {
 function pruneFilteredReferences(document, originalTargets, filteredTargets) {
   walk(document, [], (value) => {
     for (const [field, rule] of Object.entries(schemaIndex.referenceFields)) {
-      if (!Object.prototype.hasOwnProperty.call(value, field)) continue;
+      if (rule.target === "organization-key" || !Object.prototype.hasOwnProperty.call(value, field)) continue;
       const existedAndWasFiltered = (targetId) =>
         originalTargets.get(rule.target)?.has(targetId) && !filteredTargets.get(rule.target)?.has(targetId);
 
@@ -127,30 +130,6 @@ function pruneFilteredReferences(document, originalTargets, filteredTargets) {
       }
     }
   });
-}
-
-function pruneUnreferencedOrganizations(document) {
-  if (!document?.organizations || typeof document.organizations !== "object" || Array.isArray(document.organizations)) {
-    return;
-  }
-
-  const referenced = new Set();
-  walk(document, [], (value, segments) => {
-    if (segments[0] === "organizations") return;
-    for (const [field, rule] of Object.entries(schemaIndex.referenceFields)) {
-      if (rule.target !== "organization-key" || !Object.prototype.hasOwnProperty.call(value, field)) continue;
-      if (rule.many && Array.isArray(value[field])) {
-        value[field].forEach((target) => typeof target === "string" && referenced.add(target));
-      } else if (!rule.many && typeof value[field] === "string") {
-        referenced.add(value[field]);
-      }
-    }
-  });
-
-  for (const key of Object.keys(document.organizations)) {
-    if (!referenced.has(key)) delete document.organizations[key];
-  }
-  if (Object.keys(document.organizations).length === 0) delete document.organizations;
 }
 
 function walk(value, segments, visit) {

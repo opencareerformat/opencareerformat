@@ -78,7 +78,7 @@ Each selected OCF position becomes one RenderCV ExperienceEntry:
 
 | OCF | RenderCV |
 |---|---|
-| organization registry name or `experience[].name` | `company` |
+| `experience[].name` | `company` |
 | `position.title` | `position` |
 | position date range, falling back to experience date range | `start_date`, `end_date` |
 | first visible position or experience location | `location` |

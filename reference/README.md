@@ -34,7 +34,7 @@ The [portable validator and comparison modules](validator/README.md) run in Node
 
 The index is generated from the current schema and `spec/semantic-integrity.json`; it is not an independent OCF specification. Consumers should pin it with the matching schema version or perform equivalent traversal themselves. If it conflicts with the schema, the schema wins.
 
-`reference/lib/visibility.js` demonstrates how to resolve omitted visibility, retain only index-recognized structural paths, filter a document, remove references to excluded items, and prune organization registry entries that are no longer referenced. It excludes opaque extension namespaces without explicit valid visibility. It omits source-file `meta` by default because derived output needs fresh metadata; trusted internal callers that are not producing a derived artifact may request `preserveMetadata` explicitly.
+`reference/lib/visibility.js` demonstrates how to resolve omitted visibility, retain only index-recognized structural paths, filter a document, remove references to excluded items, and omit organization registry data, references and historical domains from shared and public copies. It excludes opaque extension namespaces without explicit valid visibility. It omits source-file `meta` by default because derived output needs fresh metadata; trusted internal callers that are not producing a derived artifact may request `preserveMetadata` explicitly.
 
 ## Reference Tool Maturity
 

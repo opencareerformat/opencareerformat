@@ -61,17 +61,12 @@ function dateRangeEnd(...dateRanges) {
   return formatPartialDate(dateRange.end);
 }
 
-function organizationName(doc, entry) {
-  if (entry.organizationRef && doc.organizations?.[entry.organizationRef]?.name) {
-    return doc.organizations[entry.organizationRef].name;
-  }
+// Registry metadata is for matching. Only the entry selects the display name and URL.
+function organizationName(_doc, entry) {
   return entry.name;
 }
 
-function organizationUrl(doc, entry) {
-  if (entry.organizationRef && doc.organizations?.[entry.organizationRef]?.url) {
-    return doc.organizations[entry.organizationRef].url;
-  }
+function organizationUrl(_doc, entry) {
   return entry.url;
 }
 

@@ -21,6 +21,7 @@ const { Ajv2020, addFormats } = require("../validator/dependencies");
 testPrivateDefaults();
 testInvalidVisibilityFailsClosed();
 testOrganizationAndMetadataFiltering();
+testOrganizationPresentation();
 testCanonicalVariantExport();
 testExporterServicePolicy();
 testRenderCvExportBoundary();
@@ -134,17 +135,65 @@ function testOrganizationAndMetadataFiltering() {
 
   const shared = filterByVisibility(source, "shared");
   assert.strictEqual(shared.meta, undefined);
-  assert.deepStrictEqual(Object.keys(shared.organizations), ["visible.example", "public.example"]);
-  assert.strictEqual(shared.organizations["visible.example"].name, "Visible Employer");
+  assert.strictEqual(shared.organizations, undefined);
+  assert.deepStrictEqual(shared.experience.map(e => e.name), ["Visible Role", "Public Role"]);
+  assert.ok(shared.experience.every(e => !e.organizationRef));
 
   const publicOnly = filterByVisibility(source, "public");
   assert.strictEqual(publicOnly.meta, undefined);
-  assert.strictEqual(publicOnly.organizations["public.example"].name, "Public Employer");
-  assert.strictEqual(publicOnly.organizations["public.example"].location, undefined);
+  assert.strictEqual(publicOnly.organizations, undefined);
+  assert.deepStrictEqual(publicOnly.experience.map(e => e.name), ["Public Role"]);
+  assert.strictEqual(publicOnly.experience[0].organizationRef, undefined);
   assert.strictEqual(publicOnly.person.name.renderAs, "Example Person");
 
   const preserved = filterByVisibility(source, "shared", { preserveMetadata: true });
   assert.strictEqual(preserved.meta.targetCompany, "Confidential Target");
+}
+
+function testOrganizationPresentation() {
+  const link = { organizationRef: "registry.example", domainAtTime: "old.example", visibility: "public" };
+  const source = {
+    schemaVersion: "0.3", meta: { id: "company-test", fileRole: "export-ready" },
+    person: { name: { renderAs: "Example" } },
+    organizations: {
+      "registry.example": {
+        name: "Registry Industries", url: "https://registry.example", aliases: ["Registry Labs"],
+        description: "Sensitive description", identifiers: [{ system: "domain", value: "registry.example" }],
+        location: { city: "Private city", visibility: "private" },
+      },
+    },
+    experience: ["Confidential client", "Original Software"].map((name, i) => ({
+      ...link, name, ...(i ? { url: "https://chosen.example" } : {}),
+      positions: [{ title: "Advisor", visibility: "public", dateRange: { start: { year: 2020 + i }, visibility: "public" } }],
+    })),
+    service: [{ ...link, organization: "Volunteer group", kind: "volunteer", role: "Mentor" }],
+    education: [{ ...link, institution: "Original School", field: "Operations" }],
+    certifications: [{ name: "Certificate", domainAtTime: "old.example", visibility: "public" }],
+  };
+  const before = structuredClone(source);
+  assert.ok(validateStandalone(source), JSON.stringify(validateStandalone.errors));
+  const hidden = /registry|old\.example|Sensitive description|Private city|organizationRef|domainAtTime/i;
+  for (const output of [filterByVisibility(source), filterByVisibility(source, "public"),
+    curateForJob(source, "Advisor")]) {
+    assert.doesNotMatch(JSON.stringify(output), hidden);
+    assert.ok(validateStandalone(output), JSON.stringify(validateStandalone.errors));
+    assert.deepStrictEqual(validateSemantic(output), []);
+    assert.strictEqual(output.service[0].organization, "Volunteer group");
+    assert.strictEqual(output.education[0].institution, "Original School");
+  }
+  const json = toJsonResume(source);
+  const linkedin = toLinkedInBundle(source);
+  const render = toRenderCv(source);
+  assert.deepStrictEqual(render.report.errors, []);
+  for (const output of [JSON.stringify(json), linkedin, JSON.stringify(render.document)]) {
+    assert.doesNotMatch(output, hidden);
+    assert.match(output, /Confidential client/);
+    assert.match(output, /Original Software/);
+  }
+  assert.strictEqual(json.work[0].url, undefined);
+  assert.strictEqual(json.work[1].url, "https://chosen.example");
+  assert.match(linkedin, /Original Software \(https:\/\/chosen.example\)/);
+  assert.deepStrictEqual(source, before);
 }
 
 function testInvalidVisibilityFailsClosed() {

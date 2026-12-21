@@ -29,7 +29,7 @@ function curateForJob(doc, jobText, options = {}) {
     .map(({ item }) => item);
   const visibilityNote = visibilityMode === "public" ? "removed private and shared items" : "removed private items";
 
-  const curated = prune({
+  return prune({
     $schema: doc.$schema,
     schemaVersion: doc.schemaVersion,
     meta: {
@@ -64,27 +64,6 @@ function curateForJob(doc, jobText, options = {}) {
     languages: doc.languages,
     interests: doc.interests,
   });
-
-  const organizations = referencedOrganizations(doc.organizations, curated);
-  if (Object.keys(organizations).length) curated.organizations = organizations;
-
-  return curated;
-}
-
-function referencedOrganizations(registry = {}, document) {
-  const refs = new Set();
-  collectOrganizationRefs(document, refs);
-  return Object.fromEntries([...refs].filter((ref) => registry[ref]).map((ref) => [ref, registry[ref]]));
-}
-
-function collectOrganizationRefs(value, refs) {
-  if (Array.isArray(value)) {
-    value.forEach((item) => collectOrganizationRefs(item, refs));
-    return;
-  }
-  if (!value || typeof value !== "object") return;
-  if (typeof value.organizationRef === "string") refs.add(value.organizationRef);
-  Object.values(value).forEach((item) => collectOrganizationRefs(item, refs));
 }
 
 function selectExperience(doc, terms) {

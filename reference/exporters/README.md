@@ -4,6 +4,8 @@ These are small, dependency-free example exporters. They demonstrate the mapping
 
 Exporters should normally consume an export-ready OCF file rather than the private master. The sample commands below use the fictional examples so the scripts are easy to try. All three exporters exclude items marked `do-not-use` or `superseded` regardless of visibility. Other review states remain available for drafting. Inclusion in an export does not establish approval.
 
+Use the employer name selected on each experience entry. The reference exporters never substitute a registry name or website. JSON Resume and LinkedIn can still include URLs written directly on an entry. Check those URLs and the surrounding text when generalizing a client name.
+
 ## JSON Resume
 
 ```bash

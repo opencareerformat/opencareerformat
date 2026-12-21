@@ -6,6 +6,10 @@ OCF follows relaxed semver in the 0.x series — small breaking changes are docu
 
 ## 2026-12-20
 
+### Fixed
+
+- Reference exporters preserve each entry’s chosen employer name and no longer pull websites from the organization registry. Shared and public projections omit the registry, its keys and historical domains to avoid disclosing identities behind generalized labels.
+
 ### Changed
 
 - Simplified the [homepage](https://opencareerformat.org/) and [v0.3 prompts](prompts/README.md). The guidance focuses on the person’s immediate goal, invites well-timed observations and helps preserve details in their own words for future recall and resumes. [OCF Start](skills/ocf-start/SKILL.md) now skips save offers when the person declines, defers updates or asks for read-only help.

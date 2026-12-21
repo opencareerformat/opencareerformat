@@ -40,7 +40,7 @@ For each selected OCF position, create a JSON Resume `work` entry:
 
 | OCF | JSON Resume | Notes |
 |---|---|---|
-| parent experience entry `name` | `name` | Organization or experience-entry display label. |
+| parent experience entry `name` | `name` | Use the chosen entry label even when the registry lists a different name. |
 | `position.title` or chosen `titleVariants[]` | `position` | Title variants must be defensible and selected by curation. |
 | `position.dateRange.start` | `startDate` | Use the most precise available ISO-compatible date. |
 | `position.dateRange.end` | `endDate` | Omit for present roles if the target renderer expects omission; otherwise use a present convention outside JSON Resume if supported. |

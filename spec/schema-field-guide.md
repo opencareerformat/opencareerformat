@@ -361,7 +361,7 @@ Private coaching example:
 
 Public-only export paths should include only `public` visibility-bearing material. The reference curator demonstrates this with `--public-only`, which strips both `private` and `shared` items. Required structure and fields without item-level visibility still need purpose-specific curation; the visibility filter alone does not decide whether a rendered name, headline, date, or other retained context belongs in a publication.
 
-Visibility-bearing items and structural containers are different. Do not assign an implicit public default to objects such as `meta`, `person`, or the top-level `organizations` registry merely because they have no `visibility` field. Retain a visibility-free object during generic filtering only when its exact schema path is a recognized structural path. Unknown extension payloads are not structural: exclude a namespace without explicit valid visibility from a derived projection, while preserving it during an ordinary editor round-trip. A derived projection should create its own metadata and retain only organization records still referenced by retained content. This prevents a removed private role from leaving its organization name behind through the registry.
+Visibility-bearing items and structural containers are different. Do not assign an implicit public default to objects such as `meta`, `person`, or the top-level `organizations` registry merely because they have no `visibility` field. Retain a visibility-free object during generic filtering only when its exact schema path is a recognized structural path. Unknown extension payloads are not structural: exclude a namespace without explicit valid visibility from a derived projection, while preserving it during an ordinary editor round-trip. A derived projection should create its own metadata. The reference filters omit the organization registry, `organizationRef` and `domainAtTime` from shared and public copies. Even a registry key can reveal the identity behind “Confidential client.” Review URLs, free text and other identifying details separately.
 
 Private-by-default means "do not include automatically," not "never ask." A curator may ask the user whether a private group, type, or specific item should be shared in the export being prepared. Frame it as an output-specific curation checkpoint, not an abstract permission request: "We have the right choices to create this targeted resume; I want to make sure you are okay using these private-by-default fields for this version." The question should name what would be shared and the recipient or context, and the answer should apply to that output unless the user also asks to update the master visibility.
 
@@ -465,7 +465,7 @@ Example:
 }
 ```
 
-Use `domainAtTime` when an organization used a different domain during that tenure.
+Use `domainAtTime` when an organization used a different domain during that tenure. The person chooses the employer name on each experience entry. Two tenures can share an `organizationRef` and display different names. If a company changes its name, keep the person's chosen wording until they decide to change it.
 
 ## Projects And Open Source
 

@@ -64,7 +64,6 @@ async function reviewForExport(source, ask, options = {}) {
   for (const [key, label, describe] of REVIEWABLE_COLLECTIONS) {
     reviewed[key] = await reviewItems(filtered[key] || [], ask, label, describe);
   }
-  reviewed.organizations = referencedOrganizations(filtered.organizations, reviewed);
 
   const final = prune(await resolveVariants(reviewed, ask));
   const confirmed = await yesNo(ask, "Write this reviewed export-ready OCF file?", false);
@@ -230,19 +229,6 @@ async function yesNo(ask, prompt, defaultYes) {
     if (["y", "yes"].includes(answer)) return true;
     if (["n", "no"].includes(answer)) return false;
   }
-}
-
-function referencedOrganizations(registry = {}, document) {
-  const refs = new Set();
-  collectOrganizationRefs(document, refs);
-  return Object.fromEntries([...refs].filter((ref) => registry?.[ref]).map((ref) => [ref, registry[ref]]));
-}
-
-function collectOrganizationRefs(value, refs) {
-  if (Array.isArray(value)) return value.forEach((item) => collectOrganizationRefs(item, refs));
-  if (!value || typeof value !== "object") return;
-  if (typeof value.organizationRef === "string") refs.add(value.organizationRef);
-  Object.values(value).forEach((item) => collectOrganizationRefs(item, refs));
 }
 
 function renderLocation(location) {
