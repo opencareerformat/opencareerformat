@@ -31,6 +31,23 @@ variant.oneOf = ["summary", "headline"].map(kind => ({
 
 const ids = description => ({ type: "array", description, items: { type: "string", minLength: 1 },
   uniqueItems: true, minItems: 1 });
+const nonblank = { type: "string", pattern: "\\S" };
+const { audiences, provenance, reviewStatus, reviewNote, reviewedBy, reviewedDate } = variant.properties;
+defs.telling = {
+  type: "object", additionalProperties: false, required: ["text"],
+  properties: {
+    text: nonblank, about: nonblank, visibility: { $ref: "#/$defs/visibilityPrivate" },
+    audiences, provenance, reviewStatus, reviewNote, reviewedBy, reviewedDate,
+  },
+};
+root.narratives = { type: "array", items: {
+  type: "object", additionalProperties: false, required: ["id", "title", "variants"],
+  properties: {
+    id: nonblank, title: nonblank,
+    variants: { type: "array", minItems: 1, items: { $ref: "#/$defs/telling" } },
+    supportingItemIds: ids("Items the person connects to this story."),
+  },
+} };
 defs.achievement.properties.supportingItemIds = ids("Evidence for this claim.");
 for (const field of ["cautions", "openQuestions"]) {
   root[field].items.properties.supportingItemIds = ids("Items this entry concerns. The entry does not corroborate the claim.");
@@ -52,8 +69,8 @@ root.awards.items.minProperties = 1;
 const ajv = new Ajv2020({ strict: false, allErrors: true });
 addFormats(ajv);
 const structural = ajv.compile(schema);
-// No defining ID paths changed. Plural citations still target source artifacts only.
-const semantic = createSemanticValidator({ ...index, referenceFields: { ...index.referenceFields,
+const idDefinitionPaths = [...index.idDefinitionPaths, { segments: ["narratives", "*"], group: "durable-item" }];
+const semantic = createSemanticValidator({ ...index, idDefinitionPaths, referenceFields: { ...index.referenceFields,
   sourceArtifactIds: { ...index.referenceFields.sourceArtifactId, many: true },
 } });
 
@@ -70,7 +87,7 @@ function validate(doc) {
 }
 
 const factPaths = index.idDefinitionPaths.filter(p => p.segments.at(-2) === "supportingFacts");
-function visitFacts(doc, visit) {
+function visitPaths(doc, paths, visit) {
   function walk(value, path) {
     if (value == null) return;
     if (!path.length) return visit(value);
@@ -78,7 +95,11 @@ function visitFacts(doc, visit) {
     if (key === "*") value.forEach(v => walk(v, rest));
     else walk(value[key], rest);
   }
-  for (const { segments } of factPaths) walk(doc, segments);
+  for (const { segments } of paths) walk(doc, segments);
+}
+
+function visitFacts(doc, visit) {
+  visitPaths(doc, factPaths, visit);
 }
 
 // Only for controlled, validated v0.3 fixtures. No automatic migration of user files.
@@ -96,8 +117,37 @@ function trialCopy(input) {
   return doc;
 }
 
-function sharedCopy(doc) {
-  const copy = filterByVisibility(doc, "shared");
+// Filter tellings before projecting titles, about fields or full text.
+function filteredCopy(doc, mode) {
+  if (!["shared", "public"].includes(mode)) throw new Error("Unknown visibility mode");
+  const { narratives = [], ...base } = doc;
+  const copy = filterByVisibility(base, mode);
+  const visible = structuredClone(narratives).filter(story => {
+    story.variants = story.variants.filter(v =>
+      v.visibility === "public" || (mode === "shared" && v.visibility === "shared"));
+    return story.variants.length > 0;
+  });
+  if (visible.length) copy.narratives = visible;
+
+  // v0.3 filtering knows neither the new ID path nor the links on a narrative.
+  const kept = new Set();
+  visitPaths(copy, idDefinitionPaths, item => kept.add(item.id));
+  const removed = new Set();
+  visitPaths(doc, idDefinitionPaths, item => {
+    if (item.id && !kept.has(item.id)) removed.add(item.id);
+  });
+  function prune(value) {
+    if (!value || typeof value !== "object") return;
+    for (const [key, child] of Object.entries(value)) {
+      const rule = index.referenceFields[key];
+      if (rule?.many && Array.isArray(child)) {
+        value[key] = child.filter(id => !removed.has(id));
+        if (!value[key].length) delete value[key];
+      } else if (rule && rule.target !== "organization-key" && removed.has(child)) delete value[key];
+      else prune(child);
+    }
+  }
+  prune(copy);
   const retained = new Set((copy.sourceArtifacts || []).map(s => s.id));
   visitFacts(copy, f => {
     if (!f.sourceArtifactIds) return;
@@ -108,4 +158,4 @@ function sharedCopy(doc) {
 }
 
 if (require.main === module) console.log(JSON.stringify(schema, null, 2));
-module.exports = { trialCopy, validate, sharedCopy };
+module.exports = { trialCopy, validate, filteredCopy, sharedCopy: doc => filteredCopy(doc, "shared") };

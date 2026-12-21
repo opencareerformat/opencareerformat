@@ -45,4 +45,18 @@ Run `node reference/experiments/draft.js` to print an experimental JSON Schema d
 - Supporting facts use a list of source artifact IDs. Trial conversion wraps a single citation in a list. The draft filter removes citations to excluded sources and omits an empty list.
 - The prototype also tests date constraints, blank identity fields, empty awards and revised descriptions for file lineage, trust and taxonomy identifiers.
 
-The prototype reuses the v0.3 index because the defining ID paths have not changed. Its conversion and filtering helpers are for validated fixtures only. A release still needs a version-specific index, migration and compatibility decisions, independent consumer testing and review of the remaining [maintenance questions](../../spec/v0.4-planning.md#schema-maintenance).
+The prototype extends the v0.3 index in memory to recognize narrative IDs and plural citations. Its conversion and filtering helpers are for validated fixtures only. A release still needs a version-specific index, migration and compatibility decisions, independent consumer testing and review of the remaining [maintenance questions](../../spec/v0.4-planning.md#schema-maintenance).
+
+### Peer tellings
+
+Run the fictional consultant's record through three levels of discovery. The last argument selects a zero-based position in the current view only. It carries no preference and can change after filtering.
+
+```sh
+node reference/experiments/narratives.js consulting shared
+node reference/experiments/narratives.js consulting shared year-2021
+node reference/experiments/narratives.js consulting shared year-2021 1
+```
+
+Compare `owner`, `shared` and `public` using the same commands. The owner sees three tellings, a shared reader sees two, and a public reader sees one. The prototype treats unspecified visibility as private. It filters whole tellings before listing titles or showing optional `about` notes. A title is common to every visible telling, so choose one suitable for everyone who can see any version. These views exercise filtering on fictional data. They do not authorize sharing.
+
+The [fixtures](narratives.js) also include `tracks` (two paths from the same EMT work), `growth` (one director role over time) and `teaching` (two different lessons from the same events). The tests preserve the person's explicit grouping. No conversion infers it from similar wording or common references. The published inspector and worked examples remain unchanged.

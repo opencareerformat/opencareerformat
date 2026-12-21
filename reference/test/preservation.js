@@ -6,7 +6,7 @@ const { inspect, outline } = require("../cli/inspect");
 const { filterByVisibility } = require("../lib/visibility");
 const { validateSemantic } = require("../validator/semantic");
 const validate03 = require("../validator/standalone.cjs");
-const { trialCopy, validate, sharedCopy } = require("../experiments/draft");
+const { trialCopy, validate, sharedCopy, filteredCopy } = require("../experiments/draft");
 const records = require("../experiments/records");
 
 function assertV03(doc) {
@@ -132,3 +132,60 @@ assert.equal(report.summary.groups.editedEvidence.length, 1);
 assert.ok(report.summary.related.some(path => path.endsWith("/narrativeVariants")));
 assert.equal(after.experience[0].positions[0].achievements[0].narrativeVariants[0].statement,
   "By December 2022 I had six direct reports.");
+
+// A second reader gets only the serialized record, without the authoring session.
+const { cases, read } = require("../experiments/narratives");
+for (const make of Object.values(cases)) {
+  const original = make();
+  const saved = JSON.parse(JSON.stringify(original));
+  assert.deepEqual(validate(saved), []);
+  for (const mode of ["shared", "public"]) {
+    const exported = filteredCopy(saved, mode);
+    assert.deepEqual(validate(exported), []);
+    assert.deepEqual(read(exported, "owner"), read(saved, mode));
+  }
+  assert.deepEqual(saved, original);
+}
+
+const tracks = cases.tracks();
+assert.deepEqual(tracks.narratives.filter(n => n.supportingItemIds.includes("ambulance")).map(n => n.id),
+  ["care", "rescue"]);
+assert.deepEqual(tracks.narratives[2].supportingItemIds, ["board"]);
+assert.deepEqual(read(tracks, "shared"), []);
+assert.equal(read(tracks, "shared", "care"), null);
+assert.equal(filteredCopy(tracks, "shared").narratives, undefined);
+
+const teachingStories = cases.teaching().narratives;
+const [first, second, third] = records.lessons().talkingPoints;
+assert.deepEqual(teachingStories[0].supportingItemIds, teachingStories[1].supportingItemIds);
+assert.deepEqual(teachingStories.map(n => n.variants.map(v => v.text)),
+  [[first.statement, third.statement], [second.statement]]);
+assert.deepEqual(read(cases.growth(), "shared", "director", 0).supportingItemIds, ["service"]);
+
+const year = cases.consulting();
+const story = year.narratives[0];
+const [broad, interview, personal] = story.variants;
+assert.deepEqual(read(year, "owner"), [{ id: story.id, title: story.title }]);
+assert.deepEqual(read(year, "shared", story.id), [{ index: 0 }, { index: 1, about: interview.about }]);
+assert.deepEqual(read(year, "shared", story.id, 1), { ...interview, supportingItemIds: story.supportingItemIds });
+assert.equal(read(year, "public", story.id, 1), null);
+assert.deepEqual(filteredCopy(year, "public").narratives[0].variants, [broad]);
+assert.deepEqual(filteredCopy(year, "shared").narratives[0].variants, [broad, interview]);
+assert.deepEqual(read(year, "owner", story.id, 2), { ...personal, supportingItemIds: story.supportingItemIds });
+story.variants.reverse();
+assert.deepEqual(read(year, "public", story.id), [{ index: 0 }]);
+assert.equal(read(year, "public", story.id, 0).text, broad.text);
+assert.equal(read(year, "shared", story.id, 0).about, interview.about);
+
+const standalone = trialCopy({ schemaVersion: "0.3", person: { name: { renderAs: "Example" } } });
+standalone.narratives = [{ id: "pivot", title: "Why I changed fields", variants: [{ text: "I missed teaching." }] }];
+assert.deepEqual(validate(standalone), []);
+assert.deepEqual(read(standalone, "public"), []);
+reject(standalone, d => { d.narratives[0].variants = []; });
+reject(standalone, d => { d.narratives[0].variants[0].text = " "; });
+reject(standalone, d => { d.narratives[0].variants[0].about = 1; });
+reject(standalone, d => { d.narratives[0].supportingItemIds = ["missing"]; });
+reject(year, d => { d.narratives[0].id = "practice"; });
+standalone.positioningVariants = [{ kind: "summary", summary: "Teacher", supportingItemIds: ["pivot"] }];
+assert.deepEqual(validate(standalone), []);
+assert.equal(sharedCopy(standalone).positioningVariants[0].supportingItemIds, undefined);
