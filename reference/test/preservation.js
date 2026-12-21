@@ -71,6 +71,30 @@ function reject(base, mutate) {
   mutate(copy);
   assert.ok(validate(copy).length, "expected draft validation failure");
 }
+// Structure only: optional metadata counts, and partial records need no invented details.
+const partial = trialCopy({
+  schemaVersion: "0.3",
+  person: { name: { renderAs: "李" }, contacts: [{ kind: "phone", value: "+81 (0)3 1234 5678" }] },
+  awards: [{ description: "Recognized for handling the acquisition." }],
+  patents: [{ number: "Example-1" }],
+  interests: [{ visibility: "private" }],
+  extensions: { "example.org": {} },
+});
+assert.deepEqual(validate(partial), []);
+for (const key of ["awards", "patents", "interests"]) reject(partial, d => { d[key] = [{}]; });
+reject(partial, d => { d.person.name.renderAs = " \t"; });
+reject(partial, d => { d.person.contacts[0].value = "\n"; });
+reject(partial, d => { d.skills = [{ name: "" }]; });
+reject(partial, d => { d.positioningVariants = [{ kind: "headline", headline: " " }]; });
+const roleOf = d => d.experience[0].positions[0];
+reject(doc, d => { roleOf(d).patents = [{}]; });
+reject(doc, d => { roleOf(d).title = " "; });
+reject(doc, d => { handoff(d).statement = " "; });
+reject(doc, d => { handoff(d).narrativeVariants = [{ statement: " " }]; });
+reject(doc, d => { roleOf(d).reflections.push({ kind: "rating", text: " " }); });
+const rating = structuredClone(doc);
+roleOf(rating).reflections.push({ kind: "rating", value: 0 });
+assert.deepEqual(validate(rating), []);
 reject(doc, d => delete d.positioningVariants[1].summary);
 reject(doc, d => { d.positioningVariants[1].summary = " "; });
 reject(doc, d => { d.positioningVariants[0].summary = "Extra"; });

@@ -448,13 +448,16 @@
 
 <p>A person may know considerably more than they choose to record. Optional fields describe what OCF can preserve. Their absence does not, by itself, indicate a gap, an uncertainty or a reason to ask a question.</p></blockquote>
 
+<p><strong>Reject empty records and blank required text.</strong> The v0.4 prototype rejects an empty award (<code>{}</code>) and a required title made entirely of whitespace. An award described only as “Recognized for handling the acquisition” is worth keeping. A reflection can also contain a numeric answer of zero.</p>
+
+<p>An entry containing only <code>visibility</code> passes the structural check. Leave judgments about usefulness to lint and the model, guided by the person's goal. Keep optional fields optional and accept international contact formats. Open metadata and vendor extensions keep their own rules.</p>
+
 <p>These are candidates for a future compatibility review. Even an additive change to a published version needs a deliberate decision.</p>
 
 <ul>
 <li><strong>Authority and identity.</strong> Describe <code>meta.parentFileId</code> as lineage. The candidate remains the authority on their career. Align the UUID v4 wording for <code>meta.id</code> with the actual string constraint and distinguish file identity from item identity.</li>
 <li><strong>Dates.</strong> Reject misspelled properties, impossible dates, a day without a month and a provably reversed range. Allow <code>present</code> only at a range end. Retain year-only and month-level precision and allow genuinely uncertain ordering.</li>
 <li><strong>Trust.</strong> Make the trust boundary of <code>aiInstructions</code> self-contained in the schema. Preferences from an untrusted file cannot grant permission or override the controlling user's instructions.</li>
-<li><strong>Required content.</strong> Test empty names, titles and achievement statements, empty award, patent and interest objects, and contact formats without ruling out international or deliberately rendered values.</li>
 <li><strong>Nested projects.</strong> Test an update that needs to identify a project inside a position. Compare promoting it to a top-level project with allowing an ID on the nested project.</li>
 <li><strong>Inactive credentials.</strong> Add <code>inactive</code> to <code>certifications[].status</code> for a credential the holder retains in an explicitly inactive state, as in the <a href="./examples/emergency-services.html">EMT example</a>. Keep it distinct from <code>expired</code> and <code>lapsed</code>. Ending a role does not establish credential status, and retaining a credential does not establish current practice.</li>
 <li><strong>Consistency.</strong> Review quarterly compensation periods, the open-ended certification issuer object and divergent grant identifiers against real records before tightening or removing fields.</li>

@@ -79,9 +79,29 @@ defs.dateRange = {
     description: "Dates deliberately withheld from this copy. Omit them when rendering.",
   }],
 };
-for (const field of [root.person.properties.name.properties.renderAs, defs.achievement.properties.statement,
-  defs.position.properties.title, defs.experienceEntry.properties.name]) field.pattern = "\\S";
-root.awards.items.minProperties = 1;
+
+// Only inspect schema keywords. A record can itself have a field named "required".
+// Leave open maps, provenance and vendor payloads alone.
+function requireContent(node, fields = node.properties) {
+  if (node.type === "object" && node.properties && !node.required && !node.anyOf && !node.oneOf) {
+    node.minProperties = 1;
+  }
+  for (const key of node.required || []) {
+    const field = fields?.[key];
+    if (field?.type !== "string" || field.enum || field.const !== undefined) continue;
+    // For alternatives, enforce nonblank text only in the branch that requires it.
+    node.properties ??= {};
+    node.properties[key] ??= { type: "string" };
+    node.properties[key].pattern ??= "\\S";
+  }
+  for (const child of Object.values(node.properties || {})) requireContent(child);
+  if (node.items) requireContent(node.items);
+  for (const branch of [...(node.anyOf || []), ...(node.oneOf || [])]) {
+    requireContent(branch, { ...fields, ...branch.properties });
+  }
+}
+requireContent(schema);
+for (const definition of Object.values(defs)) requireContent(definition);
 
 const ajv = new Ajv2020({ strict: false, allErrors: true });
 addFormats(ajv);

@@ -43,7 +43,8 @@ Run `node reference/experiments/draft.js` to print an experimental JSON Schema d
 - Headlines and summaries share positioning metadata. Each variant has one kind and the matching text. Several summaries can address the same audience.
 - Every durable item with a local ID can use `supportingItemIds`. On a question or caution the list identifies what the entry concerns. The [director reading trial](../../spec/v0.4-planning.md#following-connections) found that both readers understood the distinction without separate relationship types.
 - Supporting facts use a list of source artifact IDs. Trial conversion wraps a single citation in a list. The draft filter removes citations to excluded sources and omits an empty list.
-- The prototype also tests date constraints, blank identity fields, empty awards and revised descriptions for file lineage, trust and taxonomy identifiers.
+- OCF records with defined fields must contain at least one property. Required text must include a non-whitespace character, including when text satisfies one of several alternatives. Partial records and metadata-only entries remain valid. The prototype leaves open metadata and extension payloads untouched.
+- The prototype also tests date constraints and revised descriptions for file lineage, trust and taxonomy identifiers.
 
 The prototype extends the v0.3 index in memory to recognize narrative IDs and plural citations. Its conversion and filtering helpers are for validated fixtures only. A release still needs a version-specific index, migration and compatibility decisions, independent consumer testing and review of the remaining [maintenance questions](../../spec/v0.4-planning.md#schema-maintenance).
 
