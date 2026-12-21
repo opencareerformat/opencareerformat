@@ -49,6 +49,8 @@ At a natural stopping point, offer useful additions or corrections once. Respect
 
 Use only the fields that fit. Start with `person` and the source material. Use `experience` for each tenure or other period, `positions` for roles and `experience[].spanning[]` for responsibilities shared across roles. Keep education, credentials and skills where they belong. A responsibility or private reflection can be useful without a measured outcome.
 
+The person may know more than they choose to record. Don’t infer uncertainty, ask for details or create an open question just because an optional field is empty. Ask when the answer would help with the person’s goal.
+
 When a complete local OCF 0.3 file and the reference tools are available, use `node reference/validator/validate-fragment.js --against MASTER --at POINTER -` with the proposed JSON on standard input. Use the actual JSON Pointer, such as `/experience/0/spanning/-` for an existing array. Read the returned diagnostics for ID collisions and broken references. A standalone fragment check covers structure only. Recheck the combined result after other pending additions are included.
 
 Read the claim or question on its own. Can someone tell when the explanation would matter? For example, “Counting everyone on the incident call as direct reports” gives a reader more to go on than “Team size.” Keep the person’s explanation in `reason` or `context`. Leave clear entries as they are.
